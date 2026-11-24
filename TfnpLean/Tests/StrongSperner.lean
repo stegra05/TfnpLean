@@ -19,6 +19,10 @@ A point is written `![a, b]`: coordinate `0` first. The paper's coordinate value
 * **Labels:** there are `4` labels for `N = 2` and `8` for `N = 3`.
 * **Low boundary:** on `[3]^2`, the label `(+1, -1)` at the point `(1, 3)` is allowed,
   the label `(-1, -1)` at the point `(3, 1)` is not.
+* **High boundary:** `lamLowOk` satisfies both boundary conditions.
+* **Must fail, a boundary condition that forces the whole label:** if `x_i = 1` forced
+  every sign to `+1`, no labelling of `[3]^2` could satisfy both conditions: at the
+  corner `(1, 3)` the second sign would have to be `+1` and `-1`.
 -/
 
 public section
@@ -56,5 +60,20 @@ example : lamLowBad ![2, 0] = ![false, false] := by decide
 /-- Must fail: `lamLowBad` violates the low boundary condition, because coordinate `1` of
 `![2, 0]` is `0` and sign `1` of its label is `-1`. -/
 example : ¬ BoundaryLow lamLowBad := by decide
+
+/-- `lamLowOk` satisfies both boundary conditions. -/
+example : BoundaryLow lamLowOk ∧ BoundaryHigh lamLowOk := by decide
+
+/-- Must fail: a low boundary condition that forces the whole label is too strong. At the
+corner `![0, 2]` it wants sign `1` to be `+1`, and the high boundary condition wants it to
+be `-1`, so no labelling satisfies both. -/
+example : ¬ ∃ lam : Labelling 2 3,
+    (∀ (x : Point 2 3) (i : Fin 2), (x i).val = 0 → ∀ j, lam x j = true) ∧
+      BoundaryHigh lam := by
+  rintro ⟨lam, hlow, hhigh⟩
+  have hTrue := hlow ![0, 2] 0 rfl 1
+  have hFalse := hhigh ![0, 2] 1 rfl
+  rw [hTrue] at hFalse
+  exact absurd hFalse (by decide)
 
 end TfnpLean.StrongSperner.Tests
