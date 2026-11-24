@@ -43,6 +43,10 @@ A point is written `![a, b]`: coordinate `0` first. The paper's coordinate value
   conditions fix the whole labelling: there is exactly one instance, `ex2`. All points
   are pairwise close. `(1,1,1), (2,2,2), (1,1,1)` is a solution with a repeated point;
   `(1,1,1), (1,1,2), (1,2,1)` is not, because no point has `-1` as its first sign.
+* **Must fail, no boundary rule:** the labelling that gives every point `(+1, +1)`
+  violates the high boundary condition (at `(3,3)`, among others), so it is not an
+  instance; as a bare labelling it has no covering candidate, because `-1` never occurs.
+  Without the boundary conditions the problem would not be total.
 * **Pitfall, numerals wrap:** the type `Fin 3` has no value `3`, but the numeral `3`
   written at type `Fin 3` means `3 mod 3 = 0`. A test must only use coordinate values
   below `M`, or it silently talks about a different point.
@@ -194,5 +198,23 @@ example : ex2.IsSolution ![![0, 0, 0], ![1, 1, 1], ![0, 0, 0]] := by decide
 /-- Must fail: the labels `(+1,+1,+1)`, `(+1,+1,-1)`, `(+1,-1,+1)` do not cover all
 labels, the sign `-1` is missing in coordinate `0`. -/
 example : ¬ ex2.IsSolution ![![0, 0, 0], ![0, 0, 1], ![0, 1, 0]] := by decide
+
+/-- The labelling of `[3]^2` that gives every point the label `(+1, +1)`. -/
+def lamAllPlus : Labelling 2 3 := fun _ _ => true
+
+/-- Control: `lamAllPlus` satisfies the low boundary condition. -/
+example : BoundaryLow lamAllPlus := by decide
+
+/-- Must fail: `lamAllPlus` violates the high boundary condition, so no `Instance` has it
+as its labelling. -/
+example : ¬ BoundaryHigh lamAllPlus := by decide
+
+/-- One place where it breaks: coordinate `0` of `![2, 2]` is the high value and sign `0`
+is `+1`. -/
+example : ((![2, 2] : Point 2 3) 0).val = 3 - 1 ∧ lamAllPlus ![2, 2] 0 = true := by decide
+
+/-- Must fail: without the boundary conditions there need not be a solution. No candidate
+covers all labels under `lamAllPlus`, because the sign `-1` never occurs. -/
+example : ¬ ∃ xs : Candidate 2 3, Cover lamAllPlus xs := by decide
 
 end TfnpLean.StrongSperner.Tests
