@@ -39,6 +39,10 @@ A point is written `![a, b]`: coordinate `0` first. The paper's coordinate value
 * **Example 1, `[3]^2`:** the instance `ex1` with the labelling `lamLowOk`. Its
   solutions are the pairs `(2,2), (3,3)` and `(2,3), (3,2)`, each in both orders: four
   candidates.
+* **Example 2, `[2]^3`:** with `M = 2` every coordinate lies on a wall, so the boundary
+  conditions fix the whole labelling: there is exactly one instance, `ex2`. All points
+  are pairwise close. `(1,1,1), (2,2,2), (1,1,1)` is a solution with a repeated point;
+  `(1,1,1), (1,1,2), (1,2,1)` is not, because no point has `-1` as its first sign.
 * **Pitfall, numerals wrap:** the type `Fin 3` has no value `3`, but the numeral `3`
   written at type `Fin 3` means `3 mod 3 = 0`. A test must only use coordinate values
   below `M`, or it silently talks about a different point.
@@ -159,5 +163,36 @@ example : ex1.IsSolution ![![1, 2], ![2, 1]] := by decide
 /-- Example 1 has exactly four solutions: the two pairs above, each in both orders. -/
 example : (Finset.univ.filter fun xs : Candidate 2 3 => ex1.IsSolution xs).card = 4 := by
   decide
+
+/-- The labelling of `[2]^3` forced by the boundary conditions: sign `i` is `+1` exactly
+when coordinate `i` is the low value. -/
+def lamCube : Labelling 3 2 := fun x i => decide ((x i).val = 0)
+
+/-- Example 2: the instance on `[2]^3`. -/
+def ex2 : Instance 3 2 := ⟨lamCube, by decide, by decide⟩
+
+/-- On `[2]^3` the boundary conditions leave no choice: every labelling that satisfies
+both is `lamCube`. -/
+example : ∀ lam : Labelling 3 2, BoundaryLow lam → BoundaryHigh lam → lam = lamCube := by
+  intro lam hlow hhigh
+  funext x i
+  have hx := (x i).isLt
+  by_cases h : (x i).val = 0
+  · simp [lamCube, h, hlow x i h]
+  · have h1 : (x i).val = 2 - 1 := by omega
+    simp [lamCube, h, hhigh x i h1]
+
+example : lamCube ![0, 1, 0] = ![true, false, true] := by decide
+
+/-- Opposite corners of the cube are close: every coordinate differs by `1`. -/
+example : Close (![![0, 0, 0], ![1, 1, 1], ![0, 0, 0]] : Candidate 3 2) := by decide
+
+/-- A solution of example 2 with a repeated point: the labels `(+1,+1,+1)` and
+`(-1,-1,-1)` already cover all labels. -/
+example : ex2.IsSolution ![![0, 0, 0], ![1, 1, 1], ![0, 0, 0]] := by decide
+
+/-- Must fail: the labels `(+1,+1,+1)`, `(+1,+1,-1)`, `(+1,-1,+1)` do not cover all
+labels, the sign `-1` is missing in coordinate `0`. -/
+example : ¬ ex2.IsSolution ![![0, 0, 0], ![0, 0, 1], ![0, 1, 0]] := by decide
 
 end TfnpLean.StrongSperner.Tests
