@@ -43,4 +43,13 @@ def BoundaryLow (lam : Labelling N M) : Prop :=
 instance (lam : Labelling N M) : Decidable (BoundaryLow lam) :=
   inferInstanceAs (Decidable (∀ _ _, _ → _))
 
+/-- The second boundary condition [DFHM24, Definition 2, p. 10]: for every `i`, if
+`x_i = M` then `[λ(x)]_i = -1`. With values counted from `0`, the paper's `x_i = M` is
+`x i = M - 1`. -/
+def BoundaryHigh (lam : Labelling N M) : Prop :=
+  ∀ (x : Point N M) (i : Fin N), (x i).val = M - 1 → lam x i = false
+
+instance (lam : Labelling N M) : Decidable (BoundaryHigh lam) :=
+  inferInstanceAs (Decidable (∀ _ _, _ → _))
+
 end TfnpLean.StrongSperner

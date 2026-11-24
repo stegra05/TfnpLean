@@ -35,8 +35,8 @@ J. ACM 56(3), 2009.
 | DFHM24 Thm. 2.1: Pure-Circuit in PPAD | | `TfnpLean/Results/PureCircuitInPPAD.lean` | planned, proof through ε-GCircuit (rows below) |
 | DFHM24 Thm. 2.1: Pure-Circuit PPAD-hard | | `TfnpLean/Results/PureCircuitPPADHard.lean` | planned, proof along the chain below (D6 to revise) |
 | DFHM24 Cor. 2.3: structural restrictions | | | out of scope |
-| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, grid, labelling and low boundary condition | `TfnpLean.StrongSperner.BoundaryLow` | `TfnpLean/StrongSperner.lean` | drafted, D23 |
-| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, high boundary condition, instance, solution | | | planned |
+| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, grid, labelling and boundary conditions | `TfnpLean.StrongSperner.BoundaryHigh` | `TfnpLean/StrongSperner.lean` | drafted, D23 |
+| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, instance, solution | | | planned |
 | DFHM24 Remark 3 (p. 11), CD06: End-of-Line reduces to 2D Sperner | | | planned, own definition or StrongSperner with N = 2 open |
 | DFHM24 Remark 3 (p. 11), CDT09: 2D Sperner reduces to StrongSperner (snake embedding) | | | planned |
 | DFHM24 §3.2, Lemmas 3.2 to 3.6: StrongSperner reduces to Pure-Circuit | | | planned |

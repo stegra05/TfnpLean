@@ -556,7 +556,7 @@ the original instance, typed solutions or bit strings).
 - **Decision:** A point is `Point N M := Fin N → Fin M`. A label is
   `Label N := Fin N → Bool`, with `true` for `+1` and `false` for `-1`. A
   labelling is `Labelling N M := Point N M → Label N`. The boundary
-  conditions are predicates on a labelling (`BoundaryLow` so far).
+  conditions are predicates on a labelling (`BoundaryLow`, `BoundaryHigh`).
 - **Paper reference:** [DFHM24, Section 3.1, Definition 2, p. 10].
 - **Divergence from the paper text:** coordinate values are `0, ..., M - 1`
   where the paper has `1, ..., M` (the paper's `x_i = 1` is `x i = 0`, its
