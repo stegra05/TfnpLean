@@ -58,4 +58,15 @@ be distinct ("there is no requirement on them being distinct", p. 10). The paper
 `x^(j)` is `xs j`, with `j` counted from `0`. -/
 abbrev Candidate (N M : ℕ) := Fin N → Point N M
 
+/-- The points of a candidate are pairwise within `ℓ∞`-distance `1`
+[DFHM24, Definition 2, p. 10]: `‖x^(j) - x^(k)‖∞ ≤ 1` for all `j`, `k`. The maximum norm
+is at most `1` exactly when every coordinate differs by at most `1`. Because `j` and `k`
+range over all pairs in both orders, the one inequality `a ≤ b + 1` states `|a - b| ≤ 1`
+without subtraction. -/
+def Close (xs : Candidate N M) : Prop :=
+  ∀ (j k : Fin N) (i : Fin N), (xs j i).val ≤ (xs k i).val + 1
+
+instance (xs : Candidate N M) : Decidable (Close xs) :=
+  inferInstanceAs (Decidable (∀ _ _ _, _ ≤ _))
+
 end TfnpLean.StrongSperner

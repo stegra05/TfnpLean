@@ -559,7 +559,10 @@ the original instance, typed solutions or bit strings).
   conditions are predicates on a labelling (`BoundaryLow`, `BoundaryHigh`).
   A candidate solution is `Candidate N M := Fin N → Point N M`, a list of
   `N` points with no distinctness demanded (the paper: "there is no
-  requirement on them being distinct", p. 10).
+  requirement on them being distinct", p. 10). The distance condition is
+  `Close xs := ∀ j k i, (xs j i).val ≤ (xs k i).val + 1`: every coordinate
+  of every two points differs by at most `1`, written without subtraction
+  because both orders of `j`, `k` occur.
 - **Paper reference:** [DFHM24, Section 3.1, Definition 2, p. 10].
 - **Divergence from the paper text:** coordinate values are `0, ..., M - 1`
   where the paper has `1, ..., M` (the paper's `x_i = 1` is `x i = 0`, its

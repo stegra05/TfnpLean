@@ -37,7 +37,8 @@ J. ACM 56(3), 2009.
 | DFHM24 Cor. 2.3: structural restrictions | | | out of scope |
 | DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, grid, labelling and boundary conditions | `TfnpLean.StrongSperner.BoundaryHigh` | `TfnpLean/StrongSperner.lean` | drafted, D23 |
 | DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, output of N points | `TfnpLean.StrongSperner.Candidate` | `TfnpLean/StrongSperner.lean` | drafted, D23 |
-| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, distance and cover conditions, instance | | | planned |
+| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, distance condition | `TfnpLean.StrongSperner.Close` | `TfnpLean/StrongSperner.lean` | drafted, D23 |
+| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, cover condition, instance | | | planned |
 | DFHM24 Remark 3 (p. 11), CD06: End-of-Line reduces to 2D Sperner | | | planned, own definition or StrongSperner with N = 2 open |
 | DFHM24 Remark 3 (p. 11), CDT09: 2D Sperner reduces to StrongSperner (snake embedding) | | | planned |
 | DFHM24 §3.2, Lemmas 3.2 to 3.6: StrongSperner reduces to Pure-Circuit | | | planned |
