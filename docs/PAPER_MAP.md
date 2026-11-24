@@ -35,12 +35,12 @@ J. ACM 56(3), 2009.
 | DFHM24 Thm. 2.1: Pure-Circuit in PPAD | | `TfnpLean/Results/PureCircuitInPPAD.lean` | planned, proof through ε-GCircuit (rows below) |
 | DFHM24 Thm. 2.1: Pure-Circuit PPAD-hard | | `TfnpLean/Results/PureCircuitPPADHard.lean` | planned, proof along the chain below (D6 to revise) |
 | DFHM24 Cor. 2.3: structural restrictions | | | out of scope |
-| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, grid, labelling and boundary conditions | `TfnpLean.StrongSperner.BoundaryHigh` | `TfnpLean/StrongSperner.lean` | checked, D23 |
-| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, output of N points | `TfnpLean.StrongSperner.Candidate` | `TfnpLean/StrongSperner.lean` | checked, D23 |
-| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, distance condition | `TfnpLean.StrongSperner.Close` | `TfnpLean/StrongSperner.lean` | checked, D23 |
-| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, cover condition | `TfnpLean.StrongSperner.Cover` | `TfnpLean/StrongSperner.lean` | checked, D23 |
-| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner instance (labelling as a function, boundary conditions as fields; circuit open, D23) | `TfnpLean.StrongSperner.Instance` | `TfnpLean/StrongSperner.lean` | checked, D23 |
-| DFHM24 Def. 2 (§3.1, p. 10): solution of a StrongSperner instance | `TfnpLean.StrongSperner.Instance.IsSolution` | `TfnpLean/StrongSperner.lean` | checked, D23 |
+| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, grid, labelling and boundary conditions | `TfnpLean.StrongSperner.BoundaryHigh` | `TfnpLean/StrongSperner.lean` | frozen, D23 |
+| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, output of N points | `TfnpLean.StrongSperner.Candidate` | `TfnpLean/StrongSperner.lean` | frozen, D23 |
+| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, distance condition | `TfnpLean.StrongSperner.Close` | `TfnpLean/StrongSperner.lean` | frozen, D23 |
+| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, cover condition | `TfnpLean.StrongSperner.Cover` | `TfnpLean/StrongSperner.lean` | frozen, D23 |
+| DFHM24 Def. 2 (§3.1, p. 10): StrongSperner instance (labelling as a function, boundary conditions as fields; circuit open, D23) | `TfnpLean.StrongSperner.Instance` | `TfnpLean/StrongSperner.lean` | frozen, D23 |
+| DFHM24 Def. 2 (§3.1, p. 10): solution of a StrongSperner instance | `TfnpLean.StrongSperner.Instance.IsSolution` | `TfnpLean/StrongSperner.lean` | frozen, D23 |
 | DFHM24 Remark 3 (p. 11), CD06: End-of-Line reduces to 2D Sperner | | | planned, own definition or StrongSperner with N = 2 open |
 | DFHM24 Remark 3 (p. 11), CDT09: 2D Sperner reduces to StrongSperner (snake embedding) | | | planned |
 | DFHM24 §3.2, Lemmas 3.2 to 3.6: StrongSperner reduces to Pure-Circuit | | | planned |
