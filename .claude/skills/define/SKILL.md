@@ -55,6 +55,14 @@ come from the map's buttons and are his choice of what comes next.
 
 `plan_focus` the node, then, one question per turn:
 
+Give him a frame to answer in. He thinks in Python: state once what he has
+access to (the sizes, a point as a list, the labelling as a function, the
+paper's notation next to each Python expression) and ask for the clause as
+a small Python check or, once he has seen a neighbouring clause in Lean,
+as the Lean line itself. Translate every new Lean line into plain words
+once. Paper notation he has not met (an index in brackets, a raised name)
+is explained before the question that uses it.
+
 1. **Predict.** Show the paper clause, quoted with page. Ask what the Lean
    has to say for it, or what goes wrong without it. Free recall for
    anything he will have to explain in a meeting; multiple choice with a
@@ -77,6 +85,14 @@ gate checks them at every turn's end, not only at sign-off.
 Commit after every node (`define: <item>, <node> (<paper ref>)`), so the
 history shows the definition growing clause by clause and test by test.
 No push unless asked.
+
+Count the time honestly when proposing a session: about ten minutes per
+clause node and five per example or must-fail node (the first run, seven
+clauses and six further nodes, took close to two hours).
+
+A wrong prediction that shows a plausible misreading of the paper becomes
+a must-fail test: the definition should reject the misreading, and the
+test says so in its docstring.
 
 A wrong prediction is information about the definition as often as about
 him. If his reading of the paper differs from the draft, stop and settle
