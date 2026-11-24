@@ -25,4 +25,13 @@ namespace TfnpLean.StrongSperner
 paper's `x_i = 1` is `x i = 0` and the paper's `x_i = M` is `x i = M - 1`. -/
 abbrev Point (N M : ℕ) := Fin N → Fin M
 
+/-- A label, an element of `{-1,+1}^N` [DFHM24, Definition 2, p. 10]: one sign per
+coordinate. The sign `+1` is `true` and the sign `-1` is `false`. The paper's `[ℓ]_i`,
+the `i`-th sign of the label `ℓ`, is `ℓ i`. -/
+abbrev Label (N : ℕ) := Fin N → Bool
+
+/-- A labelling `λ : [M]^N → {-1,+1}^N` [DFHM24, Definition 2, p. 10]: a label for every
+point of the grid. The paper's `[λ(x)]_i` is `lam x i`. -/
+abbrev Labelling (N M : ℕ) := Point N M → Label N
+
 end TfnpLean.StrongSperner
