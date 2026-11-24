@@ -24,6 +24,9 @@ A point is written `![a, b]`: coordinate `0` first. The paper's coordinate value
   every sign to `+1`, no labelling of `[3]^2` could satisfy both conditions: at the
   corner `(1, 3)` the second sign would have to be `+1` and `-1`.
 * **Candidates:** two equal points are a candidate for `N = 2`.
+* **Distance:** on `[3]^2`, the points `(1,1)` and `(2,2)` are close (a diagonal step),
+  a point is close to itself, and `(1,1)` and `(3,1)` are not close. The pair that
+  catches the last case is `j = 1`, `k = 0`, `i = 0`: `2 ≤ 0 + 1` is false.
 * **Pitfall, numerals wrap:** the type `Fin 3` has no value `3`, but the numeral `3`
   written at type `Fin 3` means `3 mod 3 = 0`. A test must only use coordinate values
   below `M`, or it silently talks about a different point.
@@ -85,5 +88,19 @@ example : Candidate 2 3 := ![![0, 1], ![0, 1]]
 
 /-- Pitfall: at type `Fin 3` the numeral `3` is `0`, so `![0, 3]` is the point `![0, 0]`. -/
 example : (![0, 3] : Point 2 3) = ![0, 0] := by decide
+
+/-- A diagonal step is within distance `1`. -/
+example : Close (![![0, 0], ![1, 1]] : Candidate 2 3) := by decide
+
+/-- A point is within distance `1` of itself. -/
+example : Close (![![1, 1], ![1, 1]] : Candidate 2 3) := by decide
+
+/-- Must fail: two points whose first coordinates differ by `2` are not close. -/
+example : ¬ Close (![![0, 0], ![2, 0]] : Candidate 2 3) := by decide
+
+/-- The inequality that fails for the last candidate: `j = 1`, `k = 0`, `i = 0`. With
+`j = 0`, `k = 1` the inequality `0 ≤ 2 + 1` holds, so both orders are needed. -/
+example : ¬ ((![![0, 0], ![2, 0]] : Candidate 2 3) 1 0).val ≤
+    ((![![0, 0], ![2, 0]] : Candidate 2 3) 0 0).val + 1 := by decide
 
 end TfnpLean.StrongSperner.Tests
