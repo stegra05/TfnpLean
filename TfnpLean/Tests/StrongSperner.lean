@@ -33,6 +33,9 @@ A point is written `![a, b]`: coordinate `0` first. The paper's coordinate value
 * **Must fail, cover read as "all `2^N` labels occur":** two points have at most two
   labels and there are four, so under that reading nothing would be a solution for
   `N = 2`.
+* **Example 1, an instance on `[3]^2`:** `lamLowOk` with both boundary conditions. Its
+  solutions are the pairs `(2,2), (3,3)` and `(2,3), (3,2)`; as ordered candidates that
+  is four.
 * **Pitfall, numerals wrap:** the type `Fin 3` has no value `3`, but the numeral `3`
   written at type `Fin 3` means `3 mod 3 = 0`. A test must only use coordinate values
   below `M`, or it silently talks about a different point.
@@ -122,5 +125,20 @@ example : ¬ Cover lamLowOk ![![1, 1], ![2, 1]] := by decide
 /-- Must fail: reading "cover all labels" as "every label occurs" is too strong. For
 `N = 2` no two labels are all four labels. -/
 example : ¬ ∃ ls : Fin 2 → Label 2, ∀ l : Label 2, ∃ j, ls j = l := by decide
+
+/-- Example 1: `lamLowOk` is an instance on `[3]^2`, both boundary conditions hold. -/
+def inst1 : Instance 2 3 := ⟨lamLowOk, by decide, by decide⟩
+
+/-- The points `![1, 1]` and `![2, 2]`, labels `(+1, +1)` and `(-1, -1)`, are a solution. -/
+example : inst1.IsSolution ![![1, 1], ![2, 2]] := by decide
+
+/-- The points `![1, 2]` and `![2, 1]`, labels `(+1, -1)` and `(-1, +1)`, are a solution. -/
+example : inst1.IsSolution ![![1, 2], ![2, 1]] := by decide
+
+set_option maxRecDepth 100000 in
+/-- These are all: the two pairs, each in two orders, are the four solutions among the
+`81` candidates. -/
+example : (Finset.univ.filter fun xs : Candidate 2 3 => inst1.IsSolution xs).card = 4 := by
+  decide
 
 end TfnpLean.StrongSperner.Tests

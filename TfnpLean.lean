@@ -23,8 +23,8 @@ Localopt, built on CSLib and Mathlib.
 The library is built in layers. Written so far:
 
 * Problems: `TfnpLean.PureCircuit` (Pure-Circuit and the gates of its variants),
-  `TfnpLean.EndOfLine` and `TfnpLean.StrongSperner`. A problem module depends on Mathlib and CSLib only, not on the
-  frame below.
+  `TfnpLean.EndOfLine` and `TfnpLean.StrongSperner`. A problem module depends on Mathlib
+  and CSLib only, not on the frame below.
 * Results: `TfnpLean.Results.EndOfLineTotal`, the statements that test the End-of-Line
   definition (its graph reading, totality).
 * Tests: `TfnpLean.Tests`, the examples and must-fail cases from `docs/CHECKING.md`.
