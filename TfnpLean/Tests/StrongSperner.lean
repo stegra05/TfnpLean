@@ -47,6 +47,9 @@ A point is written `![a, b]`: coordinate `0` first. The paper's coordinate value
   violates the high boundary condition (at `(3,3)`, among others), so it is not an
   instance; as a bare labelling it has no covering candidate, because `-1` never occurs.
   Without the boundary conditions the problem would not be total.
+* **Must fail, far corners:** in example 1 the corners `(1,1)` and `(3,3)` cover all
+  labels but are at distance `2`, so they are not a solution. Without the distance
+  condition every instance would have this trivial solution.
 * **Pitfall, numerals wrap:** the type `Fin 3` has no value `3`, but the numeral `3`
   written at type `Fin 3` means `3 mod 3 = 0`. A test must only use coordinate values
   below `M`, or it silently talks about a different point.
@@ -216,5 +219,14 @@ example : ((![2, 2] : Point 2 3) 0).val = 3 - 1 ∧ lamAllPlus ![2, 2] 0 = true 
 /-- Must fail: without the boundary conditions there need not be a solution. No candidate
 covers all labels under `lamAllPlus`, because the sign `-1` never occurs. -/
 example : ¬ ∃ xs : Candidate 2 3, Cover lamAllPlus xs := by decide
+
+/-- The far corners of example 1 cover all labels: `(+1, +1)` and `(-1, -1)`. -/
+example : Cover ex1.lam ![![0, 0], ![2, 2]] := by decide
+
+/-- Must fail: the far corners are not close. -/
+example : ¬ Close (![![0, 0], ![2, 2]] : Candidate 2 3) := by decide
+
+/-- Must fail: the far corners are not a solution of example 1. -/
+example : ¬ ex1.IsSolution ![![0, 0], ![2, 2]] := by decide
 
 end TfnpLean.StrongSperner.Tests

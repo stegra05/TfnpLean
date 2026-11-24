@@ -126,6 +126,52 @@ and `P` swapped in the formula, in the condition on `0^n` or at the
 instance, edges from `S` alone, source defined as sink) is now rejected by
 at least two tests.
 
+### SS1. StrongSperner: without the boundary conditions there need not be a solution
+
+The labelling of `[3]^2` that gives every point `(+1, +1)` violates the high
+boundary condition, so it is not an instance. As a bare labelling it has no
+covering candidate: `¬ ∃ xs, Cover lamAllPlus xs`. [DFHM24, Definition 2]
+
+### SS2. StrongSperner: without the distance condition every instance is trivial
+
+In example 1 the far corners `(1,1)` and `(3,3)` cover all labels and are
+not close, so they are not a solution.
+
+### SS3. StrongSperner: a boundary condition that forces the whole label
+
+If `x_i = 1` forced every sign to `+1`, no labelling of `[3]^2` could satisfy
+both boundary conditions: the corner `(1,3)` would need its second sign to
+be `+1` and `-1`.
+
+### SS4. StrongSperner: cover is per coordinate and sign
+
+Reading "cover all labels" as "every one of the `2^N` labels occurs" is too
+strong: for `N = 2` no two labels are all four. The labels `(+1,+1)` and
+`(-1,+1)` do not cover, because `-1` is missing in the second coordinate.
+
+### SS5. StrongSperner: distance needs both orders
+
+`(1,1)` and `(3,1)` are not close; the inequality that fails is the one
+with the larger value on the left.
+
+### Must-hold controls, StrongSperner
+
+- Grid and label counts: `[3]^2` has 9 points, `[2]^3` has 8; there are 4
+  labels for `N = 2` and 8 for `N = 3`.
+- Example 1 (`[3]^2`, sign `i` is `+1` unless coordinate `i` is the high
+  value) satisfies both boundary conditions and has exactly the solutions
+  `(2,2), (3,3)` and `(2,3), (3,2)`, each in both orders: four candidates
+  out of 81.
+- Example 2 (`[2]^3`): the boundary conditions fix the labelling, proved
+  for all labellings; `(1,1,1), (2,2,2), (1,1,1)` is a solution with a
+  repeated point, `(1,1,1), (1,1,2), (1,2,1)` is not.
+- A diagonal step is close, and a point is close to itself.
+- Pitfall recorded as a test: at type `Fin 3` the numeral `3` is `0`.
+
+All of these were predicted or worked by the author on 2026-11-24 before
+Lean ran them, clause by clause (points are named here as in the paper,
+counted from 1).
+
 ## Later definitions
 
 Each of search problems, TFNP, reductions, Localopt, PPAD and PLS gets its

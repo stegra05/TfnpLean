@@ -30,7 +30,7 @@ each one stands today.
 | D20 | Imports of the End-of-Line module | decided; the file is now `TfnpLean/EndOfLine.lean` (D22) |
 | D21 | End-of-Line sanity statements, totality through a sink | decided |
 | D22 | One module per problem, classes separate, no empty modules | decided |
-| D23 | StrongSperner: points `Fin N → Fin M`, signs as booleans, labelling as a function, boundary conditions as fields | encoding proposed; the last two decided 2026-11-24; hand examples in progress |
+| D23 | StrongSperner: points `Fin N → Fin M`, signs as booleans, labelling as a function, boundary conditions as fields | decided 2026-11-24 |
 
 Not yet an entry: the signature of a reduction (whether the back-map sees
 the original instance, typed solutions or bit strings).
@@ -547,12 +547,13 @@ the original instance, typed solutions or bit strings).
   before the first freeze. One rule for all problems: a problem is a brick
   that needs no frame.
 
-## D23. StrongSperner points are `Fin N → Fin M`, signs are booleans (proposed)
+## D23. StrongSperner points are `Fin N → Fin M`, signs are booleans
 
 - **Question:** How are the grid `[M]^N` and the labels `{-1,+1}^N` of
   StrongSperner represented?
-- **Date:** 2026-11-24, definition in progress (clauses are added one by
-  one, see the commit history)
+- **Date:** 2026-11-24. The definition was added clause by clause (see the
+  commit history); every clause, both hand examples and the must-fail
+  cases were worked by the author before Lean ran them.
 - **Decision:** A point is `Point N M := Fin N → Fin M`. A label is
   `Label N := Fin N → Bool`, with `true` for `+1` and `false` for `-1`. A
   labelling is `Labelling N M := Point N M → Label N`. The boundary
