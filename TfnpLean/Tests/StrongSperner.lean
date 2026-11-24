@@ -23,6 +23,10 @@ A point is written `![a, b]`: coordinate `0` first. The paper's coordinate value
 * **Must fail, a boundary condition that forces the whole label:** if `x_i = 1` forced
   every sign to `+1`, no labelling of `[3]^2` could satisfy both conditions: at the
   corner `(1, 3)` the second sign would have to be `+1` and `-1`.
+* **Candidates:** two equal points are a candidate for `N = 2`.
+* **Pitfall, numerals wrap:** the type `Fin 3` has no value `3`, but the numeral `3`
+  written at type `Fin 3` means `3 mod 3 = 0`. A test must only use coordinate values
+  below `M`, or it silently talks about a different point.
 -/
 
 public section
@@ -75,5 +79,11 @@ example : ¬ ∃ lam : Labelling 2 3,
   have hFalse := hhigh ![0, 2] 1 rfl
   rw [hTrue] at hFalse
   exact absurd hFalse (by decide)
+
+/-- Two equal points form a candidate for `N = 2`: distinctness is not required. -/
+example : Candidate 2 3 := ![![0, 1], ![0, 1]]
+
+/-- Pitfall: at type `Fin 3` the numeral `3` is `0`, so `![0, 3]` is the point `![0, 0]`. -/
+example : (![0, 3] : Point 2 3) = ![0, 0] := by decide
 
 end TfnpLean.StrongSperner.Tests
