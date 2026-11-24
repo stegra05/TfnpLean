@@ -34,4 +34,13 @@ abbrev Label (N : ℕ) := Fin N → Bool
 point of the grid. The paper's `[λ(x)]_i` is `lam x i`. -/
 abbrev Labelling (N M : ℕ) := Point N M → Label N
 
+/-- The first boundary condition [DFHM24, Definition 2, p. 10]: for every `i`, if
+`x_i = 1` then `[λ(x)]_i = +1`. With values counted from `0`, the paper's `x_i = 1` is
+`x i = 0`. -/
+def BoundaryLow (lam : Labelling N M) : Prop :=
+  ∀ (x : Point N M) (i : Fin N), (x i).val = 0 → lam x i = true
+
+instance (lam : Labelling N M) : Decidable (BoundaryLow lam) :=
+  inferInstanceAs (Decidable (∀ _ _, _ → _))
+
 end TfnpLean.StrongSperner
