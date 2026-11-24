@@ -27,6 +27,12 @@ A point is written `![a, b]`: coordinate `0` first. The paper's coordinate value
 * **Distance:** on `[3]^2`, the points `(1,1)` and `(2,2)` are close (a diagonal step),
   a point is close to itself, and `(1,1)` and `(3,1)` are not close. The pair that
   catches the last case is `j = 1`, `k = 0`, `i = 0`: `2 ≤ 0 + 1` is false.
+* **Cover:** with `lamLowOk` on `[3]^2`, the candidates `(2,2), (3,3)` and
+  `(2,3), (3,2)` cover all labels; `(2,2), (3,2)` does not, because no point has `-1` as
+  its second sign.
+* **Must fail, cover read as "all `2^N` labels occur":** two points have at most two
+  labels and there are four, so under that reading nothing would be a solution for
+  `N = 2`.
 * **Pitfall, numerals wrap:** the type `Fin 3` has no value `3`, but the numeral `3`
   written at type `Fin 3` means `3 mod 3 = 0`. A test must only use coordinate values
   below `M`, or it silently talks about a different point.
@@ -102,5 +108,19 @@ example : ¬ Close (![![0, 0], ![2, 0]] : Candidate 2 3) := by decide
 `j = 0`, `k = 1` the inequality `0 ≤ 2 + 1` holds, so both orders are needed. -/
 example : ¬ ((![![0, 0], ![2, 0]] : Candidate 2 3) 1 0).val ≤
     ((![![0, 0], ![2, 0]] : Candidate 2 3) 0 0).val + 1 := by decide
+
+/-- The labels `(+1, +1)` and `(-1, -1)` cover all labels. -/
+example : Cover lamLowOk ![![1, 1], ![2, 2]] := by decide
+
+/-- The labels `(+1, -1)` and `(-1, +1)` cover all labels. -/
+example : Cover lamLowOk ![![1, 2], ![2, 1]] := by decide
+
+/-- Must fail: the labels `(+1, +1)` and `(-1, +1)` do not cover all labels, the sign `-1`
+is missing in coordinate `1`. -/
+example : ¬ Cover lamLowOk ![![1, 1], ![2, 1]] := by decide
+
+/-- Must fail: reading "cover all labels" as "every label occurs" is too strong. For
+`N = 2` no two labels are all four labels. -/
+example : ¬ ∃ ls : Fin 2 → Label 2, ∀ l : Label 2, ∃ j, ls j = l := by decide
 
 end TfnpLean.StrongSperner.Tests
