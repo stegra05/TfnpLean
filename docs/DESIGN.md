@@ -562,7 +562,10 @@ the original instance, typed solutions or bit strings).
   requirement on them being distinct", p. 10). The distance condition is
   `Close xs := ∀ j k i, (xs j i).val ≤ (xs k i).val + 1`: every coordinate
   of every two points differs by at most `1`, written without subtraction
-  because both orders of `j`, `k` occur.
+  because both orders of `j`, `k` occur. The cover condition is
+  `Cover lam xs := ∀ i l, ∃ j, lam (xs j) i = l`, the paper's "i.e."
+  clause: every sign occurs in every coordinate, not every one of the
+  `2^N` labels.
 - **Paper reference:** [DFHM24, Section 3.1, Definition 2, p. 10].
 - **Divergence from the paper text:** coordinate values are `0, ..., M - 1`
   where the paper has `1, ..., M` (the paper's `x_i = 1` is `x i = 0`, its

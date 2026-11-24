@@ -69,4 +69,13 @@ def Close (xs : Candidate N M) : Prop :=
 instance (xs : Candidate N M) : Decidable (Close xs) :=
   inferInstanceAs (Decidable (∀ _ _ _, _ ≤ _))
 
+/-- The labels of the points of a candidate cover all labels [DFHM24, Definition 2,
+p. 10]: for all `i` and all signs `ℓ` there is `j` with `[λ(x^(j))]_i = ℓ`. This is a
+condition per coordinate and sign, not the demand that all `2^N` labels occur. -/
+def Cover (lam : Labelling N M) (xs : Candidate N M) : Prop :=
+  ∀ (i : Fin N) (l : Bool), ∃ j, lam (xs j) i = l
+
+instance (lam : Labelling N M) (xs : Candidate N M) : Decidable (Cover lam xs) :=
+  inferInstanceAs (Decidable (∀ _ _, ∃ _, _))
+
 end TfnpLean.StrongSperner
