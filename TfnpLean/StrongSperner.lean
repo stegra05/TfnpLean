@@ -52,4 +52,10 @@ def BoundaryHigh (lam : Labelling N M) : Prop :=
 instance (lam : Labelling N M) : Decidable (BoundaryHigh lam) :=
   inferInstanceAs (Decidable (∀ _ _, _ → _))
 
+/-- A candidate solution [DFHM24, Definition 2, p. 10]: the paper's points
+`x^(1), ..., x^(N) ∈ [M]^N`, as many points as there are coordinates. The points need not
+be distinct ("there is no requirement on them being distinct", p. 10). The paper's
+`x^(j)` is `xs j`, with `j` counted from `0`. -/
+abbrev Candidate (N M : ℕ) := Fin N → Point N M
+
 end TfnpLean.StrongSperner
