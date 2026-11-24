@@ -17,9 +17,10 @@ used by anything else, and the outcome is recorded in `PAPER_MAP.md`.
 3. **Must-fail tests.** For each definition, a case that the definition
    must reject. If the test unexpectedly passes, the definition is too
    weak. These are the tests that catch the errors a passing proof hides.
-4. **Supervisor review.** The side-by-side from step 1 and the examples
-   from steps 2 and 3 go to the supervisor before the definition is built
-   on.
+4. **Sign-off.** When the author has worked steps 1 to 3 himself, he
+   freezes the file (`scripts/freeze.py`). Questions about what a
+   definition should mean are discussed with the supervisor; the code is
+   not reviewed by anyone else.
 
 ## Must-fail cases
 

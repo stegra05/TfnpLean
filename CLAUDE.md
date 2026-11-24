@@ -9,8 +9,8 @@ planning lives outside this repository and never gets copied in.
 
 1. **Never weaken a definition to make a proof pass.** If a proof does not
    go through, the statement or the proof is wrong, or the definition is
-   wrong; the last case is decided with the author and the supervisor, not
-   by editing the definition.
+   wrong; the last case is decided by the author, not by editing the
+   definition.
 2. **Every design choice is logged in `docs/DESIGN.md`** before it lands:
    question, decision (or OPEN), paper reference, encoding, rejected
    options, why, date.
@@ -19,8 +19,8 @@ planning lives outside this repository and never gets copied in.
 
 ## Gates (enforced by hooks in `.claude/settings.json`, `scripts/hooks.py`)
 
-- **Frozen files.** After the author's check and the supervisor's review
-  Steffen runs `scripts/freeze.py <file>`; edits are refused and a changed
+- **Frozen files.** After his own check (hand calculation on file) Steffen
+  runs `scripts/freeze.py <file>`; edits are refused and a changed
   hash blocks the session end and fails CI. An unfreeze gets a DESIGN.md
   entry. Do not work around the gate (no edits via shell).
 - **Rationale gate.** A session that edits a definition or statement file
@@ -32,7 +32,7 @@ planning lives outside this repository and never gets copied in.
 
 ## Skills
 
-`/define` (one paper item, four-step method), `/close-sorry` (one proof,
+`/define` (one paper item as a guided session: predict, compare, test), `/close-sorry` (one proof,
 never a definition), `/log` (interaction record). The author keeps further
 local skills for supervision; they are not part of this repository.
 
@@ -42,7 +42,7 @@ local skills for supervision; they are not part of this repository.
   definition or statement means is the author's decision: a change of
   meaning is asked first, never made silently. Every definition goes
   through the four steps in `docs/CHECKING.md`, with the hand calculation
-  left to the author, and is frozen once reviewed.
+  left to the author, and is frozen by the author once he has checked it.
 - Run the checks unasked after a change: `lake build`, sorry census, axiom
   audit, paper map.
 - Statement first: every paper item becomes a declaration with a docstring

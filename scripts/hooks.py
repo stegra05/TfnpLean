@@ -167,7 +167,7 @@ def gate(payload: dict) -> None:
         return
     if r in frozen():
         sys.stderr.write(
-            f"FROZEN: {r} was reviewed by the supervisor and is frozen. Never weaken a "
+            f"FROZEN: {r} was checked by the author and is frozen. Never weaken a "
             "definition to make a proof pass. If the change is intended, Steffen runs "
             f"`python3 scripts/freeze.py --unfreeze {r}` and logs the reason in docs/DESIGN.md.\n")
         sys.exit(2)

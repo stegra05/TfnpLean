@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Freeze or unfreeze a definition file after supervisor review.
+"""Freeze or unfreeze a definition file as the author's sign-off.
 
   python3 scripts/freeze.py TfnpLean/PureCircuit.lean            # freeze (records sha256)
   python3 scripts/freeze.py --unfreeze TfnpLean/PureCircuit.lean # allow edits again

@@ -1,52 +1,134 @@
 ---
 name: define
-description: Formalize one paper definition or statement using the four-step checking method (paper side by side, examples by hand, must-fail tests, supervisor review), in a form Steffen can verify by hand. Use when asked to define, formalize, encode or state a paper item.
+description: Formalize one paper definition or statement as a guided session in which Steffen checks every clause himself (predict, compare with the paper, test a mutation), with a map of what is done and his sign-off at the end. Use when asked to define, formalize, encode or state a paper item.
 ---
 
 # Define one paper item
 
 One paper item per invocation (a definition, or one theorem statement). You
 write the Lean; Steffen verifies it against the paper and decides what it
-means. Never skip a step. A choice that changes what the item means, or
-departs from the paper text, waits for his answer; any other encoding choice
-goes ahead on your recommendation and is logged as proposed.
+means. The session is built so that his check is the path, not a step that
+comes afterwards: he predicts each clause before he sees it, and he
+predicts each test result before Lean runs it.
 
-## Steps
+A choice that changes what the item means, or departs from the paper text,
+waits for his answer. Any other encoding choice goes ahead on your
+recommendation and is logged as proposed.
+
+## Before the session
 
 1. **Gate.** If the target file is frozen (`docs/frozen.json`), stop: only
    Steffen unfreezes.
-2. **Paper side by side.** Open the paper item (PDF in
-   `../thesis/material/papers/`, section and number from `docs/PAPER_MAP.md`).
-   Before any code, write a two-column table in chat: every clause of the
-   paper text on the left, the planned Lean clause on the right. Any clause
-   that will differ (indexing, distinctness, representation) gets a third
-   column "divergence".
-3. **Choices.** List each encoding choice with at least one alternative
-   (inductive vs `Option Bool`, `Fin n` vs `Fintype`, field vs proposition,
-   ...) and a recommendation. Record the outcome; it becomes the DESIGN
-   entry, marked proposed until Steffen confirms it.
-4. **Draft.** Write the Lean, docstring citing the paper item (`[DFHM24,
-   Definition 1]` style), CSLib conventions, no `sorry` in a definition. A
-   statement ends in `sorry` and that is fine.
-5. **Examples by hand.** Two tiny instances, with a picture where one
-   helps, stated in `TfnpLean/Tests/` as `example` with `decide` or an
-   explicit witness. Hand Steffen the instances with the calculation left
-   to him and the answer key separate; the Lean result must match his hand
-   result.
-6. **Must-fail.** At least one `example : ¬ ...` that the definition must
-   reject (see `docs/CHECKING.md`). If it unexpectedly holds, the definition
-   is too weak: go back to step 3, do not weaken the test.
-7. **Record.** `docs/DESIGN.md`: new entry (question, decision or OPEN,
+2. **Understanding.** If he cannot yet say what an instance is, what a
+   solution is and why one exists, the item is not ready to be defined.
+   Say so and stop; the author's workspace has a teaching skill for that.
+3. **Prepare, without showing it.** Read the paper item (PDF in
+   `../thesis/material/papers/`, section and number from
+   `docs/PAPER_MAP.md`; read the page image when symbols matter). Split it
+   into clauses. Decide the encoding choices and write the full Lean draft
+   and the tests in your head or in a scratch file, not in the library.
+   Fix, for every question you will ask, the correct answer and why.
+
+## The map
+
+The session runs on the author's learn method (teaching skill and
+learn-graph server, both outside this repository; if the server is
+missing, show the map as a mermaid block and say once that nothing
+persists). Topic name `thesis: define <item>`.
+
+`plan_set` once, before any clause is shown. Nodes, in this order:
+
+- one node per clause of the paper text (label: the clause in three or
+  four words);
+- `choices`: encoding choices;
+- one node per hand example (at least two);
+- one node per must-fail case (at least one);
+- `sign-off`.
+
+Edges: a clause that uses another comes after it; all clauses before
+`choices`; `choices` before the examples; examples before the must-fail
+cases; everything before `sign-off`. Present the map with two sentences on
+the order, ask him to confirm, end the turn. Prompts starting with `Map:`
+come from the map's buttons and are his choice of what comes next.
+
+## One clause, one cycle
+
+`plan_focus` the node, then, one question per turn:
+
+1. **Predict.** Show the paper clause, quoted with page. Ask what the Lean
+   has to say for it, or what goes wrong without it. Free recall for
+   anything he will have to explain in a meeting; multiple choice with a
+   confidence question otherwise. End the turn.
+2. **Side by side.** Resolve his prediction: what he said, what the Lean
+   says, and where they differ. Show the paper clause next to the Lean
+   clause, two columns; a third column "divergence" for anything that
+   differs from the paper text (indexing, distinctness, representation).
+   Now the clause goes into the library file.
+3. **Check by mutation.** Change the clause (drop it, flip a sign, shift
+   an index) and ask what a small instance would now do. He answers, then
+   Lean runs it. A mutation that changes nothing means the clause is dead
+   or the test is too weak: say which.
+
+Commit after every node (`define: <item>, <node> (<paper ref>)`), so the
+history shows the definition growing clause by clause and test by test.
+No push unless asked.
+
+A wrong prediction is information about the definition as often as about
+him. If his reading of the paper differs from the draft, stop and settle
+which one the paper says before continuing; a draft that turns out not to
+say what the paper says gets a row in the author's divergence log.
+
+## Choices
+
+At the `choices` node: each encoding choice with at least one alternative
+(inductive vs `Option Bool`, `Fin n` vs `Fintype`, field vs proposition,
+...), what each costs later, and a recommendation. He decides the ones
+that touch meaning; the rest are logged as proposed.
+
+## Hand examples and must-fail cases
+
+Each is its own node. Hand him the instance, with a picture or a tool to
+work in where that helps, and the calculation left to him. He gives his
+result, then the `example` in `TfnpLean/Tests/` runs (`decide` or an
+explicit witness) and the two are compared. Never show the answer key
+first. For a must-fail case (`example : ¬ ...`, see `docs/CHECKING.md`) he
+predicts that it fails and why. If it unexpectedly holds, the definition is
+too weak: go back to the clause, do not weaken the test.
+
+## Draft rules
+
+Docstring citing the paper item (`[DFHM24, Definition 1]` style), CSLib
+conventions, no `sorry` in a definition. A statement ends in `sorry` and
+that is fine.
+
+## Sign-off
+
+The last node. It is reached only when every other node has been visited
+with his own answer on it. Then:
+
+1. **Record.** `docs/DESIGN.md`: new entry (question, decision or OPEN,
    paper reference, encoding, rejected options, why, date) plus a
    divergence row for every difference from the paper text.
-   `docs/PAPER_MAP.md`: declaration name, file, status `drafted`.
-   `docs/CHECKING.md`: section for the item with the examples and
-   must-fail cases listed.
-8. **Build and check.** `lake build`, `python3 scripts/check_paper_map.py`.
-9. **Log.** `python3 scripts/log_interaction.py --task definition` (or
+   `docs/PAPER_MAP.md`: declaration name, file, status. `docs/CHECKING.md`:
+   section for the item with the examples and must-fail cases listed.
+2. **Build and check.** `lake build`, `python3 scripts/check_paper_map.py`.
+3. **His record.** Write the session record into the author's workspace
+   (hand examples with his results, his predictions in his words, verdict
+   per node, weak spots). It is a record of what he did, not an
+   explanation written for him.
+4. **Log.** `python3 scripts/log_interaction.py --task definition` (or
    `statement`) with the exact model id and honest outcome.
-10. **Commit** as `define: <item> (<paper ref>)` or `state: ...`.
+5. **Commit** as `define: <item> (<paper ref>)` or `state: ...`.
+6. **Status and freeze.** `checked` when he has answered every node
+   himself. He then freezes the file with `scripts/freeze.py`, and the
+   status becomes `frozen`. The freeze is his own sign-off; there is no
+   review step by anyone else. If nodes are open, the status stays
+   `drafted`, the map shows which, and you say so plainly.
 
-Status moves to `checked` only when Steffen has done steps 2, 5 and 6
-himself, and to `reviewed` after the supervisor's review; then Steffen freezes
-the file with `scripts/freeze.py`.
+`session_end` with where he got to, wrong predictions and whether they
+were repaired, and what is open.
+
+## Voice
+
+As in the learn method: no praise, no softening of a wrong answer, one
+question per turn, the material decides the length.

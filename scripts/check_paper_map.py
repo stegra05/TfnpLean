@@ -2,8 +2,8 @@
 """Check docs/PAPER_MAP.md against the library.
 
 Rules:
-  * status is one of: planned, on paper, drafted, checked, reviewed
-  * a row with status checked or reviewed names a Lean declaration, and that
+  * status is one of: planned, on paper, drafted, checked, frozen
+  * a row with status checked or frozen names a Lean declaration, and that
     declaration's last name component appears in TfnpLean/Tests/ (an example
     or a must-fail case exists for it)
   * every named declaration exists somewhere under TfnpLean/
@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAP = ROOT / "docs" / "PAPER_MAP.md"
-STATUSES = {"planned", "on paper", "drafted", "checked", "reviewed"}
+STATUSES = {"planned", "on paper", "drafted", "checked", "frozen"}
 
 
 def main() -> None:
@@ -38,9 +38,9 @@ def main() -> None:
             short = decl.split(".")[-1]
             if not re.search(r"\b" + re.escape(short) + r"\b", lib):
                 problems.append(f"declaration not found in library: {decl} ({item})")
-            if status_word in ("checked", "reviewed") and not re.search(r"\b" + re.escape(short) + r"\b", tests):
+            if status_word in ("checked", "frozen") and not re.search(r"\b" + re.escape(short) + r"\b", tests):
                 problems.append(f"status '{status_word}' but no test mentions {decl} ({item})")
-        elif status_word in ("checked", "reviewed"):
+        elif status_word in ("checked", "frozen"):
             problems.append(f"status '{status_word}' without a declaration: {item}")
     if problems:
         print("\n".join(problems))

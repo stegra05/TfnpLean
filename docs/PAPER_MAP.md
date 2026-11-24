@@ -3,10 +3,10 @@
 Paper item to Lean declaration to status. Status values, in order:
 `planned` (no declaration yet; plan in `PLANNED.md`), `on paper` (written next to the paper, examples
 by hand), `drafted` (Lean exists, tests exist), `checked` (four-step check
-done by me), `reviewed` (walked through with the supervisor; file frozen with
+done by me), `frozen` (my sign-off; file frozen with
 `scripts/freeze.py`). For theorems the proof state is noted after a comma:
 `sorry` or `proved`. `scripts/check_paper_map.py` enforces that `checked`
-and `reviewed` rows name a declaration that appears in `TfnpLean/Tests/`.
+and `frozen` rows name a declaration that appears in `TfnpLean/Tests/`.
 
 Paper keys: DFHM24 = Pure-Circuit (arXiv:2209.15149), MP91 = Megiddo and
 Papadimitriou 1991, Pap94 = Papadimitriou 1994, DGP05 = Daskalakis, Goldberg,

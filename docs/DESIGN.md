@@ -3,10 +3,10 @@
 One entry per decision: the question, the decision (or OPEN), the paper
 reference, how it is encoded, the rejected options, why, and the date.
 Nothing in the library changes shape without an entry here. Decisions
-marked "open", "proposed" or "to confirm" are waiting for the supervisor.
+marked "open", "proposed" or "to confirm" are waiting for the author.
 A revised decision keeps its number and records what it replaced.
 
-## Status (2026-11-12)
+## Status (2026-11-24)
 
 The entries below are the record and keep their text. This table says where
 each one stands today.
@@ -20,12 +20,12 @@ each one stands today.
 | D5 | Polynomial time behind an interface | OPEN |
 | D6 | Hardness is stated, not proved | out of date, to revise: the thesis now proves the hardness chain |
 | D7 to D11 | Pure-Circuit encoding: values, nodes, gates, instance fields, gate semantics | decided |
-| D12 | COPY and NOT are gates on two nodes | decided, to confirm with the supervisor |
-| D13 | Separate circuit types | proposed |
+| D12 | COPY and NOT are gates on two nodes | decided |
+| D13 | Separate circuit types | decided 2026-11-24 |
 | D14 | Classes are reduction closures of their canonical problems | proposed |
 | D15 | One variant per problem, cited by page | decided; End-of-Line follows DGP09, Localopt open |
 | D16, D17 | End-of-Line vertices and solution condition | decided |
-| D18 | The condition on `0^n` is a proof field of `Instance` | proposed |
+| D18 | The condition on `0^n` is a proof field of `Instance` | decided 2026-11-24 |
 | D19 | End-of-Line circuits are CSLib Boolean circuits | decided; placement superseded by D22 |
 | D20 | Imports of the End-of-Line module | decided; the file is now `TfnpLean/EndOfLine.lean` (D22) |
 | D21 | End-of-Line sanity statements, totality through a sink | decided |
