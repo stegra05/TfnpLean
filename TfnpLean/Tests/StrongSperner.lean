@@ -36,6 +36,9 @@ A point is written `![a, b]`: coordinate `0` first. The paper's coordinate value
 * **Example 1, an instance on `[3]^2`:** `lamLowOk` with both boundary conditions. Its
   solutions are the pairs `(2,2), (3,3)` and `(2,3), (3,2)`; as ordered candidates that
   is four.
+* **Example 1, `[3]^2`:** the instance `ex1` with the labelling `lamLowOk`. Its
+  solutions are the pairs `(2,2), (3,3)` and `(2,3), (3,2)`, each in both orders: four
+  candidates.
 * **Pitfall, numerals wrap:** the type `Fin 3` has no value `3`, but the numeral `3`
   written at type `Fin 3` means `3 mod 3 = 0`. A test must only use coordinate values
   below `M`, or it silently talks about a different point.
@@ -139,6 +142,22 @@ set_option maxRecDepth 100000 in
 /-- These are all: the two pairs, each in two orders, are the four solutions among the
 `81` candidates. -/
 example : (Finset.univ.filter fun xs : Candidate 2 3 => inst1.IsSolution xs).card = 4 := by
+  decide
+
+/-- Example 1: the instance on `[3]^2` with the labelling `lamLowOk`. Both boundary
+conditions hold by `decide`. -/
+def ex1 : Instance 2 3 := ⟨lamLowOk, by decide, by decide⟩
+
+/-- The points `![1, 1]` and `![2, 2]` are a solution of example 1: a diagonal step, with
+labels `(+1, +1)` and `(-1, -1)`. -/
+example : ex1.IsSolution ![![1, 1], ![2, 2]] := by decide
+
+/-- The points `![1, 2]` and `![2, 1]` are a solution of example 1: a diagonal step, with
+labels `(+1, -1)` and `(-1, +1)`. -/
+example : ex1.IsSolution ![![1, 2], ![2, 1]] := by decide
+
+/-- Example 1 has exactly four solutions: the two pairs above, each in both orders. -/
+example : (Finset.univ.filter fun xs : Candidate 2 3 => ex1.IsSolution xs).card = 4 := by
   decide
 
 end TfnpLean.StrongSperner.Tests
