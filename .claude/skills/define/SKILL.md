@@ -69,6 +69,11 @@ come from the map's buttons and are his choice of what comes next.
    Lean runs it. A mutation that changes nothing means the clause is dead
    or the test is too weak: say which.
 
+With the first clause that enters the library, open the `docs/DESIGN.md`
+entry (marked "definition in progress") and the `docs/PAPER_MAP.md` row
+(status `drafted`), and keep both current as clauses land: the rationale
+gate checks them at every turn's end, not only at sign-off.
+
 Commit after every node (`define: <item>, <node> (<paper ref>)`), so the
 history shows the definition growing clause by clause and test by test.
 No push unless asked.

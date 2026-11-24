@@ -30,6 +30,7 @@ each one stands today.
 | D20 | Imports of the End-of-Line module | decided; the file is now `TfnpLean/EndOfLine.lean` (D22) |
 | D21 | End-of-Line sanity statements, totality through a sink | decided |
 | D22 | One module per problem, classes separate, no empty modules | decided |
+| D23 | StrongSperner points `Fin N → Fin M`, signs as booleans | proposed, definition in progress |
 
 Not yet an entry: the signature of a reduction (whether the back-map sees
 the original instance, typed solutions or bit strings).
@@ -545,6 +546,31 @@ the original instance, typed solutions or bit strings).
 - **Why:** a frozen file is pinned by its path, so the rename has to come
   before the first freeze. One rule for all problems: a problem is a brick
   that needs no frame.
+
+## D23. StrongSperner points are `Fin N → Fin M`, signs are booleans (proposed)
+
+- **Question:** How are the grid `[M]^N` and the labels `{-1,+1}^N` of
+  StrongSperner represented?
+- **Date:** 2026-11-24, definition in progress (clauses are added one by
+  one, see the commit history)
+- **Decision:** A point is `Point N M := Fin N → Fin M`. A label is
+  `Label N := Fin N → Bool`, with `true` for `+1` and `false` for `-1`. A
+  labelling is `Labelling N M := Point N M → Label N`. The boundary
+  conditions are predicates on a labelling (`BoundaryLow` so far).
+- **Paper reference:** [DFHM24, Section 3.1, Definition 2, p. 10].
+- **Divergence from the paper text:** coordinate values are `0, ..., M - 1`
+  where the paper has `1, ..., M` (the paper's `x_i = 1` is `x i = 0`, its
+  `x_i = M` is `x i = M - 1`); coordinates are numbered `0, ..., N - 1`;
+  signs are booleans.
+- **Rejected:** a subtype of `ℕ` with the bounds `1 ≤ k ≤ M` (matches the
+  text, but every point carries two proofs and tests get heavier); signs as
+  the units of `ℤ` (reads `1` and `-1` as in the paper and makes the
+  opposite label a negation, but a circuit outputs bits, so booleans need
+  no conversion later).
+- **Why:** the same indexing convention as the nodes of Pure-Circuit (D8)
+  and the vertices of End-of-Line (D16).
+- **Open:** how the labelling is given by a Boolean circuit (how a grid
+  point is fed to the circuit as bits). The author's decision.
 
 ## Open
 
