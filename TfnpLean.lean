@@ -7,9 +7,11 @@ module
 
 public import TfnpLean.PureCircuit
 public import TfnpLean.EndOfLine
+public import TfnpLean.StrongSperner
 public import TfnpLean.Results.EndOfLineTotal
 public import TfnpLean.Tests.PureCircuit
 public import TfnpLean.Tests.EndOfLine
+public import TfnpLean.Tests.StrongSperner
 
 /-!
 # TfnpLean
@@ -20,8 +22,8 @@ Localopt, built on CSLib and Mathlib.
 
 The library is built in layers. Written so far:
 
-* Problems: `TfnpLean.PureCircuit` (Pure-Circuit and the gates of its variants) and
-  `TfnpLean.EndOfLine`. A problem module depends on Mathlib and CSLib only, not on the
+* Problems: `TfnpLean.PureCircuit` (Pure-Circuit and the gates of its variants),
+  `TfnpLean.EndOfLine` and `TfnpLean.StrongSperner`. A problem module depends on Mathlib and CSLib only, not on the
   frame below.
 * Results: `TfnpLean.Results.EndOfLineTotal`, the statements that test the End-of-Line
   definition (its graph reading, totality).

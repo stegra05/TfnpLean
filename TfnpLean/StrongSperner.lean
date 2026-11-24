@@ -11,9 +11,38 @@ public import Mathlib.Data.Fintype.Pi
 # StrongSperner
 
 The StrongSperner problem of Deligkas, Fearnley, Hollender and Melissourgos
-[DFHM24, Section 3.1, Definition 2, p. 10].
+[DFHM24, Section 3.1, Definition 2, p. 10]: a labelling `λ : [M]^N → {-1,+1}^N` such
+that for every `i`, `x_i = 1` implies `[λ(x)]_i = +1` and `x_i = M` implies
+`[λ(x)]_i = -1`; find points `x^(1), ..., x^(N)` that are pairwise within `ℓ∞`-distance
+`1` and whose labels cover all labels: for all `i` and all signs `ℓ` some `x^(j)` has
+`[λ(x^(j))]_i = ℓ`.
 
-Draft in progress: the clauses of the definition are added one by one.
+## Main definitions
+
+* `StrongSperner.Point`, `StrongSperner.Label`, `StrongSperner.Labelling`: the grid
+  `[M]^N`, the labels `{-1,+1}^N` and the labellings.
+* `StrongSperner.BoundaryLow`, `StrongSperner.BoundaryHigh`: the two boundary conditions.
+* `StrongSperner.Candidate`: `N` points of the grid.
+* `StrongSperner.Close`, `StrongSperner.Cover`: the two conditions on a solution.
+* `StrongSperner.Instance`: a labelling with both boundary conditions.
+* `StrongSperner.Instance.IsSolution`: the solution condition of an instance.
+
+## Implementation notes
+
+Coordinate values are `0, ..., M - 1` where the paper has `1, ..., M`, coordinates and
+points are numbered from `0`, and the signs `+1`, `-1` are `true`, `false`
+(`docs/DESIGN.md`, D23). The labelling of an instance is a function. The paper gives it
+by a Boolean circuit and leaves open how a point is encoded in bits; that encoding
+separates the problem with `N = 2` and large `M` from the problem with large `N` and
+small `M` [DFHM24, Remark 3, p. 11], so it is added with the layer that defines input
+size, not here (D23). The boundary conditions are proof fields of the instance, as the
+condition on `0^n` is for End-of-Line (D18).
+
+## References
+
+* [A. Deligkas, J. Fearnley, A. Hollender, T. Melissourgos, *Pure-Circuit: Tight
+  Inapproximability for PPAD*, J. ACM 71(5), 2024, Section 3.1, Definition 2 and
+  Remark 3][DFHM24]; page numbers from arXiv:2209.15149.
 -/
 
 @[expose] public section
@@ -77,5 +106,25 @@ def Cover (lam : Labelling N M) (xs : Candidate N M) : Prop :=
 
 instance (lam : Labelling N M) (xs : Candidate N M) : Decidable (Cover lam xs) :=
   inferInstanceAs (Decidable (∀ _ _, ∃ _, _))
+
+/-- A StrongSperner instance [DFHM24, Definition 2, p. 10]: a labelling
+`λ : [M]^N → {-1,+1}^N` satisfying both boundary conditions. The labelling is a function
+here; the circuit that computes it is added with the layer that defines input size
+(`docs/DESIGN.md`, D23). -/
+structure Instance (N M : ℕ) where
+  /-- The labelling `λ`. -/
+  lam : Labelling N M
+  /-- For every `i`: if `x_i = 1` then `[λ(x)]_i = +1`. -/
+  low : BoundaryLow lam
+  /-- For every `i`: if `x_i = M` then `[λ(x)]_i = -1`. -/
+  high : BoundaryHigh lam
+
+/-- `xs` is a solution of the instance [DFHM24, Definition 2, p. 10]: its points are
+pairwise within `ℓ∞`-distance `1` and their labels cover all labels. -/
+def Instance.IsSolution (I : Instance N M) (xs : Candidate N M) : Prop :=
+  Close xs ∧ Cover I.lam xs
+
+instance (I : Instance N M) (xs : Candidate N M) : Decidable (I.IsSolution xs) :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
 end TfnpLean.StrongSperner

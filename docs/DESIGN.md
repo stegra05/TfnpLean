@@ -30,7 +30,7 @@ each one stands today.
 | D20 | Imports of the End-of-Line module | decided; the file is now `TfnpLean/EndOfLine.lean` (D22) |
 | D21 | End-of-Line sanity statements, totality through a sink | decided |
 | D22 | One module per problem, classes separate, no empty modules | decided |
-| D23 | StrongSperner points `Fin N → Fin M`, signs as booleans | proposed, definition in progress |
+| D23 | StrongSperner: points `Fin N → Fin M`, signs as booleans, labelling as a function, boundary conditions as fields | encoding proposed; the last two decided 2026-11-24; hand examples in progress |
 
 Not yet an entry: the signature of a reduction (whether the back-map sees
 the original instance, typed solutions or bit strings).
@@ -578,8 +578,19 @@ the original instance, typed solutions or bit strings).
   no conversion later).
 - **Why:** the same indexing convention as the nodes of Pure-Circuit (D8)
   and the vertices of End-of-Line (D16).
-- **Open:** how the labelling is given by a Boolean circuit (how a grid
-  point is fed to the circuit as bits). The author's decision.
+- **Decided by the author, 2026-11-24:** (1) An instance holds the
+  labelling as a function. The paper gives it by a Boolean circuit and
+  leaves open how a point is encoded in bits; that encoding is what
+  separates the problem with `N = 2` and large `M` (binary) from the
+  problem with large `N` and small `M` (unary) [DFHM24, Remark 3], so it is
+  added with the layer that defines input size, and one definition serves
+  both. Rejected: a CSLib circuit with binary coordinates now (fixes the
+  `N = 2` flavour, a second definition would be needed). Cost: until that
+  layer exists an `Instance` is not yet the paper's instance, and it looks
+  different from End-of-Line, which has circuits. (2) The boundary
+  conditions are proof fields of `Instance`, as in D18. Rejected: a promise
+  outside the instance. The solution condition is
+  `Instance.IsSolution I xs := Close xs ∧ Cover I.lam xs`.
 
 ## Open
 
