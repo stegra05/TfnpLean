@@ -12,7 +12,14 @@ weak.linter.mathlibStandardSet = true
 [[require]]
 name = "cslib"
 git = "https://github.com/leanprover/cslib"
-rev = "cd48dc2ae0e13e563d5f7085b19e170c5c273eb2"
+rev = "98f9a62ac1fafa0d5091bbd78bc24091c5923aab"
+
+# cslib-frontier (formerly complexitylib) at its tag v4.36.0-rc2: polynomial time and the
+# reduction layer (docs/DESIGN.md, D5). The CSLib pin and the toolchain follow it.
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/complexitylib.git"
+rev = "7eac41b3aac7cc522411eccfd900b870b1174334"
 
 [[lean_lib]]
 name = "TfnpLean"

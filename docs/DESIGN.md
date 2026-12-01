@@ -17,12 +17,12 @@ each one stands today.
 | D2 | Pure-Circuit is a constraint problem, not a CSLib circuit | decided |
 | D3 | All gates of Section 2.1 in one type; the gate set is a parameter | decided |
 | D4 | Lean module system and CSLib file conventions | decided |
-| D5 | Polynomial time behind an interface | OPEN |
+| D5 | Polynomial time behind an interface | decided 2026-11-24, supervisor agrees 2026-11-25: cslib-frontier at a pinned commit; pinned 2026-12-01 to its tag `v4.36.0-rc2`; its definitions are not hand-checked yet |
 | D6 | Hardness is stated, not proved | out of date, to revise: the thesis now proves the hardness chain |
 | D7 to D11 | Pure-Circuit encoding: values, nodes, gates, instance fields, gate semantics | decided |
 | D12 | COPY and NOT are gates on two nodes | decided |
 | D13 | Separate circuit types | decided 2026-11-24 |
-| D14 | Classes are reduction closures of their canonical problems | proposed |
+| D14 | Classes are reduction closures of their canonical problems | decided 2026-11-24: PPAD from the library's own End-of-Line |
 | D15 | One variant per problem, cited by page | decided; End-of-Line follows DGP09, Localopt open |
 | D16, D17 | End-of-Line vertices and solution condition | decided |
 | D18 | The condition on `0^n` is a proof field of `Instance` | decided 2026-11-24 |
@@ -53,6 +53,10 @@ the original instance, typed solutions or bit strings).
   (`Cslib.Turing.SingleTapeTM.PolyTimeComputable`) and is reviewed and hosted by the Lean
   organisation. Contributing back is a possible end goal, which fixes
   conventions now: module system, copyright headers, namespace style.
+- **Status 2026-12-01:** pins revised by D5: CSLib `98f9a62a`, Lean
+  v4.36.0-rc2, and cslib-frontier (formerly complexitylib) added as a
+  second dependency at a pinned commit, for polynomial time and the
+  reduction layer. CSLib stays the base for circuits and conventions.
 
 ## D2. Pure-Circuit is a constraint problem, not a CSLib circuit
 
@@ -151,6 +155,31 @@ the original instance, typed solutions or bit strings).
   the real name `Cslib.Turing.SingleTapeTM.PolyTimeComputable`, and the
   `PPAD.lean` docstring to DGP05 Section 3, p. 3 (citations only; files
   unlocked for the edit and locked again).
+- **Status 2026-11-24:** decided by the author: option (a), with
+  polynomial time and the reduction layer taken from cslib-frontier
+  (formerly complexitylib) at a pinned commit, on Lean v4.36. Basis: a
+  throwaway test of 2026-11-13 in which the library built unchanged
+  against it and the typed End-of-Line reduced to theirs with the
+  verifier's running time proved. Definitions imported from there get
+  the same hand check as the library's own. Not done yet: the dependency
+  in `lakefile.toml`, and the revision of D1, which rejected
+  complexitylib as a base.
+- **Status 2026-11-25:** the supervisor agrees, on the conditions the
+  author set: the commit is fixed and the imported definitions are read
+  and checked by hand before anything is built on them.
+- **Status 2026-12-01:** the commit is fixed by the author: cslib-frontier
+  (github.com/cslib-community/complexitylib) at `7eac41b3`, its tag
+  `v4.36.0-rc2` of 2026-11-28, the last commit on that toolchain. With it
+  CSLib moves to `98f9a62a` (cslib-frontier's own pin) and the toolchain to
+  Lean v4.36.0-rc2; this revises the pins of D1. Why the tag: upstream has
+  no releases and changes by about 200 commits a day, so the tag is the
+  only commit upstream itself marks. Cost: a release candidate of Lean,
+  and a pin that ages quickly. Basis: the library builds unchanged on
+  these pins, and the test of 2026-11-13 (typed End-of-Line reduces to
+  theirs and lies in their `PPAD`) passes unchanged. Nothing in the
+  library imports cslib-frontier yet. Still open: the hand check of
+  `SearchReducible`, `ComputableInPolyTime`, `PPAD` and `EndOfLine` at
+  this commit, and the reduction signature.
 
 ## D6. Hardness is stated, not proved (proposed, to confirm)
 
@@ -349,6 +378,12 @@ the original instance, typed solutions or bit strings).
   but a second shape next to PPAD's).
 - **Why:** if PLS does not fit the construction PPAD used, the abstraction
   is wrong, and that shows early.
+- **Status 2026-11-24:** decided by the author for PPAD: the class is
+  the closure of the library's own End-of-Line (DGP09, D15). Cost:
+  cslib-frontier defines its own `PPAD` from a different End-of-Line (no
+  promise, isolated vertices are not solutions), so the two are distinct
+  objects in Lean. The library's End-of-Line reduces to theirs (test of
+  2026-11-13); the reverse reduction is untested and deferred.
 
 ## D15. One variant per problem, cited by page
 
