@@ -48,7 +48,7 @@ J. ACM 56(3), 2009.
 | DFHM24 §4.1: Pure-Circuit reduces to ε-GCircuit | | | planned |
 | CDT09 Lemma 5.7, Pap94: ε-GCircuit in PPAD | | | planned, proved or cited open |
 | DFHM24 App. A.1: all-garbage not a solution with PURIFY | `TfnpLean.PureCircuit.Tests.norCycle` | `TfnpLean/Tests/PureCircuit.lean` | drafted (MF1) |
-| MP91 §1: search problem | | `TfnpLean/SearchProblem.lean` | planned |
+| DGP09 §3.1 p. 201: search problem (inputs, solution sets; types in place of strings, D24) | `TfnpLean.SearchProblem` | `TfnpLean/SearchProblem.lean` | drafted |
 | MP91 §1: total search problem | | `TfnpLean/SearchProblem.lean` | planned |
 | MP91 §1: FP | | `TfnpLean/PolyTime.lean` | planned, model open (D5) |
 | MP91 §1: TFNP | | `TfnpLean/TFNP.lean` | planned |

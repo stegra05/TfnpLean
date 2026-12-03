@@ -32,8 +32,7 @@ each one stands today.
 | D22 | One module per problem, classes separate, no empty modules | decided |
 | D23 | StrongSperner: points `Fin N → Fin M`, signs as booleans, labelling as a function, boundary conditions as fields | decided 2026-11-24 |
 
-Not yet an entry: the signature of a reduction (whether the back-map sees
-the original instance, typed solutions or bit strings).
+| D24 | Search problems and reductions are the library's own; cslib-frontier gives polynomial time only | decided 2026-12-03; definition in progress |
 
 ## D1. Base: CSLib on top of Mathlib
 
@@ -628,6 +627,35 @@ the original instance, typed solutions or bit strings).
   outside the instance. The solution condition is
   `Instance.IsSolution I xs := Close xs ∧ Cover I.lam xs`.
 
+## D24. Search problems and reductions are the library's own (definition in progress)
+
+- **Question:** Does the library take its reduction from cslib-frontier
+  (`SearchReducible`) or define it?
+- **Date:** 2026-12-03
+- **Decision (author):** the library defines search problems and
+  reductions itself, following [DGP09, Section 3.1, pp. 201 to 202].
+  cslib-frontier is used for polynomial time only (D5). The logical core
+  (`TfnpLean.SearchProblem`, `TfnpLean.Reduction`) does not import it; the
+  running-time conditions are a layer on top.
+- **Paper reference:** DGP09, Section 3.1, pp. 201 to 202.
+- **Rejected:** cslib-frontier's `SearchReducible`. It is a statement that
+  maps exist, not an object carrying them, so a concrete reduction cannot
+  be run on a small instance; its solutions are bit strings, while the
+  library's problems have typed solutions; and it would make a moving
+  upstream definition a foundation of every result.
+- **Why:** the library should be as self-contained as possible, and its
+  checking method (examples and must-fail cases on concrete objects) needs
+  the maps.
+- **Cost:** identity and composition are proved here; cslib-frontier's
+  results about its own problems do not apply without a bridge theorem.
+- **Encoding, as clauses land:**
+  - `SearchProblem`: a type of inputs, a type of candidates, and the
+    relation `IsSolution x y` for the paper's `y ∈ S_x`. Divergence from
+    the paper text: inputs and solutions are types, not strings over an
+    alphabet; the strings, the length bound `|x|^k` and the
+    polynomial-time decidability of `y ∈ S_x` come with the running-time
+    layer.
+
 ## Open
 
 - Namespace: `TfnpLean` for now; a CSLib contribution would use `Cslib`.
@@ -635,5 +663,5 @@ the original instance, typed solutions or bit strings).
 - The circuit core (D13) and the `0^n` condition (D18): proposed, to
   confirm with the supervisor.
 - Hardness as a proof target (D6): entry to revise.
-- The signature of a reduction: no entry yet.
+- The reduction (D24): definition in progress.
 - Which text Localopt follows (D15).
