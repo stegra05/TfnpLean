@@ -9,13 +9,15 @@ public import TfnpLean.SearchProblem
 public import TfnpLean.EndOfLine
 public import TfnpLean.StrongSperner
 public import TfnpLean.PureCircuit
+public import TfnpLean.GridLines
 public import TfnpLean.Results.EndOfLineTotal
 
 /-!
 # The problems as search problems
 
 Each problem of the library is defined in its own module on its own objects, for a fixed
-size: `EndOfLine.Instance n`, `StrongSperner.Instance N M`, `PureCircuit.Instance S n`.
+size: `EndOfLine.Instance n`, `StrongSperner.Instance N M`, `PureCircuit.Instance S n`,
+`GridLines.Instance m`.
 This module brings each into the shape `TfnpLean.SearchProblem`, the shape reductions are
 stated in. An input of the search problem is a size together with an instance of that
 size, and its candidates are the candidates of that size (`docs/DESIGN.md`, D25).
@@ -27,6 +29,7 @@ size, and its candidates are the candidates of that size (`docs/DESIGN.md`, D25)
   `M ≥ 2`.
 * `PureCircuit.problem S`: Pure-Circuit with gate set `S`, inputs on `n` nodes for every
   `n`.
+* `GridLines.problem`: lines on a grid, inputs on the grid of side `2^m` for every `m`.
 
 ## Main statements
 
@@ -76,5 +79,13 @@ def PureCircuit.problem (S : Finset PureCircuit.GateType) : SearchProblem where
   Instance := Σ n, PureCircuit.Instance S n
   Solution x := Fin x.1 → PureCircuit.Value
   IsSolution x a := x.2.IsSolution a
+
+/-- Lines on a grid as a search problem (`docs/DESIGN.md`, D33): an input is a number of
+bits `m` per coordinate with an instance on the grid of side `2^m`, a candidate is a point
+of that grid. -/
+def GridLines.problem : SearchProblem where
+  Instance := Σ m, GridLines.Instance m
+  Solution x := GridLines.Point x.1
+  IsSolution x u := x.2.IsSolution u
 
 end TfnpLean

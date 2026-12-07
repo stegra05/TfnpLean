@@ -31,7 +31,7 @@ each one stands today.
 | D21 | End-of-Line sanity statements, totality through a sink | decided |
 | D22 | One module per problem, classes separate, no empty modules | decided |
 | D23 | StrongSperner: points `Fin N → Fin M`, signs as booleans, labelling as a function, boundary conditions as fields | decided 2026-11-24 |
-| D24 | Search problems and reductions are the library's own; cslib-frontier gives polynomial time only | decided 2026-12-03; definition in progress |
+| D24 | Search problems and reductions are the library's own; cslib-frontier gives polynomial time only | decided 2026-12-03; definition in progress; one exception since 2026-12-07: the circuits of D33 |
 | D25 | The candidates of a search problem depend on the input; an input carries its size | decided 2026-12-07 |
 | D26 | Corollary 2.2, NOR by OR and NOT: one helper node per node, filler gates | decided 2026-12-07 |
 | D27 | The running-time layer: encodings are part of the problem; PPAD from the encoded End-of-Line | decided 2026-12-07 |
@@ -39,6 +39,8 @@ each one stands today.
 | D29 | StrongSperner is written down as a circuit, with `M` in binary and in unary | decided 2026-12-07 |
 | D30 | StrongSperner with `N = 2` is a problem of its own | decided 2026-12-07 |
 | D31 | An unproved arrow is a theorem with `sorry`; the audit allows `sorry` in theorems only | decided 2026-12-07 |
+| D32 | StrongSperner inputs have `N ≥ 2` and `M ≥ 2` | decided 2026-12-07 |
+| D33 | End-of-Line is reduced to lines on a grid (`GridLines`, working name); the circuits of the reduction come from cslib-frontier's compilation theorem | proved in Lean 2026-12-07; the circuits from the compilation theorem: decided by the author 2026-12-07; target, name and clause (E3): proposed by the assistant, to confirm by the author |
 
 ## D1. Base: CSLib on top of Mathlib
 
@@ -995,6 +997,124 @@ each one stands today.
   candidate; no instance with `N = 1` has a solution; no instance with
   `M = 1`), `Tests/StrongSpernerEncoded.lean`. Not read by the author.
 
+## D33. End-of-Line is reduced to lines on a grid (in part proposed)
+
+- **Question:** The hardness chain starts with "End-of-Line can be
+  reduced to StrongSperner with `N = 2`" [DFHM24, Remark 3, p. 11], which
+  the literature takes in two steps: from End-of-Line to a problem about
+  lines drawn on a planar grid, and from there to Sperner in two
+  dimensions [CD06]. What is the problem in the middle, how is the
+  End-of-Line graph drawn on the grid, and where do the two circuits of
+  the drawing come from?
+- **Date:** 2026-12-07
+- **Status:** proved in Lean (`EndOfLine.reducesTo_gridLines`, no
+  `sorry`, standard axioms only). Decisions 1 and 2 are proposed by the
+  assistant and are to be confirmed by the author, who has not read the
+  definitions or the proof. Decision 3 was taken by the assistant and
+  confirmed by the author on 2026-12-07, on the summary of its cost.
+- **Decision 1, the target problem** (`TfnpLean/GridLines.lean`, working
+  name `GridLines`): End-of-Line on the points of a `2^m` by `2^m` grid.
+  Two circuits `S'`, `P'` on `m + m` bits. There is an edge `u → v` if
+  (E1) `S'(u) = v` and `P'(v) = u`, (E2) `v - u` is a unit step along an
+  axis, (E3) not both `S'(v) = u` and `P'(u) = v`. A solution is a leaf
+  other than the origin `o`: a point with exactly one edge, counted in
+  and out. An instance satisfies `P'(o) = o`, `S'(o) = e₁`,
+  `P'(e₁) = o`, so `o` is a leaf and `m ≥ 1`.
+  - (E3) is in the definition: no grid segment carries an edge in both
+    directions. The next step, to StrongSperner in two dimensions, reads
+    the graph segment by segment and needs this. The other places for it
+    are a promise on the instance, or the next reduction.
+  - Solutions are leaves, as in [CD06, Definition 8], and not the formula
+    of End-of-Line (D17): with that formula every point without an edge
+    would be a solution.
+  - "No successor" is the point itself, as for End-of-Line; (E2) discards
+    it.
+  - A point is written as the `m` bits of its first coordinate, lowest
+    first, then the `m` bits of its second coordinate. An input is
+    written down as `m` in unary and the two circuit codes
+    (`TfnpLean/GridLinesEncoded.lean`), as End-of-Line is (D27).
+  - The equations `S'(o) = e₁` and `P'(e₁) = o` are stated as: `S'(o)`
+    has the coordinates `1` and `0`, and `P'(S'(o)) = o`. This is the same
+    condition and needs no name for `e₁`, which is not a point for
+    `m = 0`.
+- **Decision 2, the drawing** (`TfnpLean/Results/GridDrawing.lean`): an
+  End-of-Line instance on `n` bits is drawn on the grid of side
+  `2^(n+2)`. The vertex `z`, read as a number with its lowest bit first,
+  sits at `(4z + 1, 4z + 1)`. The edge `z → z'` is an L: along the row of
+  `z` to the column of `z'`, then along that column. A feeder
+  `(0,0) → (1,0) → (1,1)` leads from the origin into the vertex `0`.
+  Where the run of a row and the run of a column cross, each entrance is
+  joined to the exit of the other run around a corner [CD06, Figure 2,
+  p. 6]. The back-map drops the two lowest bits of the first coordinate.
+  - The drawing is defined by two rule tables (`outRule`, `inRule`) that
+    answer for one point from two questions about the lines: where does
+    the row of my cell run to, and where does the column of my cell come
+    from. There is no global picture in Lean that the tables are compared
+    with: the tables are the definition, and correctness is proved from
+    local facts about them (`GridDrawing.inDir_move`,
+    `GridDrawing.exists_center_of_isSome_ne`) without following a line.
+  - The lines are read on numbers, with "no edge" as "the vertex itself"
+    (`EndOfLine.outLine`, `EndOfLine.innLine`). A self-loop of the
+    End-of-Line graph is not drawn.
+- **Decision 3, the circuits (author, 2026-12-07)**
+  (`TfnpLean/Results/EndOfLineToGridLinesPolyTime.lean`): the two
+  circuits of the drawing are not written down gate by gate. Each
+  candidate of the drawing is shown to be a polynomial-time function of
+  the code of the input and the bits of a point, and cslib-frontier's
+  compilation theorem
+  `Cslib.Complexity.CircuitValue.exists_uniformCircuitFamily` turns such a
+  function into circuits whose codes are polynomial-time computable from
+  the code of the input. The circuits are chosen from that theorem
+  (`succCircuit`, `predCircuit`).
+- **Paper reference:** DFHM24, Remark 3, p. 11 (the step is cited, not
+  described). CD06 (ECCC TR06-037; its numbering is used throughout, the
+  journal version was not consulted): Definition 8, p. 6 (RLEAFD), Section
+  4 and Figure 2, pp. 6 to 7 (the plan of the step and the crossing
+  gadget), Lemma 4, p. 7. The target is not RLEAFD and the layout is not
+  theirs, so nothing here is a quotation; what is taken from CD06 is the
+  plan of the step and the rewiring at a crossing. The L-shaped routes
+  with the vertices on the diagonal are described in the module
+  documentation of cslib-frontier's `SpernerHardness.lean`; only that
+  description was read, not its proof.
+- **Alternatives:**
+  - Target: RLEAFD as in [CD06, Definition 8], the subgraphs of one fixed
+    planar grid graph. Then the layout is part of the problem, and the
+    report leaves the check of its hardness proof to the reader
+    [CD06, Lemma 4, p. 7].
+    `GridLines` restricts the edges by two local conditions and contains
+    no layout.
+  - Target: no problem in the middle, End-of-Line straight to
+    StrongSperner with `N = 2`. One longer proof instead of two.
+  - Layout: spacing 3 as in [CD06], with the vertex `0` at the origin.
+    With cells of side 4 the cell of a point is its high bits, the side of
+    the grid is exactly `2^(n+2)`, and the feeder removes the case "the
+    vertex `0` has no outgoing edge".
+  - Circuits: built by hand from two copies each of `S` and `P` and
+    wiring linear in `n`. That gives a bound on the number of gates and a
+    computable forward map; it needs a library of circuit gadgets
+    (comparison, addition of one, selection) and their correctness proofs,
+    which does not exist here.
+- **Why:** the compilation theorem replaces all gate-level work by one
+  running-time argument on numbers, which `fun_prop` closes from the rule
+  tables. The statement proved is the one the frame asks for (D27):
+  both maps of the reduction are polynomial-time computable on codes.
+- **Cost:**
+  - The forward map is noncomputable (`Classical.choose` on the
+    compilation theorem), so no instance of the reduction can be
+    evaluated; the tests run the rule tables and the back-map, not the
+    circuits.
+  - No bound on the number of gates of `S'`, `P'` is stated.
+  - The reduction now rests on more of cslib-frontier than polynomial
+    time (D5, D24): the compilation theorem under
+    `Problems/CircuitValue` and the circuit evaluator. These
+    definitions are not hand-checked.
+  - `GridLines` has nothing to cite for its own hardness or totality.
+    Totality is not stated in Lean and is not needed for this step.
+  - One more problem and a working name.
+- **Checked by:** `Tests/GridLines.lean` (G1 to G4 and controls in
+  `docs/CHECKING.md`), `Tests/EndOfLineToGridLines.lean` (two worked
+  drawings on the 16 by 16 grid, D1 to D3). Not read by the author.
+
 ## Open
 
 - Namespace: `TfnpLean` for now; a CSLib contribution would use `Cslib`.
@@ -1004,3 +1124,6 @@ each one stands today.
 - Hardness as a proof target (D6): entry to revise.
 - The reduction (D24): definition in progress.
 - Which text Localopt follows (D15).
+- Lines on a grid (D33): the target problem and its name, the place of
+  clause (E3), and how the layout is attributed. Proposed, to confirm by
+  the author.

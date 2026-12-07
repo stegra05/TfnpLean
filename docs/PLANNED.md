@@ -214,13 +214,18 @@ declaration exists.
 Problems:
 
 * StrongSperner [DFHM24, Section 3.1, Definition 2, p. 10].
-* 2D Sperner. Open: its own definition after [CD06], or StrongSperner with
-  `N = 2` and a large grid as in [DFHM24, Remark 3, p. 11].
+* Lines on a grid: written, `TfnpLean/GridLines.lean` (D33, proposed).
+* 2D Sperner: StrongSperner with `N = 2` and `M` in binary
+  [DFHM24, Remark 3, p. 11], written as `StrongSperner.encodedTwoDim`
+  (D30).
 * ε-GCircuit [DFHM24, Definition 3, from CDT09].
 
 Hardness, one statement per step:
 
-* End-of-Line reduces to 2D Sperner [DFHM24, Remark 3; CD06].
+* End-of-Line reduces to lines on a grid [DFHM24, Remark 3; CD06]: proved,
+  `TfnpLean/Results/EndOfLineToGridLinesPolyTime.lean` (D33).
+* Lines on a grid reduce to StrongSperner with `N = 2` [DFHM24, Remark 3;
+  CD06].
 * 2D Sperner reduces to StrongSperner, by snake embedding [DFHM24, Remark 3;
   CDT09].
 * StrongSperner reduces to Pure-Circuit [DFHM24, Section 3.2, Lemmas 3.2 to

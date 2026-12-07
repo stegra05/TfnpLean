@@ -172,6 +172,83 @@ All of these were predicted or worked by the author on 2026-11-24 before
 Lean ran them, clause by clause (points are named here as in the paper,
 counted from 1).
 
+### G1. Lines on a grid: the origin is not a solution
+
+Instance: example 1 on the grid `{0,1}²`, the line
+`(0,0) → (1,0) → (1,1)` (tables `S₁`, `P₁` in
+`TfnpLean/Tests/GridLines.lean`). Candidate: the origin.
+Expected: a leaf, and not a solution. The three equations at the origin
+make it a leaf in every instance, so a definition without "other than the
+origin" would be trivial.
+
+### G2. Lines on a grid: a leaf has exactly one edge
+
+Example 1. `(0,1)` has no edge and `(1,0)` has two.
+Expected: neither is a solution. With the formula of End-of-Line (D17) in
+place of "leaf", every point without an edge would be a solution.
+
+### G3. Lines on a grid: an edge is a unit step, (E2)
+
+Example 2: `S'(1,0) = (0,1)` and `P'(0,1) = (1,0)`.
+Expected: (E1) holds, the step is diagonal, there is no edge, and `(1,0)`
+is the only solution.
+
+### G4. Lines on a grid: no edge with an edge running back, (E3)
+
+Example 3: `(1,1)` and `(0,1)` propose each other in both directions.
+Expected: (E1) and (E2) hold both ways and neither is an edge; `(1,0)` is
+the only solution. Without (E3) both points would have two edges, which
+changes no solution here; the clause is for the next reduction, which
+needs every grid segment to carry at most one edge (D33).
+
+### Must-hold controls, lines on a grid
+
+- Example 1 has exactly the edges `(0,0) → (1,0)` and `(1,0) → (1,1)` and
+  exactly the solution `(1,1)`.
+- On example 1 "leaf" agrees with "exactly one of the edge to `S'(u)` and
+  the edge from `P'(u)`" (`GridLines.isLeaf_iff`).
+- A point is written first coordinate first: `(1,0)` is `10` and `(0,1)`
+  is `01`; reading the bits gives the point back.
+- The instance built from the CSLib circuits `(x, y) ↦ (1, y)` and
+  `(x, y) ↦ (0, y)` satisfies the three equations at the origin and has
+  the three other points as solutions; with `S' = P' = id` the equations
+  fail.
+
+### D1 to D3. The drawing of an End-of-Line graph on the grid
+
+Two End-of-Line graphs on four vertices, drawn on the 16 by 16 grid by
+the rule tables (`TfnpLean/Tests/EndOfLineToGridLines.lean`). The vertex
+`z` sits at `(4z + 1, 4z + 1)`.
+
+- Drawing 1, the line `0 → 1 → 3 → 2` (example 1 of End-of-Line): the
+  line from the origin reaches `(9,9)`, the place of the vertex `2`, after
+  34 steps. The points with exactly one edge are the origin and `(9,9)`.
+- Drawing 2, the line `0 → 2 → 1 → 3`: the runs of two edges cross at
+  `(9,5)`. After the rewiring the line from the origin reaches `(13,13)`,
+  the place of the vertex `3`, after 26 steps, and the places of the
+  vertices `1` and `2` lie on a cycle of 16 steps. The points with exactly
+  one edge are the origin and `(13,13)`.
+- D1, must fail: the centre of the crossing, `(9,5)`, has no edge. A
+  drawing without the rule for crossings has four edges there.
+- D2, must fail: the place of a vertex that is not an end of its line is
+  not a leaf (drawing 1, the vertex `1` at `(5,5)` has both edges).
+- D3, control: the two tables describe the same edges: wherever a point
+  has an outgoing edge, the predecessor candidate of its successor
+  candidate is the point itself.
+- The feeder: `(0,0) → (1,0) → (1,1)`.
+- On the grid of drawing 1 as maps of points (`S'₁`, `P'₁`) the only
+  solution of lines on a grid is `(9,9)`, and the back-map sends `(9,9)`
+  to the vertex `2` and `(13,13)` to the vertex `3`.
+- From the tables of End-of-Line: a vertex is read as a number with its
+  lowest bit first, and the string `ab` of the End-of-Line tests has `a`
+  at index `0`. So example 1 of End-of-Line (`00 → 01 → 11 → 10`) is the
+  line `0 → 2 → 3 → 1` on numbers, a third drawing. Its only leaf other
+  than the origin is `(5,5)`, the place of the vertex `1`, and the
+  back-map returns `10`, the one solution of example 1.
+
+None of G1 to G4 or D1 to D3 was predicted or worked by the author; the
+expected values are the assistant's (D33).
+
 ## Later definitions
 
 Each of search problems, TFNP, reductions, Localopt, PPAD and PLS gets its

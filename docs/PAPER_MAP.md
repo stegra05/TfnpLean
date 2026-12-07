@@ -43,7 +43,15 @@ J. ACM 56(3), 2009.
 | DFHM24 Def. 2 (§3.1, p. 10): StrongSperner, cover condition | `TfnpLean.StrongSperner.Cover` | `TfnpLean/StrongSperner.lean` | frozen, D23 |
 | DFHM24 Def. 2 (§3.1, p. 10): StrongSperner instance (labelling as a function, boundary conditions as fields; circuit open, D23) | `TfnpLean.StrongSperner.Instance` | `TfnpLean/StrongSperner.lean` | frozen, D23 |
 | DFHM24 Def. 2 (§3.1, p. 10): solution of a StrongSperner instance | `TfnpLean.StrongSperner.Instance.IsSolution` | `TfnpLean/StrongSperner.lean` | frozen, D23 |
-| DFHM24 Remark 3 (p. 11), CD06: End-of-Line reduces to 2D Sperner | | | planned, own definition or StrongSperner with N = 2 open |
+| DFHM24 Remark 3 (p. 11), CD06 Def. 8 (p. 6): the problem between End-of-Line and Sperner in two dimensions, as lines on a grid (own definition, not RLEAFD; D33, proposed) | `TfnpLean.GridLines.Edge`, `TfnpLean.GridLines.IsLeaf`, `TfnpLean.GridLines.IsSolution`, `TfnpLean.GridLines.Instance`, `TfnpLean.GridLines.Instance.IsSolution` | `TfnpLean/GridLines.lean` | drafted |
+| Sanity: reading the bits of a grid point gives the point back | `TfnpLean.GridLines.bitsPoint_pointBits`, `TfnpLean.GridLines.pointBits_injective` | `TfnpLean/GridLines.lean` | drafted, proved |
+| Lines on a grid as a search problem and written down (D25, D27, D33) | `TfnpLean.GridLines.problem`, `TfnpLean.GridLines.encoded` | `TfnpLean/Problems.lean`, `TfnpLean/GridLinesEncoded.lean` | drafted |
+| Sanity: a point of the grid has at most one edge out and one edge in; a leaf has exactly one of the two | `TfnpLean.GridLines.outDegree_eq`, `TfnpLean.GridLines.inDegree_eq`, `TfnpLean.GridLines.isLeaf_iff` | `TfnpLean/Results/GridLinesDegree.lean` | drafted, proved |
+| CD06 §4 and Fig. 2 (pp. 6 to 7): an End-of-Line graph drawn on a grid, crossings rewired (own layout: cells of side 4, vertices on the diagonal, L-shaped routes, feeder; D33) | `TfnpLean.GridDrawing.outRule`, `TfnpLean.GridDrawing.inRule`, `TfnpLean.GridDrawing.succ`, `TfnpLean.GridDrawing.pred` | `TfnpLean/Results/GridDrawing.lean` | drafted |
+| The drawing: both tables describe the same edges; a point with exactly one edge is the place of a vertex with exactly one edge | `TfnpLean.GridDrawing.inDir_move`, `TfnpLean.GridDrawing.outDir_opp_move`, `TfnpLean.GridDrawing.succ_ne_pred`, `TfnpLean.GridDrawing.exists_center_of_isSome_ne` | `TfnpLean/Results/GridDrawing.lean` | drafted, proved |
+| DFHM24 Remark 3 (p. 11), CD06 §4: End-of-Line reduces to lines on a grid, correctness of the back-map | `TfnpLean.GridLines.IsDrawing`, `TfnpLean.EndOfLine.back`, `TfnpLean.EndOfLine.isSolution_back` | `TfnpLean/Results/EndOfLineToGridLines.lean` | drafted, proved |
+| DFHM24 Remark 3 (p. 11), CD06 §4: End-of-Line reduces to lines on a grid in polynomial time (circuits from cslib-frontier's compilation theorem, D33) | `TfnpLean.EndOfLine.toGridLines`, `TfnpLean.EndOfLine.reducesTo_gridLines` | `TfnpLean/Results/EndOfLineToGridLinesPolyTime.lean` | drafted, proved |
+| DFHM24 Remark 3 (p. 11), CD06: lines on a grid reduce to StrongSperner with `N = 2` | | | planned |
 | DFHM24 Remark 3 (p. 11), CDT09: 2D Sperner reduces to StrongSperner (snake embedding) | | | planned |
 | DFHM24 §3.2, Lemmas 3.2 to 3.6: StrongSperner reduces to Pure-Circuit | | | planned |
 | DFHM24 Def. 3: ε-GCircuit | | | planned |
