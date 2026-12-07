@@ -19,3 +19,5 @@ jobs:
         run: python3 scripts/freeze.py --check
       - name: Paper map consistent
         run: python3 scripts/check_paper_map.py
+      - name: README map up to date
+        run: python3 scripts/readme_map.py --check

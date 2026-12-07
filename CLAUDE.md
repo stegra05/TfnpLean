@@ -47,7 +47,7 @@ local skills for supervision; they are not part of this repository.
   audit, paper map.
 - Statement first: every paper item becomes a declaration with a docstring
   citing the paper, then `sorry`, then a proof. Update `docs/PAPER_MAP.md`
-  when a status changes.
+  when a status changes, then redraw the README map (`python3 scripts/readme_map.py`).
 - Follow CSLib conventions: copyright header, `module`, `public import`,
   `/-! -/` module docstrings with references, Mathlib naming
   (`UpperCamelCase` types, `lowerCamelCase` defs, `snake_case` theorems),
