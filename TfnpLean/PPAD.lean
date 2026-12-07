@@ -7,7 +7,6 @@ module
 
 public import TfnpLean.TFNP
 public import TfnpLean.Problems
-public import CslibFrontier.Computability.Complexity.Classes.TFNP.Subclasses
 public import CslibFrontier.Computability.Circuit.Boolean.EvaluationTime
 
 /-!
@@ -34,10 +33,12 @@ solution condition is checked by evaluating the two circuits in polynomial time)
 
 ## Implementation notes
 
-An input, a number of bits `n` with the circuits `S` and `P`, is written down as
-cslib-frontier writes down an End-of-Line instance: `n` and the codes of the two circuits
-(`Cslib.Complexity.encEndOfLine`). A candidate, a vertex on `n` bits, is written down as
-its list of `n` bits (D27).
+An input, a number of bits `n` with the circuits `S` and `P`, is written down as `n` in
+unary and the codes of the two circuits, `P` first (`EndOfLine.encCode`). The code of a
+circuit and its encoding are cslib-frontier's (`Cslib.Complexity.CircuitCode`); from
+there the library takes polynomial time and how a circuit is written down, and none of
+its problems or classes (D27). A candidate, a vertex on `n` bits, is written down as its
+list of `n` bits.
 
 ## References
 
@@ -52,12 +53,13 @@ its list of `n` bits (D27).
 namespace TfnpLean
 
 open Cslib.Circuits Cslib.Circuits.Boolean
-open Cslib.Complexity (CircuitCode encEndOfLine)
+open Cslib.Complexity (CircuitCode)
+open Turing.MultiTapeTM (encPair encUnary)
 
 namespace EndOfLine
 
-/-- An input as cslib-frontier presents an End-of-Line instance: the number of bits, the
-code of the predecessor circuit, the code of the successor circuit. -/
+/-- An input as numbers and codes: the number of bits, the code of the predecessor
+circuit, the code of the successor circuit. -/
 def toCode (x : Σ n, Instance n) : ℕ × CircuitCode × CircuitCode :=
   (x.1, x.2.P.code, x.2.S.code)
 
@@ -69,13 +71,18 @@ theorem toCode_injective : Function.Injective toCode := by
   obtain rfl := Circuit.code_injective hS
   rfl
 
+/-- The encoding of an input as numbers and codes: `n` in unary, then the two circuit
+codes. -/
+abbrev encCode : (ℕ × CircuitCode × CircuitCode) ↪ List Bool :=
+  encPair encUnary (encPair Boolean.encCode Boolean.encCode)
+
 /-- End-of-Line with its encoding: an input is encoded through its code, a vertex as the
 list of its bits. -/
 def encoded : EncodedProblem where
   toSearchProblem := EndOfLine.problem
   encInstance :=
     (⟨toCode, toCode_injective⟩ : (Σ n, Instance n) ↪ ℕ × CircuitCode × CircuitCode).trans
-      encEndOfLine
+      encCode
   encSolution _ := ⟨List.ofFn, List.ofFn_injective⟩
 
 end EndOfLine

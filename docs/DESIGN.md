@@ -35,6 +35,7 @@ each one stands today.
 | D25 | The candidates of a search problem depend on the input; an input carries its size | decided 2026-12-07 |
 | D26 | Corollary 2.2, NOR by OR and NOT: one helper node per node, filler gates | decided 2026-12-07 |
 | D27 | The running-time layer: encodings are part of the problem; PPAD from the encoded End-of-Line | decided 2026-12-07 |
+| D28 | Pure-Circuit is written down as a list of gates; numbers in unary, two bits per value | decided 2026-12-07 |
 
 ## D1. Base: CSLib on top of Mathlib
 
@@ -786,9 +787,10 @@ each one stands today.
     `TFNP`: `FNP` and total.
   - `classOf C`: the problems of `TFNP` that reduce to `C`; `Hard`,
     `Complete`. `PPAD := classOf EndOfLine.encoded` (D14).
-  - End-of-Line is encoded as cslib-frontier encodes its own instances:
-    the number of bits and the codes of the two circuits
-    (`encEndOfLine`); a vertex as its list of bits.
+  - End-of-Line is encoded as the number of bits in unary and the codes
+    of the two circuits (`EndOfLine.encCode`, written out in the library
+    since 2026-12-07; the same words as cslib-frontier's `encEndOfLine`);
+    a vertex as its list of bits.
 - **Paper reference:** DGP09, Section 3.1, pp. 201 to 202. Divergences:
   the paper's `S_x ⊆ Σ^{|x|^k}` is read as "length at most a polynomial";
   the paper's problems are sets of strings, here the strings are the
@@ -809,13 +811,47 @@ each one stands today.
     and neither does `PolyTimeReduction`; for total problems the two
     agree.
   - `ComputableInPolyTime` is not yet hand-checked by the author (D5).
-  - No encoding yet for StrongSperner and Pure-Circuit. StrongSperner
+  - No encoding yet for StrongSperner (Pure-Circuit: D28). StrongSperner
     needs the labelling as a circuit (D23), and the choice of how `N` and
     `M` are written down decides which regime of [DFHM24, Remark 3] an
     instance belongs to.
   - That End-of-Line is in `FNP` is not proved; `EndOfLine.complete_PPAD`
     takes it as a hypothesis.
-  - No tests yet for this layer.
+  - No tests yet for the classes; the first reduction with running time
+    and its tests are D28.
+  - From cslib-frontier the library imports the machine modules
+    (polynomial time, encoders and their rules) and the circuit codes,
+    and none of its problems, reductions or classes (author, 2026-12-07:
+    as little of it as sensibly possible).
+
+## D28. Pure-Circuit is written down as a list of gates
+
+- **Question:** An input of Pure-Circuit is a set of gates
+  (`PureCircuit.Instance`, frozen). A bit string has an order. What is
+  the input that is written down, and how are gates and values written?
+- **Date:** 2026-12-07
+- **Decision (author, 2026-12-07):** the input is a number of nodes `n`
+  and a list of gates (`ListInstance`), valid if the set of its gates is
+  an instance. The same gates in another order are another input with
+  the same solutions. Chosen by the author's defaults, on a proposal: a
+  gate is four numbers in unary (type number, `u`, `v`, `w`; `0` in the
+  last place for COPY and NOT), an assignment is two bits per node.
+- **Paper reference:** DFHM24, Definition 1. The paper does not say how
+  an instance is written down.
+- **Alternative:** one input per set, its gates in a fixed sorted order.
+  Every reduction would then have to output sorted lists and prove that
+  in polynomial time.
+- **Why:** a reduction rewrites the list gate by gate, and for maps over
+  lists cslib-frontier has rules, so the running time of the first case
+  of Corollary 2.2 is one line (`rawRewrite_polyTime`). Unary costs
+  nothing: every node is the output of a gate, so an input on `n` nodes
+  has at least `n / 2` gates.
+- **Cost:** two inputs for one circuit; `listToSet` and `setToList` say
+  that the problem on lists and the problem on sets reduce to each other
+  with the identity as back-map (without running time: a set has no
+  canonical order to compute).
+- **Checked by:** `Tests/PureCircuitEncoded.lean`, the three-node instance
+  written down by hand. Not yet read by the author.
 
 ## Open
 

@@ -64,6 +64,9 @@ J. ACM 56(3), 2009.
 | DGP09 §3.1 p. 201, MP91 §1: TFNP | `TfnpLean.TFNP` | `TfnpLean/TFNP.lean` | drafted (D27) |
 | DGP09 §3.1 p. 202: a class as the total search problems reducible to one problem; hard, complete (D14) | `TfnpLean.classOf`, `TfnpLean.Hard`, `TfnpLean.Complete` | `TfnpLean/TFNP.lean` | drafted |
 | Sanity: the defining problem is complete for its class; hardness travels forwards, membership backwards | `TfnpLean.complete_classOf_self`, `TfnpLean.Hard.of_reducesTo`, `TfnpLean.mem_classOf_of_reducesTo` | `TfnpLean/TFNP.lean` | drafted, proved |
+| DFHM24 Def. 1, Cor. 2.2: Pure-Circuit written down, inputs as lists of gates (D28) | `TfnpLean.PureCircuit.ListInstance`, `TfnpLean.PureCircuit.listProblem`, `TfnpLean.PureCircuit.encoded` | `TfnpLean/PureCircuitEncoded.lean` | drafted |
+| Sanity: Pure-Circuit on lists and on sets reduce to each other | `TfnpLean.PureCircuit.listToSet`, `TfnpLean.PureCircuit.setToList` | `TfnpLean/PureCircuitEncoded.lean` | drafted, proved (no running time) |
+| DFHM24 Cor. 2.2, first case, in polynomial time (D26, D28) | `TfnpLean.PureCircuit.norToPurifyNotOrPolyTime`, `TfnpLean.PureCircuit.reducesTo_purifyNotOr` | `TfnpLean/Results/PureCircuitVariantsPolyTime.lean` | drafted, proved |
 | DGP09 §3.1 pp. 201 to 202 (Pap94 §2): polynomial-time reduction, on encoded problems (D27) | `TfnpLean.EncodedProblem`, `TfnpLean.PolyTimeReduction`, `TfnpLean.ReducesTo` | `TfnpLean/PolyTime.lean` | drafted |
 | Sanity: polynomial-time reductions compose, the identity is one; totality travels backwards | `TfnpLean.PolyTimeReduction.trans`, `TfnpLean.PolyTimeReduction.refl`, `TfnpLean.ReducesTo.isTotal` | `TfnpLean/PolyTime.lean` | drafted, proved |
 | Sanity: reductions compose, the identity is a reduction | `TfnpLean.Reduction.trans`, `TfnpLean.Reduction.refl` | `TfnpLean/Reduction.lean` | drafted |

@@ -6,7 +6,7 @@ Authors: Steffen Grabert
 module
 
 public import TfnpLean.Reduction
-public import CslibFrontier.Computability.Complexity.Classes.TFNP
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime
 
 /-!
 # Encoded search problems and polynomial-time reductions
@@ -58,6 +58,19 @@ anything.
 namespace TfnpLean
 
 open Turing.MultiTapeTM
+
+/-- Polynomial time is a statement about the encoded words only. If the inputs of `f` are
+written down as the inputs of `f'` are (`e` names the input of `f'` with the same word),
+and the outputs agree as words, then the machine for `f'` computes `f`. This carries a
+proof on plain data (numbers, lists) over to a function on the library's own types. -/
+theorem computableInPolyTime_of_enc_eq {α α' β β' : Type} {encIn : α ↪ List Bool}
+    {encIn' : α' ↪ List Bool} {encOut : β ↪ List Bool} {encOut' : β' ↪ List Bool}
+    {f : α → β} {f' : α' → β'} (e : α → α') (h : ComputableInPolyTime f' encIn' encOut')
+    (hin : ∀ a, encIn a = encIn' (e a)) (hout : ∀ a, encOut (f a) = encOut' (f' (e a))) :
+    ComputableInPolyTime f encIn encOut := by
+  obtain ⟨t, s, ht, hs, k, State, hfinite, tm, htm⟩ := h
+  exact ⟨t, s, ht, hs, k, State, hfinite, tm, fun a => by
+    simpa only [hin a, hout a] using htm (e a)⟩
 
 /-- A search problem together with an encoding of its inputs and, for each input, of its
 candidates as bit strings. The length of the encoded input is the input size that
