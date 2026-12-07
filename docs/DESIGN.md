@@ -31,8 +31,9 @@ each one stands today.
 | D21 | End-of-Line sanity statements, totality through a sink | decided |
 | D22 | One module per problem, classes separate, no empty modules | decided |
 | D23 | StrongSperner: points `Fin N → Fin M`, signs as booleans, labelling as a function, boundary conditions as fields | decided 2026-11-24 |
-
 | D24 | Search problems and reductions are the library's own; cslib-frontier gives polynomial time only | decided 2026-12-03; definition in progress |
+| D25 | The candidates of a search problem depend on the input; an input carries its size | decided 2026-12-07 |
+| D26 | Corollary 2.2, NOR by OR and NOT: one helper node per node, filler gates | decided 2026-12-07 |
 
 ## D1. Base: CSLib on top of Mathlib
 
@@ -649,12 +650,118 @@ each one stands today.
 - **Cost:** identity and composition are proved here; cslib-frontier's
   results about its own problems do not apply without a bridge theorem.
 - **Encoding, as clauses land:**
-  - `SearchProblem`: a type of inputs, a type of candidates, and the
-    relation `IsSolution x y` for the paper's `y ∈ S_x`. Divergence from
+  - `SearchProblem`: a type of inputs, for each input a type of
+    candidates (D25), and the relation `IsSolution x y` for the paper's
+    `y ∈ S_x`. Divergence from
     the paper text: inputs and solutions are types, not strings over an
     alphabet; the strings, the length bound `|x|^k` and the
     polynomial-time decidability of `y ∈ S_x` come with the running-time
     layer.
+  - `SearchProblem.IsTotal`: `∀ x, ∃ y, A.IsSolution x y`, the paper's
+    "`S_x ≠ ∅` for all `x ∈ I_S`". No divergence.
+  - `Reduction`, the pair: `f : A.Instance → B.Instance` and
+    `g : (x : A.Instance) → B.Solution (f x) → A.Solution x` (D25). Divergence from [DGP09],
+    decided by the author: the back-map receives the original input next
+    to the solution, where [DGP09] writes `g(y)`. This is the form of
+    [Pap94, Section 2] ("`g (x, y)` is a legal output of problem `A` on
+    input `x`") and of [JPY88] ("`g` maps (solution of `f(x)`, `x`) pairs
+    to solutions of `x`"). It contains the [DGP09] form (a back-map that
+    ignores the input), and back-maps that look a position up in the
+    input cannot be written without it. Cost: reducibility with this
+    back-map is at least as wide as with `g(y)`, so a class defined as a
+    reduction closure is at least as large.
+  - `Reduction.correct`: `∀ x y, B.IsSolution (f x) y → A.IsSolution x (g x y)`,
+    the paper's "for every `y ∈ T_f(x)`, `g(y) ∈ S_x`", with `g x y` for
+    `g(y)` as above. No further divergence.
+  - Test M1 (2026-12-04, `TfnpLean/Tests/Reduction.lean`): the pair
+    `f x = x`, `g x y = y` from FIRSTMAX to MAXINDEX is not a reduction;
+    on `[3, 7, 7]` the solution `3` of `f x` is mapped to a non-solution.
+    With "there is a `y`" in place of "every `y`" the pair would pass, by
+    `y = 2`. Positions count from `1`, as in the hand calculation.
+  - `Reduction.refl` and `Reduction.trans` (2026-12-07): the identity is
+    `f x = x`, `g x y = y`; the composite of `r` from `A` to `B` and `s`
+    from `B` to `C` is `f x = s.f (r.f x)`,
+    `g x z = r.g x (s.g (r.f x) z)`. Because the back-map sees the input,
+    the back-map of `s` is given `r.f x`, the input of `B` that `r`
+    produced, not `x`. Maps written by the author by hand first.
+  - `Reduction.nonempty_of_isTotal` (2026-12-07,
+    `TfnpLean/Results/ReductionUntimed.lean`): if `A` is total and `B` has
+    an input, a reduction from `A` to `B` exists (`f` constant, `g`
+    returns a solution of `x` and ignores `y`). Consequence: classes,
+    hardness and every "reduces to" statement of the library are stated
+    with the running-time layer, never with the bare `Reduction`; a bare
+    `Reduction` is of interest only as an explicit pair of maps.
+
+## D25. The candidates of a search problem depend on the input
+
+- **Question:** `EndOfLine.Instance n`, `StrongSperner.Instance N M` and
+  `PureCircuit.Instance S n` are defined for a fixed size, and their
+  candidates (`Vertex n`, `Candidate N M`, `Fin n → Value`) have that size
+  in the type. A search problem has inputs of every size. What is its type
+  of candidates?
+- **Date:** 2026-12-07
+- **Decision (author):** `SearchProblem.Solution : Instance → Type`. An
+  input of a problem is a size together with an instance of that size
+  (`Σ n, EndOfLine.Instance n`), and its candidates are the candidates of
+  that size. The back-map of a reduction becomes
+  `g : (x : A.Instance) → B.Solution (f x) → A.Solution x`.
+- **Paper reference:** DGP09, Section 3.1, p. 201. Divergence: in the
+  paper all solutions are strings and a string of the wrong length is not
+  in `S_x`; here a candidate of the wrong size cannot be written down.
+- **Rejected:** (a) one type of candidates with the size bundled in
+  (`Σ m, Vertex m`, a solution only if `m = n`). It is the paper's
+  wording and leaves `SearchProblem` unchanged, but every back-map needs a
+  size test, a cast and a value for the wrong-size case. (b) One search
+  problem per size: input size would be constant and polynomial time
+  would mean nothing.
+- **Why:** a test on one size-changing reduction in both shapes
+  (2026-12-07): with dependent candidates the back-map and its
+  correctness proof are one line each; with the size bundled the back-map
+  carries the size test and a junk value. The back-map already sees the
+  input (D24); with dependent candidates that is forced by the types.
+- **Cost:** a second divergence from the paper's text in `SearchProblem`;
+  the signature of `Reduction` changes after its first hand check
+  (2026-12-04), the correctness clause keeps its shape. Not tested: the
+  encoding of dependent candidates as strings for the running-time layer.
+- **Encoding:** `TfnpLean/Problems.lean`: `EndOfLine.problem`,
+  `StrongSperner.problem`, `PureCircuit.problem S`, and
+  `EndOfLine.problem_isTotal` from the totality theorem of D21. `N` and
+  `M` are both part of a StrongSperner input; the two regimes of
+  [DFHM24, Remark 3] differ in how input size is counted, which belongs to
+  the running-time layer.
+
+## D26. Corollary 2.2, NOR by OR and NOT: one helper node per node
+
+- **Question:** [DFHM24, Corollary 2.2] replaces every NOR gate by an OR
+  gate and a NOT gate, which needs one new node per NOR gate. How are the
+  new nodes numbered?
+- **Date:** 2026-12-07
+- **Decision (author):** the rewritten instance has `n + n` nodes. Node
+  `i` is the original node `i` (`old i`), node `n + i` is its helper
+  (`helper i`). `NOR(u, v → w)` becomes `OR(u, v → helper w)` and
+  `NOT(helper w → w)`. `PURIFY(u → v, w)` is kept, and the helpers of its
+  outputs get the filler gates `NOT(v → helper v)` and
+  `NOT(w → helper w)`.
+- **Paper reference:** DFHM24, Corollary 2.2 and its proof, p. 9. The
+  paper says "first using an OR gate and then a NOT gate" and does not
+  number the nodes. Divergence: the filler gates are not in the paper.
+- **Rejected:** exactly one new node per NOR gate (`n` plus the number of
+  NOR gates). It is the construction as drawn by hand, but the gates are a
+  set, and numbering the NOR gates needs an enumeration of that set.
+- **Why:** every node has to be the output of exactly one gate
+  (Definition 1), so an unused helper needs a gate. A filler gate
+  constrains its helper only: no solution on the original nodes is lost or
+  added. The instance stays of linear size.
+- **Direction:** the reduction goes from `{NOR, PURIFY}` to
+  `{PURIFY, NOT, OR}`. It carries hardness to the variant. Membership of
+  the variant needs the opposite direction and is not in the proof of the
+  corollary.
+- **Encoding:** `TfnpLean/Results/PureCircuitVariants.lean`:
+  `Gate.replaceNor`, `Instance.replaceNor`, `Gate.nor_of_or_not`,
+  `norToPurifyNotOr`. Tests on the three-node instance in
+  `TfnpLean/Tests/PureCircuitVariants.lean`, with a mutation (AND in place
+  of OR).
+- **Open:** the other gate sets of the corollary (NAND; NOT with AND).
 
 ## Open
 

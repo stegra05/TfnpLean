@@ -31,7 +31,9 @@ J. ACM 56(3), 2009.
 | DFHM24 §2.1: COPY, NOT, OR, AND, NAND satisfied | `TfnpLean.PureCircuit.Gate.Satisfied` | `TfnpLean/PureCircuit.lean` | drafted |
 | DFHM24 Cor. 2.2: choice of gate types | `TfnpLean.PureCircuit.GateType`, `TfnpLean.PureCircuit.norPurify`, field `Instance.allowed` | `TfnpLean/PureCircuit.lean` | drafted |
 | DFHM24 Cor. 2.2 proof: NOT from PURIFY and NAND, NOR from OR and NOT | `TfnpLean.PureCircuit.Tests.notGadget`, `TfnpLean.PureCircuit.Tests.norGadget` | `TfnpLean/Tests/PureCircuit.lean` | drafted |
-| DFHM24 Cor. 2.2: variants reduce to NOR + PURIFY | | `TfnpLean/Results/PureCircuitVariants.lean` | planned |
+| DFHM24 Cor. 2.2, first case: NOR + PURIFY reduces to PURIFY + NOT + OR (D26) | `TfnpLean.PureCircuit.norToPurifyNotOr`, `TfnpLean.PureCircuit.Instance.replaceNor` | `TfnpLean/Results/PureCircuitVariants.lean` | drafted, proved (no running time) |
+| DFHM24 Cor. 2.2 proof: NOR from OR and NOT | `TfnpLean.PureCircuit.Gate.nor_of_or_not` | `TfnpLean/Results/PureCircuitVariants.lean` | drafted, proved |
+| DFHM24 Cor. 2.2: NOR + PURIFY reduces to the other gate sets (NAND; NOT with AND) | | `TfnpLean/Results/PureCircuitVariants.lean` | planned |
 | DFHM24 Thm. 2.1: Pure-Circuit in PPAD | | `TfnpLean/Results/PureCircuitInPPAD.lean` | planned, proof through ε-GCircuit (rows below) |
 | DFHM24 Thm. 2.1: Pure-Circuit PPAD-hard | | `TfnpLean/Results/PureCircuitPPADHard.lean` | planned, proof along the chain below (D6 to revise) |
 | DFHM24 Cor. 2.3: structural restrictions | | | out of scope |
@@ -48,12 +50,19 @@ J. ACM 56(3), 2009.
 | DFHM24 §4.1: Pure-Circuit reduces to ε-GCircuit | | | planned |
 | CDT09 Lemma 5.7, Pap94: ε-GCircuit in PPAD | | | planned, proved or cited open |
 | DFHM24 App. A.1: all-garbage not a solution with PURIFY | `TfnpLean.PureCircuit.Tests.norCycle` | `TfnpLean/Tests/PureCircuit.lean` | drafted (MF1) |
-| DGP09 §3.1 p. 201: search problem (inputs, solution sets; types in place of strings, D24) | `TfnpLean.SearchProblem` | `TfnpLean/SearchProblem.lean` | drafted |
-| MP91 §1: total search problem | | `TfnpLean/SearchProblem.lean` | planned |
+| DGP09 §3.1 p. 201: search problem (inputs, solution sets; types in place of strings, D24; candidates depend on the input, D25) | `TfnpLean.SearchProblem` | `TfnpLean/SearchProblem.lean` | drafted |
+| DGP09 §3.1 p. 201 (MP91 §1): total search problem | `TfnpLean.SearchProblem.IsTotal` | `TfnpLean/SearchProblem.lean` | drafted |
+| DGP09 §3.1 pp. 201 to 202 (Pap94 §2): reduction, the pair f, g and correctness (back-map sees the input, D24; its type names f(x), D25) | `TfnpLean.Reduction` | `TfnpLean/Reduction.lean` | drafted |
+| DGP09 §3.1 p. 202: correctness asks for every solution of f(x), not one | `TfnpLean.Reduction.Tests.no_reduction_with_identity_maps` | `TfnpLean/Tests/Reduction.lean` | drafted (M1) |
+| Sanity: without a bound on the maps, every total problem reduces to every problem with an input | `TfnpLean.Reduction.nonempty_of_isTotal` | `TfnpLean/Results/ReductionUntimed.lean` | drafted, proved |
+| DGP09 §3.1 p. 202: End-of-Line as a search problem, inputs of every size (D25) | `TfnpLean.EndOfLine.problem` | `TfnpLean/Problems.lean` | drafted |
+| DGP09 §3.1 p. 202: End-of-Line is a total search problem | `TfnpLean.EndOfLine.problem_isTotal` | `TfnpLean/Problems.lean` | drafted, proved |
+| DFHM24 Def. 2 (p. 10): StrongSperner as a search problem, N and M part of the input (D25) | `TfnpLean.StrongSperner.problem` | `TfnpLean/Problems.lean` | drafted |
+| DFHM24 Def. 1, Cor. 2.2: Pure-Circuit with gate set S as a search problem (D25) | `TfnpLean.PureCircuit.problem` | `TfnpLean/Problems.lean` | drafted |
 | MP91 §1: FP | | `TfnpLean/PolyTime.lean` | planned, model open (D5) |
 | MP91 §1: TFNP | | `TfnpLean/TFNP.lean` | planned |
 | Pap94 §2: polynomial-time reduction | | `TfnpLean/Reduction.lean` | planned |
-| Sanity: reductions compose, the identity is a reduction | | `TfnpLean/Reduction.lean` | planned |
+| Sanity: reductions compose, the identity is a reduction | `TfnpLean.Reduction.trans`, `TfnpLean.Reduction.refl` | `TfnpLean/Reduction.lean` | drafted |
 | DGP09 §3.1 p. 202: vertices {0,1}^n, 0^n | `TfnpLean.EndOfLine.Vertex`, `TfnpLean.EndOfLine.zeros` | `TfnpLean/EndOfLine.lean` | checked |
 | DGP09 §3.1 p. 202: End-of-Line solution condition (on functions) | `TfnpLean.EndOfLine.IsSolution` | `TfnpLean/EndOfLine.lean` | checked |
 | DGP09 §3.1 p. 202: edge x → y iff y = S(x) and x = P(y); sink, source | `TfnpLean.EndOfLine.Edge`, `TfnpLean.EndOfLine.IsSink`, `TfnpLean.EndOfLine.IsSource` | `TfnpLean/EndOfLine.lean` | checked |

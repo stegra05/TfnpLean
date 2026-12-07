@@ -108,11 +108,13 @@ variants, [DFHM24, Corollary 2.2]; their statements live in
 * [Pap94, Section 2] (reductions between search problems).
 * [MP91, Section 1].
 
-## `TfnpLean/Results/PureCircuitVariants.lean`: Result: Pure-Circuit gate-set variants reduce to each other
+## `TfnpLean/Results/PureCircuitVariants.lean`: Result: Pure-Circuit with NOR and PURIFY reduces to its gate-set variants
 
 The first reductions in the library stay inside Pure-Circuit: the gate sets of
 [DFHM24, Corollary 2.2] (PURIFY with NOR or NAND; PURIFY and NOT with OR or AND)
-each reduce to and from `norPurify`, the gate set of Definition 1. All of them are
+are each reduced to from `norPurify`, the gate set of Definition 1 (the direction the
+proof of the corollary shows; it carries hardness). The case PURIFY, NOT, OR exists
+(D26); the others are planned. All of them are
 `Instance S n` for a gate set `S` (`docs/DESIGN.md`, D3), so a reduction maps
 `Instance S n` to `Instance S' m`. The gate sets of the corollary are named here,
 together with the statements.
