@@ -66,6 +66,8 @@ J. ACM 56(3), 2009.
 | Sanity: the defining problem is complete for its class; hardness travels forwards, membership backwards | `TfnpLean.complete_classOf_self`, `TfnpLean.Hard.of_reducesTo`, `TfnpLean.mem_classOf_of_reducesTo` | `TfnpLean/TFNP.lean` | drafted, proved |
 | DFHM24 Def. 2 p. 10: StrongSperner with the labelling given by a Boolean circuit (D29) | `TfnpLean.StrongSperner.CircuitInstance`, `TfnpLean.StrongSperner.labelling`, `TfnpLean.StrongSperner.circuitProblem` | `TfnpLean/StrongSpernerEncoded.lean` | drafted |
 | DFHM24 Thm. 3.1 and Remark 3: `M` in binary and `M` in unary as two problems (D29) | `TfnpLean.StrongSperner.encodedBinary`, `TfnpLean.StrongSperner.encodedUnary` | `TfnpLean/StrongSpernerEncoded.lean` | drafted |
+| DFHM24 Remark 3 p. 11: StrongSperner with `N = 2` and `M` in binary (D30) | `TfnpLean.StrongSperner.twoDimProblem`, `TfnpLean.StrongSperner.encodedTwoDim` | `TfnpLean/StrongSpernerEncoded.lean` | drafted |
+| Sanity: the two-dimensional problem is a special case of `M` in binary | `TfnpLean.StrongSperner.twoDimToBinary`, `TfnpLean.StrongSperner.twoDim_reducesTo_binary` | `TfnpLean/StrongSpernerEncoded.lean` | drafted, proved |
 | Sanity: different points are written differently; circuits to functions | `TfnpLean.StrongSperner.pointBits_injective`, `TfnpLean.StrongSperner.circuitToFunction` | `TfnpLean/StrongSpernerEncoded.lean` | drafted, proved |
 | DFHM24 Thm. 3.1: StrongSperner with `M` in unary reduces to `M` in binary | | `TfnpLean/StrongSpernerEncoded.lean` | planned |
 | DFHM24 Def. 1, Cor. 2.2: Pure-Circuit written down, inputs as lists of gates (D28) | `TfnpLean.PureCircuit.ListInstance`, `TfnpLean.PureCircuit.listProblem`, `TfnpLean.PureCircuit.encoded` | `TfnpLean/PureCircuitEncoded.lean` | drafted |

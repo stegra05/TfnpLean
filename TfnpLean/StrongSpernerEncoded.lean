@@ -18,7 +18,8 @@ public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.P
 
 StrongSperner with its labelling given by a Boolean circuit, as in the paper ("Input: A
 Boolean circuit computing a labeling", [DFHM24, Definition 2, p. 10]), and written down as
-a bit string in two ways (`docs/DESIGN.md`, D23, D27, D29).
+a bit string in two ways (`docs/DESIGN.md`, D23, D27, D29), with the two-dimensional case
+as a problem of its own (D30).
 
 `TfnpLean.StrongSperner.Instance` has the labelling as a function. A function on the grid
 `[M]^N` can only be written down as a table with `M ^ N` rows. The input that is written
@@ -38,6 +39,8 @@ it is polynomially large (the source of the reduction to Pure-Circuit, Section 3
 * `StrongSperner.circuitProblem`: StrongSperner on these inputs, as a search problem.
 * `StrongSperner.encodedBinary`, `StrongSperner.encodedUnary`: the same with `M` and the
   coordinates of a candidate written in binary, and in unary.
+* `StrongSperner.encodedTwoDim`: StrongSperner with `N = 2` and `M` in binary, the problem
+  of [DFHM24, Remark 3] that End-of-Line reduces to and the snake embedding starts from.
 
 ## Main statements
 
@@ -45,6 +48,8 @@ it is polynomially large (the source of the reduction to Pure-Circuit, Section 3
   labelling of the grid is the labelling of some function on bits.
 * `StrongSperner.circuitToFunction`: the problem on circuits reduces to the problem on
   functions, with the identity as back-map.
+* `StrongSperner.twoDim_reducesTo_binary`: the two-dimensional problem reduces to the
+  problem with `M` in binary in polynomial time; it is a special case.
 
 ## Implementation notes
 
@@ -72,7 +77,7 @@ namespace TfnpLean.StrongSperner
 
 open Cslib.Circuits Cslib.Circuits.Boolean
 open Cslib.Complexity (CircuitCode)
-open Turing.MultiTapeTM (encPair encUnary encNat encList)
+open Turing.MultiTapeTM (ComputableInPolyTime encPair encUnary encNat encList encBits)
 
 variable {N M : ℕ}
 
@@ -186,5 +191,51 @@ def encodedUnary : EncodedProblem where
       (encPair encUnary (encPair encUnary Boolean.encCode))
   encSolution _ :=
     (⟨coords, coords_injective⟩ : _ ↪ List (List ℕ)).trans (encList (encList encUnary))
+
+/-! ### Two dimensions -/
+
+/-- StrongSperner in two dimensions on inputs given by circuits: an input is a side length
+`M` and a circuit for a labelling of the grid `[M]^2`, a candidate is two points. -/
+def twoDimProblem : SearchProblem where
+  Instance := Σ M, CircuitInstance 2 M
+  Solution x := Candidate 2 x.1
+  IsSolution x xs := x.2.toInstance.IsSolution xs
+
+/-- A two-dimensional input as a number and a code: `M` and the code of the circuit. -/
+def twoDimCode (x : Σ M, CircuitInstance 2 M) : ℕ × CircuitCode := (x.1, x.2.circuit.code)
+
+theorem twoDimCode_injective : Function.Injective twoDimCode := by
+  rintro ⟨M, C, h₁, h₂⟩ ⟨M', C', h₁', h₂'⟩ h
+  simp only [twoDimCode, Prod.mk.injEq] at h
+  obtain ⟨rfl, hC⟩ := h
+  obtain rfl := Circuit.code_injective hC
+  rfl
+
+/-- StrongSperner with `N = 2` and `M` in binary [DFHM24, Remark 3, p. 11]: an input is
+written down as `M` in binary and the code of the circuit, a candidate as its coordinates
+in binary. The dimension is fixed and is not written down. -/
+def encodedTwoDim : EncodedProblem where
+  toSearchProblem := twoDimProblem
+  encInstance :=
+    (⟨twoDimCode, twoDimCode_injective⟩ : (Σ M, CircuitInstance 2 M) ↪ ℕ × CircuitCode).trans
+      (encPair encNat Boolean.encCode)
+  encSolution _ :=
+    (⟨coords, coords_injective⟩ : _ ↪ List (List ℕ)).trans (encList (encList encNat))
+
+/-- The two-dimensional problem is a special case of the problem with `M` in binary: the
+forward map writes the dimension `2` in front, the back-map is the identity. -/
+def twoDimToBinary : PolyTimeReduction encodedTwoDim encodedBinary where
+  f x := ⟨2, x.1, x.2⟩
+  g _ xs := xs
+  correct _ _ h := h
+  f_polyTime := by
+    have h : ComputableInPolyTime (fun q : ℕ × CircuitCode => ((2 : ℕ), q))
+        (encPair encNat Boolean.encCode)
+        (encPair encUnary (encPair encNat Boolean.encCode)) := by fun_prop
+    exact computableInPolyTime_of_enc_eq twoDimCode h (fun _ => rfl) (fun _ => rfl)
+  g_polyTime := ⟨Prod.snd, .snd _ encBits, fun _ _ => rfl⟩
+
+/-- StrongSperner with `N = 2` reduces to StrongSperner with `M` in binary. -/
+theorem twoDim_reducesTo_binary : ReducesTo encodedTwoDim encodedBinary := ⟨twoDimToBinary⟩
 
 end TfnpLean.StrongSperner

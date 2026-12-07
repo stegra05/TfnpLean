@@ -37,6 +37,8 @@ each one stands today.
 | D27 | The running-time layer: encodings are part of the problem; PPAD from the encoded End-of-Line | decided 2026-12-07 |
 | D28 | Pure-Circuit is written down as a list of gates; numbers in unary, two bits per value | decided 2026-12-07 |
 | D29 | StrongSperner is written down as a circuit, with `M` in binary and in unary | decided 2026-12-07 |
+| D30 | StrongSperner with `N = 2` is a problem of its own | decided 2026-12-07 |
+| D31 | An unproved arrow is a theorem with `sorry`; the audit allows `sorry` in theorems only | decided 2026-12-07 |
 
 ## D1. Base: CSLib on top of Mathlib
 
@@ -905,6 +907,51 @@ each one stands today.
     to decode its argument; untested.
 - **Checked by:** `Tests/StrongSpernerEncoded.lean`. Not read by the
   author.
+
+## D30. StrongSperner with `N = 2` is a problem of its own
+
+- **Question:** `encodedBinary` (D29) contains every dimension `N`. The
+  reduction from End-of-Line ends in dimension two, and the snake
+  embedding starts from dimension two [DFHM24, Remark 3, p. 11]. A
+  reduction *from* `encodedBinary` would have to handle every `N`. What
+  is the problem between these two arrows?
+- **Date:** 2026-12-07
+- **Decision (author, 2026-12-07):** a third named problem,
+  `StrongSperner.encodedTwoDim`: inputs are `M` and a circuit for a
+  labelling of `[M]^2`, with `M` in binary. Chosen by the assistant's
+  defaults: `N` is the literal `2` in the types and is not written down;
+  candidates are written as in `encodedBinary`.
+- **Paper reference:** DFHM24, Remark 3, p. 11: "End-of-Line can be
+  reduced to StrongSperner with `N = 2` and exponentially large `M`".
+- **Alternative:** a general restriction of an encoded problem to the
+  inputs with a property (`N = 2` as a proof). The candidates would then
+  have the type `Candidate N M` with `N = 2` only known by a proof, and
+  every map of the two arrows would carry that proof along.
+- **Why:** the two arrows build and take apart two-dimensional instances
+  point by point; with the literal `2` no casts are needed.
+- **Cost:** one more problem. `twoDim_reducesTo_binary` ties it to
+  `encodedBinary`: it is a special case, so its hardness gives the
+  hardness of `encodedBinary`.
+- **Checked by:** `Tests/StrongSpernerEncoded.lean` (the square `[2]^2`).
+  Not read by the author.
+
+## D31. An unproved arrow is a theorem with `sorry`
+
+- **Question:** Statements come first and proofs later (`CLAUDE.md`,
+  rule 3: "`sorry` is allowed in statements as the work queue, never
+  hidden in a definition"). `scripts/AxiomAudit.lean` failed on every
+  `sorry`, in theorems too. How is an arrow stated before it is proved?
+- **Date:** 2026-12-07
+- **Decision (author, 2026-12-07):** the audit allows `sorryAx` in
+  theorems and prints the theorems that rest on it; in every other
+  declaration it still fails. A reduction is an object with data, so an
+  unproved arrow is stated as the theorem `ReducesTo A B` with `sorry`,
+  and the `PolyTimeReduction` is defined when its proofs exist.
+- **Why:** the audit now does what its docstring and rule 3 already said.
+  A definition built from an unproved theorem still fails, so no `sorry`
+  can hide in data.
+- **Cost:** a theorem proved from an unproved theorem passes the audit;
+  the audit lists both, and the sorry census counts the source.
 
 ## Open
 

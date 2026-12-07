@@ -24,6 +24,8 @@ circuit is three NOT gates, one per input.
 * **Example:** the circuit of three NOT gates computes the labelling of the cube, is an
   instance, and has the solution of example 2.
 * **Example:** a candidate as numbers.
+* **Example:** the square `[2]^2` with two NOT gates as an input of the two-dimensional
+  problem; the reduction to the problem with `M` in binary writes `N = 2` in front.
 * **Must fail:** the circuit that copies its inputs breaks the first boundary condition.
 * **Mutation:** with one bit per coordinate for `M = 3` the coordinates `0` and `2` are
   written the same.
@@ -84,5 +86,24 @@ example : ¬ BoundaryLow (labelling copyCircuit) := by decide
 `2` have the same lowest bit. With `width 3 = 2` bits they differ. -/
 example : (0 : ℕ).testBit 0 = (2 : ℕ).testBit 0 ∧
     pointBits (![0, 0] : Point 2 3) ≠ pointBits (![2, 0] : Point 2 3) := by decide
+
+/-! ### Two dimensions -/
+
+/-- Two NOT gates, gate `i` on input `i`. -/
+def notCircuit₂ : Circuit Boolean.signature 2 2 where
+  program := .gate (.gate .empty ⟨.not, fun _ => .input 0⟩) ⟨.not, fun _ => .input 1⟩
+  outputs := fun i => .gate i
+
+/-- The square `[2]^2`: sign `i` is `+1` exactly when coordinate `i` is `0`. -/
+def square : CircuitInstance 2 2 := ⟨(notCircuit₂ : LabelCircuit 2 2), by decide, by decide⟩
+
+/-- Opposite corners solve the square: labels `(+1,+1)` and `(-1,-1)`. Two neighbouring
+corners do not: one sign is missing in one coordinate. -/
+example : square.toInstance.IsSolution ![![0, 0], ![1, 1]] ∧
+    ¬ square.toInstance.IsSolution ![![0, 0], ![1, 0]] := by decide
+
+/-- As an input of the problem with `M` in binary it is `N = 2`, `M = 2` and the same
+circuit, so it has the same solutions. -/
+example : twoDimToBinary.f ⟨2, square⟩ = ⟨2, 2, square⟩ := rfl
 
 end TfnpLean.StrongSperner.Tests.Encoded
