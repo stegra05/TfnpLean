@@ -60,8 +60,12 @@ J. ACM 56(3), 2009.
 | DFHM24 Def. 2 (p. 10): StrongSperner as a search problem, N and M part of the input (D25) | `TfnpLean.StrongSperner.problem` | `TfnpLean/Problems.lean` | drafted |
 | DFHM24 Def. 1, Cor. 2.2: Pure-Circuit with gate set S as a search problem (D25) | `TfnpLean.PureCircuit.problem` | `TfnpLean/Problems.lean` | drafted |
 | MP91 §1: FP | | `TfnpLean/PolyTime.lean` | planned, model open (D5) |
-| MP91 §1: TFNP | | `TfnpLean/TFNP.lean` | planned |
-| Pap94 §2: polynomial-time reduction | | `TfnpLean/Reduction.lean` | planned |
+| DGP09 §3.1 p. 201: the two cost conditions of a search problem (short solutions, checkable in polynomial time) | `TfnpLean.EncodedProblem.PolyBalanced`, `TfnpLean.EncodedProblem.PolyVerifiable`, `TfnpLean.FNP` | `TfnpLean/TFNP.lean` | drafted (D27) |
+| DGP09 §3.1 p. 201, MP91 §1: TFNP | `TfnpLean.TFNP` | `TfnpLean/TFNP.lean` | drafted (D27) |
+| DGP09 §3.1 p. 202: a class as the total search problems reducible to one problem; hard, complete (D14) | `TfnpLean.classOf`, `TfnpLean.Hard`, `TfnpLean.Complete` | `TfnpLean/TFNP.lean` | drafted |
+| Sanity: the defining problem is complete for its class; hardness travels forwards, membership backwards | `TfnpLean.complete_classOf_self`, `TfnpLean.Hard.of_reducesTo`, `TfnpLean.mem_classOf_of_reducesTo` | `TfnpLean/TFNP.lean` | drafted, proved |
+| DGP09 §3.1 pp. 201 to 202 (Pap94 §2): polynomial-time reduction, on encoded problems (D27) | `TfnpLean.EncodedProblem`, `TfnpLean.PolyTimeReduction`, `TfnpLean.ReducesTo` | `TfnpLean/PolyTime.lean` | drafted |
+| Sanity: polynomial-time reductions compose, the identity is one; totality travels backwards | `TfnpLean.PolyTimeReduction.trans`, `TfnpLean.PolyTimeReduction.refl`, `TfnpLean.ReducesTo.isTotal` | `TfnpLean/PolyTime.lean` | drafted, proved |
 | Sanity: reductions compose, the identity is a reduction | `TfnpLean.Reduction.trans`, `TfnpLean.Reduction.refl` | `TfnpLean/Reduction.lean` | drafted |
 | DGP09 §3.1 p. 202: vertices {0,1}^n, 0^n | `TfnpLean.EndOfLine.Vertex`, `TfnpLean.EndOfLine.zeros` | `TfnpLean/EndOfLine.lean` | frozen |
 | DGP09 §3.1 p. 202: End-of-Line solution condition (on functions) | `TfnpLean.EndOfLine.IsSolution` | `TfnpLean/EndOfLine.lean` | frozen |
@@ -71,10 +75,12 @@ J. ACM 56(3), 2009.
 | DGP09 §3.1 p. 202: indegree and outdegree at most 1 | `TfnpLean.EndOfLine.edge_out_unique`, `TfnpLean.EndOfLine.edge_in_unique` | `TfnpLean/Results/EndOfLineTotal.lean` | drafted, proved |
 | DGP09 §3.1 p. 202: "a sink, or a source other than 0^n" equals the formula | `TfnpLean.EndOfLine.isSink_iff`, `TfnpLean.EndOfLine.isSource_iff`, `TfnpLean.EndOfLine.isSolution_iff_isSink_or_isSource` | `TfnpLean/Results/EndOfLineTotal.lean` | drafted, proved (D17 bridge) |
 | DGP09 §3.1 p. 202: 0^n is a source | `TfnpLean.EndOfLine.Instance.isSource_zeros` | `TfnpLean/Results/EndOfLineTotal.lean` | drafted, proved |
-| Pap94 §2: PPAD, PPAD-hard, PPAD-complete | | `TfnpLean/PPAD.lean` | planned, as a reduction closure (D14) |
+| DGP09 §3.1 p. 202 (Pap94 §2): PPAD, the total search problems reducible to End-of-Line (D14) | `TfnpLean.PPAD`, `TfnpLean.EndOfLine.encoded` | `TfnpLean/PPAD.lean` | drafted (D27) |
+| DGP09 §3.1 p. 202: End-of-Line is in FNP (short solutions, checkable by evaluating the circuits) | | `TfnpLean/PPAD.lean` | planned |
+| End-of-Line is PPAD-complete | `TfnpLean.EndOfLine.complete_PPAD` | `TfnpLean/PPAD.lean` | drafted, proved under the hypothesis of the row above |
 | DGP09 §3.1 p. 202, Pap94 §2: End-of-Line is total | `TfnpLean.EndOfLine.exists_isSink`, `TfnpLean.EndOfLine.Instance.exists_isSolution` | `TfnpLean/Results/EndOfLineTotal.lean` | drafted, proved (D21) |
 | Folklore: circuit evaluation in polynomial time | | `TfnpLean/Results/CircuitEvalPolyTime.lean` | planned, depends on D5 |
-| Pap94: PPAD ⊆ TFNP | | `TfnpLean/Results/PPADSubsetTFNP.lean` | planned |
+| Pap94: PPAD ⊆ TFNP | `TfnpLean.PPAD_subset_TFNP` | `TfnpLean/PPAD.lean` | drafted, proved (by definition of the class) |
 | Pap94: Sperner in PPAD (statement) | | | planned |
 | FGHS23 Def. 2 (p. 13): Localopt | | | planned, stretch, variant to choose (D15) |
 | JPY88 §2, FGHS23 §3.1: PLS | | | planned, stretch, as a reduction closure (D14) |

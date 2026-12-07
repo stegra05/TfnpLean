@@ -11,6 +11,9 @@ public import TfnpLean.StrongSperner
 public import TfnpLean.SearchProblem
 public import TfnpLean.Reduction
 public import TfnpLean.Problems
+public import TfnpLean.PolyTime
+public import TfnpLean.TFNP
+public import TfnpLean.PPAD
 public import TfnpLean.Results.EndOfLineTotal
 public import TfnpLean.Results.ReductionUntimed
 public import TfnpLean.Results.PureCircuitVariants

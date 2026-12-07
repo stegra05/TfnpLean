@@ -89,6 +89,12 @@ protected def trans (r : Reduction A B) (s : Reduction B C) : Reduction A C wher
   g x z := r.g x (s.g (r.f x) z)
   correct x z h := r.correct x (s.g (r.f x) z) (s.correct (r.f x) z h)
 
+/-- Totality travels backwards along a reduction: if `A` reduces to `B` and `B` is total,
+then `A` is total. A solution of `x` is the back-map applied to a solution of `f x`. -/
+theorem isTotal (r : Reduction A B) (hB : B.IsTotal) : A.IsTotal := fun x =>
+  let ⟨y, hy⟩ := hB (r.f x)
+  ⟨r.g x y, r.correct x y hy⟩
+
 end Reduction
 
 end TfnpLean

@@ -34,6 +34,7 @@ each one stands today.
 | D24 | Search problems and reductions are the library's own; cslib-frontier gives polynomial time only | decided 2026-12-03; definition in progress |
 | D25 | The candidates of a search problem depend on the input; an input carries its size | decided 2026-12-07 |
 | D26 | Corollary 2.2, NOR by OR and NOT: one helper node per node, filler gates | decided 2026-12-07 |
+| D27 | The running-time layer: encodings are part of the problem; PPAD from the encoded End-of-Line | decided 2026-12-07 |
 
 ## D1. Base: CSLib on top of Mathlib
 
@@ -762,6 +763,59 @@ each one stands today.
   `TfnpLean/Tests/PureCircuitVariants.lean`, with a mutation (AND in place
   of OR).
 - **Open:** the other gate sets of the corollary (NAND; NOT with AND).
+
+## D27. The running-time layer: encodings are part of the problem
+
+- **Question:** `SearchProblem` and `Reduction` are stated on types
+  (D24, D25). Polynomial time is measured on bit strings (D5). Where do
+  the strings come from, and how is "the back-map is polynomial-time
+  computable" said when the type of its argument depends on the input?
+- **Date:** 2026-12-07
+- **Decision (author, 2026-12-07, on a proposal written as a draft):**
+  - `EncodedProblem` extends `SearchProblem` by `encInstance`, an
+    injective map from inputs to bit strings, and `encSolution x`, an
+    injective map from the candidates of `x` to bit strings. The length of
+    `encInstance x` is the input size.
+  - `PolyTimeReduction A B` extends `Reduction` by: `f` is
+    `ComputableInPolyTime` on the encoded inputs, and there is a
+    polynomial-time `g'` on pairs of an input and a bit string with
+    `g' (x, enc y) = enc (g x y)`. On strings that encode no candidate
+    `g'` is free.
+  - `FNP`: solutions are short (`PolyBalanced`) and checkable
+    (`PolyVerifiable`), the two cost conditions of [DGP09, p. 201].
+    `TFNP`: `FNP` and total.
+  - `classOf C`: the problems of `TFNP` that reduce to `C`; `Hard`,
+    `Complete`. `PPAD := classOf EndOfLine.encoded` (D14).
+  - End-of-Line is encoded as cslib-frontier encodes its own instances:
+    the number of bits and the codes of the two circuits
+    (`encEndOfLine`); a vertex as its list of bits.
+- **Paper reference:** DGP09, Section 3.1, pp. 201 to 202. Divergences:
+  the paper's `S_x ⊆ Σ^{|x|^k}` is read as "length at most a polynomial";
+  the paper's problems are sets of strings, here the strings are the
+  images of the encodings.
+- **Alternative:** the encoding as a parameter of every statement, as in
+  cslib-frontier (`FNP enc`, `PPAD enc`). One problem can then be studied
+  under several encodings, at the price of an encoding argument in every
+  statement.
+- **Why:** with another encoding a problem has another
+  input size and is another problem (StrongSperner with `M` in unary or
+  in binary); making the encoding part of the problem says so, and
+  statements read `ReducesTo A B`.
+- **Cost and open points:**
+  - The encoding of End-of-Line uses cslib-frontier's circuit codes. That
+    is more than "polynomial time only" (D24) from that library.
+  - cslib-frontier's `SearchReducible` asks in addition that `f` maps
+    inputs with a solution to inputs with a solution. [DGP09] does not,
+    and neither does `PolyTimeReduction`; for total problems the two
+    agree.
+  - `ComputableInPolyTime` is not yet hand-checked by the author (D5).
+  - No encoding yet for StrongSperner and Pure-Circuit. StrongSperner
+    needs the labelling as a circuit (D23), and the choice of how `N` and
+    `M` are written down decides which regime of [DFHM24, Remark 3] an
+    instance belongs to.
+  - That End-of-Line is in `FNP` is not proved; `EndOfLine.complete_PPAD`
+    takes it as a hypothesis.
+  - No tests yet for this layer.
 
 ## Open
 
