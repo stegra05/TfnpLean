@@ -26,6 +26,8 @@ circuit is three NOT gates, one per input.
 * **Example:** a candidate as numbers.
 * **Example:** the square `[2]^2` with two NOT gates as an input of the two-dimensional
   problem; the reduction to the problem with `M` in binary writes `N = 2` in front.
+* **Example:** the cube is an input of the problem on circuits; the sizes `N = 1`, `M = 2`
+  are not the sizes of an input (D32).
 * **Must fail:** the circuit that copies its inputs breaks the first boundary condition.
 * **Mutation:** with one bit per coordinate for `M = 3` the coordinates `0` and `2` are
   written the same.
@@ -103,7 +105,18 @@ example : square.toInstance.IsSolution ![![0, 0], ![1, 1]] ∧
     ¬ square.toInstance.IsSolution ![![0, 0], ![1, 0]] := by decide
 
 /-- As an input of the problem with `M` in binary it is `N = 2`, `M = 2` and the same
-circuit, so it has the same solutions. -/
-example : twoDimToBinary.f ⟨2, square⟩ = ⟨2, 2, square⟩ := rfl
+circuit, so it has the same solutions. An input carries the proof that its sizes are at
+least `2`. -/
+example : twoDimToBinary.f ⟨⟨2, square⟩, le_rfl⟩ = ⟨⟨2, 2, square⟩, le_rfl, le_rfl⟩ :=
+  rfl
+
+/-- The cube is an input of the problem on circuits: `N = 3` and `M = 2` are at least `2`,
+and the problem accepts what the instance accepts. -/
+example : ∀ xs : Candidate 3 2, circuitProblem.IsSolution ⟨⟨3, 2, cube⟩, by decide⟩ xs ↔
+    cube.toInstance.IsSolution xs :=
+  fun _ => Iff.rfl
+
+/-- **Must fail.** The sizes `N = 1`, `M = 2` are not the sizes of an input. -/
+example : ¬ ((2 : ℕ) ≤ 1 ∧ 2 ≤ 2) := by decide
 
 end TfnpLean.StrongSperner.Tests.Encoded

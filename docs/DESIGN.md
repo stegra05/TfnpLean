@@ -704,7 +704,7 @@ each one stands today.
   candidates (`Vertex n`, `Candidate N M`, `Fin n → Value`) have that size
   in the type. A search problem has inputs of every size. What is its type
   of candidates?
-- **Date:** 2026-12-07
+- **Date:** 2026-12-07, amended 2026-12-07 (sizes of a StrongSperner input, D32)
 - **Decision (author):** `SearchProblem.Solution : Instance → Type`. An
   input of a problem is a size together with an instance of that size
   (`Σ n, EndOfLine.Instance n`), and its candidates are the candidates of
@@ -863,7 +863,7 @@ each one stands today.
   labeling" [DFHM24, Definition 2, p. 10], and a function on `[M]^N` has
   no short description. What is written down, and how do `N` and `M`
   count towards the input size?
-- **Date:** 2026-12-07
+- **Date:** 2026-12-07, amended 2026-12-07 (sizes of a StrongSperner input, D32)
 - **Decision (author, 2026-12-07, on a proposal written as a draft,
   accepted on its summary):**
   1. `CircuitInstance N M`: a circuit with `N * width M` inputs and `N`
@@ -915,7 +915,7 @@ each one stands today.
   embedding starts from dimension two [DFHM24, Remark 3, p. 11]. A
   reduction *from* `encodedBinary` would have to handle every `N`. What
   is the problem between these two arrows?
-- **Date:** 2026-12-07
+- **Date:** 2026-12-07, amended 2026-12-07 (sizes of a StrongSperner input, D32)
 - **Decision (author, 2026-12-07):** a third named problem,
   `StrongSperner.encodedTwoDim`: inputs are `M` and a circuit for a
   labelling of `[M]^2`, with `M` in binary. Chosen by the assistant's
@@ -952,6 +952,48 @@ each one stands today.
   can hide in data.
 - **Cost:** a theorem proved from an unproved theorem passes the audit;
   the audit lists both, and the sorry census counts the source.
+
+## D32. StrongSperner inputs have `N ≥ 2` and `M ≥ 2`
+
+- **Question:** Definition 2 gives no range for `N` and `M`. Read
+  literally on the definitions of D23, some sizes have inputs without a
+  solution: with `M = 0` and `N ≥ 1` the grid is empty, so the boundary
+  conditions hold for every labelling and there is no candidate; with
+  `N = 1` a candidate is one point, and one point shows one sign. (With
+  `M = 1` and `N ≥ 1` there is no instance: the one coordinate value
+  would need both signs. With `N = 0` the empty candidate solves the one
+  instance.) Pure-Circuit is total and a reduction carries totality
+  backwards (`ReducesTo.isTotal`), so on these inputs StrongSperner would
+  reduce to nothing total and the reductions the library is built for
+  would be false as statements. Which sizes are inputs?
+- **Date:** 2026-12-07
+- **Decision (author, 2026-12-07):** an input has `N ≥ 2` and `M ≥ 2`.
+  Chosen by the assistant: the condition is on the input of the search
+  problems (`StrongSperner.problem`, `circuitProblem`, `twoDimProblem`),
+  as a subtype of the pairs "sizes and instance" (D25). The instance for
+  fixed `N`, `M` (`StrongSperner.Instance`, `CircuitInstance`) is
+  unchanged. For `twoDimProblem` the condition is `M ≥ 2` only.
+- **Paper reference:** DFHM24, Definition 2, p. 10, states no range. The
+  note after it ("the requirement that a solution should consist of
+  exactly `N` points is without loss of generality") and Theorem 3.1 need
+  a solution to exist, so the paper reads its definition on sizes where
+  one does. This is an added condition, not a quotation.
+- **Alternatives:** (a) fields `2 ≤ N`, `2 ≤ M` in the instance: the
+  file of D23 is frozen and the condition is about the sizes, which only
+  become part of an input in the search problem; (b) leave the problems
+  as they are and state each reduction on a restricted source: every
+  statement would then repeat the condition.
+- **Why:** the sizes excluded are exactly the degenerate ones: `N = 0`
+  (trivial), `N = 1` and `M = 0` (no solution), `M = 1` (no instance for
+  `N ≥ 1`). That every input with `N ≥ 2` and `M ≥ 2` has a solution is
+  the content of the Sperner-type lemma behind Definition 2; it is not
+  stated or proved in the library.
+- **Cost:** an input is a pair of the sizes with the instance and a
+  proof, so its parts are read through one more projection. The codes of
+  inputs (D29, D30) are unchanged.
+- **Checked by:** `Tests/Problems.lean` (an instance with `M = 0` and no
+  candidate; no instance with `N = 1` has a solution; no instance with
+  `M = 1`), `Tests/StrongSpernerEncoded.lean`. Not read by the author.
 
 ## Open
 

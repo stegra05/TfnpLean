@@ -57,16 +57,16 @@ J. ACM 56(3), 2009.
 | Sanity: without a bound on the maps, every total problem reduces to every problem with an input | `TfnpLean.Reduction.nonempty_of_isTotal` | `TfnpLean/Results/ReductionUntimed.lean` | drafted, proved |
 | DGP09 §3.1 p. 202: End-of-Line as a search problem, inputs of every size (D25) | `TfnpLean.EndOfLine.problem` | `TfnpLean/Problems.lean` | drafted |
 | DGP09 §3.1 p. 202: End-of-Line is a total search problem | `TfnpLean.EndOfLine.problem_isTotal` | `TfnpLean/Problems.lean` | drafted, proved |
-| DFHM24 Def. 2 (p. 10): StrongSperner as a search problem, N and M part of the input (D25) | `TfnpLean.StrongSperner.problem` | `TfnpLean/Problems.lean` | drafted |
+| DFHM24 Def. 2 (p. 10): StrongSperner as a search problem, N ≥ 2 and M ≥ 2 part of the input (D25, D32) | `TfnpLean.StrongSperner.problem` | `TfnpLean/Problems.lean` | drafted |
 | DFHM24 Def. 1, Cor. 2.2: Pure-Circuit with gate set S as a search problem (D25) | `TfnpLean.PureCircuit.problem` | `TfnpLean/Problems.lean` | drafted |
 | MP91 §1: FP | | `TfnpLean/PolyTime.lean` | planned, model open (D5) |
 | DGP09 §3.1 p. 201: the two cost conditions of a search problem (short solutions, checkable in polynomial time) | `TfnpLean.EncodedProblem.PolyBalanced`, `TfnpLean.EncodedProblem.PolyVerifiable`, `TfnpLean.FNP` | `TfnpLean/TFNP.lean` | drafted (D27) |
 | DGP09 §3.1 p. 201, MP91 §1: TFNP | `TfnpLean.TFNP` | `TfnpLean/TFNP.lean` | drafted (D27) |
 | DGP09 §3.1 p. 202: a class as the total search problems reducible to one problem; hard, complete (D14) | `TfnpLean.classOf`, `TfnpLean.Hard`, `TfnpLean.Complete` | `TfnpLean/TFNP.lean` | drafted |
 | Sanity: the defining problem is complete for its class; hardness travels forwards, membership backwards | `TfnpLean.complete_classOf_self`, `TfnpLean.Hard.of_reducesTo`, `TfnpLean.mem_classOf_of_reducesTo` | `TfnpLean/TFNP.lean` | drafted, proved |
-| DFHM24 Def. 2 p. 10: StrongSperner with the labelling given by a Boolean circuit (D29) | `TfnpLean.StrongSperner.CircuitInstance`, `TfnpLean.StrongSperner.labelling`, `TfnpLean.StrongSperner.circuitProblem` | `TfnpLean/StrongSpernerEncoded.lean` | drafted |
+| DFHM24 Def. 2 p. 10: StrongSperner with the labelling given by a Boolean circuit (D29, D32) | `TfnpLean.StrongSperner.CircuitInstance`, `TfnpLean.StrongSperner.labelling`, `TfnpLean.StrongSperner.circuitProblem` | `TfnpLean/StrongSpernerEncoded.lean` | drafted |
 | DFHM24 Thm. 3.1 and Remark 3: `M` in binary and `M` in unary as two problems (D29) | `TfnpLean.StrongSperner.encodedBinary`, `TfnpLean.StrongSperner.encodedUnary` | `TfnpLean/StrongSpernerEncoded.lean` | drafted |
-| DFHM24 Remark 3 p. 11: StrongSperner with `N = 2` and `M` in binary (D30) | `TfnpLean.StrongSperner.twoDimProblem`, `TfnpLean.StrongSperner.encodedTwoDim` | `TfnpLean/StrongSpernerEncoded.lean` | drafted |
+| DFHM24 Remark 3 p. 11: StrongSperner with `N = 2`, `M ≥ 2` and `M` in binary (D30, D32) | `TfnpLean.StrongSperner.twoDimProblem`, `TfnpLean.StrongSperner.encodedTwoDim` | `TfnpLean/StrongSpernerEncoded.lean` | drafted |
 | Sanity: the two-dimensional problem is a special case of `M` in binary | `TfnpLean.StrongSperner.twoDimToBinary`, `TfnpLean.StrongSperner.twoDim_reducesTo_binary` | `TfnpLean/StrongSpernerEncoded.lean` | drafted, proved |
 | Sanity: different points are written differently; circuits to functions | `TfnpLean.StrongSperner.pointBits_injective`, `TfnpLean.StrongSperner.circuitToFunction` | `TfnpLean/StrongSpernerEncoded.lean` | drafted, proved |
 | DFHM24 Thm. 3.1: StrongSperner with `M` in unary reduces to `M` in binary | | `TfnpLean/StrongSpernerEncoded.lean` | planned |

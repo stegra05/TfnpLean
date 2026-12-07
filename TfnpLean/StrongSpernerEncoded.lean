@@ -19,7 +19,7 @@ public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.P
 StrongSperner with its labelling given by a Boolean circuit, as in the paper ("Input: A
 Boolean circuit computing a labeling", [DFHM24, Definition 2, p. 10]), and written down as
 a bit string in two ways (`docs/DESIGN.md`, D23, D27, D29), with the two-dimensional case
-as a problem of its own (D30).
+as a problem of its own (D30). Inputs have `N ≥ 2` and `M ≥ 2` (D32).
 
 `TfnpLean.StrongSperner.Instance` has the labelling as a function. A function on the grid
 `[M]^N` can only be written down as a table with `M ^ N` rows. The input that is written
@@ -57,6 +57,11 @@ A coordinate, a number below `M`, takes `width M` bits, the least number `b` wit
 `M ≤ 2 ^ b`. A point is the bits of its coordinates, coordinate `0` first, each lowest bit
 first: bit `j` of coordinate `i` is input `i * width M + j` of the circuit. The circuit is
 asked only at the bits of points; what it computes on other inputs plays no role.
+
+An input has `N ≥ 2` and `M ≥ 2`: the smaller sizes are trivial or have inputs without a
+solution (D32). The condition is on the input of the search problems, not on
+`CircuitInstance`, and is not written down: the code of an input is the code of its sizes
+and its circuit.
 
 The boundary conditions are part of an input, as "`P(0^n) = 0^n ≠ S(0^n)`" is part of an
 End-of-Line input (D18): the paper says "satisfying the following boundary conditions".
@@ -132,16 +137,17 @@ def CircuitInstance.toInstance (I : CircuitInstance N M) : Instance N M :=
   ⟨labelling I.circuit, I.low, I.high⟩
 
 /-- StrongSperner on inputs given by circuits [DFHM24, Definition 2, p. 10]: an input is a
-dimension `N`, a side length `M` and a circuit, a candidate is `N` points of the grid, and
-it is a solution if it is one for the labelling the circuit computes. -/
+dimension `N ≥ 2`, a side length `M ≥ 2` and a circuit, a candidate is `N` points of the
+grid, and it is a solution if it is one for the labelling the circuit computes. The range
+of `N` and `M` is that of `StrongSperner.problem` (D32). -/
 def circuitProblem : SearchProblem where
-  Instance := Σ N M, CircuitInstance N M
-  Solution x := Candidate x.1 x.2.1
-  IsSolution x xs := x.2.2.toInstance.IsSolution xs
+  Instance := {x : Σ N M, CircuitInstance N M // 2 ≤ x.1 ∧ 2 ≤ x.2.1}
+  Solution x := Candidate x.1.1 x.1.2.1
+  IsSolution x xs := x.1.2.2.toInstance.IsSolution xs
 
 /-- From circuits to functions: forget the circuit, keep its labelling. -/
 def circuitToFunction : Reduction circuitProblem problem where
-  f x := ⟨x.1, x.2.1, x.2.2.toInstance⟩
+  f x := ⟨⟨x.1.1, x.1.2.1, x.1.2.2.toInstance⟩, x.2⟩
   g _ xs := xs
   correct _ _ h := h
 
@@ -176,7 +182,8 @@ be exponentially large in the length of the input. -/
 def encodedBinary : EncodedProblem where
   toSearchProblem := circuitProblem
   encInstance :=
-    (⟨toCode, toCode_injective⟩ : (Σ N M, CircuitInstance N M) ↪ ℕ × ℕ × CircuitCode).trans
+    ((Function.Embedding.subtype _).trans (⟨toCode, toCode_injective⟩ :
+      (Σ N M, CircuitInstance N M) ↪ ℕ × ℕ × CircuitCode)).trans
       (encPair encUnary (encPair encNat Boolean.encCode))
   encSolution _ :=
     (⟨coords, coords_injective⟩ : _ ↪ List (List ℕ)).trans (encList (encList encNat))
@@ -187,7 +194,8 @@ unary. The grid side is at most the length of the input. -/
 def encodedUnary : EncodedProblem where
   toSearchProblem := circuitProblem
   encInstance :=
-    (⟨toCode, toCode_injective⟩ : (Σ N M, CircuitInstance N M) ↪ ℕ × ℕ × CircuitCode).trans
+    ((Function.Embedding.subtype _).trans (⟨toCode, toCode_injective⟩ :
+      (Σ N M, CircuitInstance N M) ↪ ℕ × ℕ × CircuitCode)).trans
       (encPair encUnary (encPair encUnary Boolean.encCode))
   encSolution _ :=
     (⟨coords, coords_injective⟩ : _ ↪ List (List ℕ)).trans (encList (encList encUnary))
@@ -195,11 +203,12 @@ def encodedUnary : EncodedProblem where
 /-! ### Two dimensions -/
 
 /-- StrongSperner in two dimensions on inputs given by circuits: an input is a side length
-`M` and a circuit for a labelling of the grid `[M]^2`, a candidate is two points. -/
+`M ≥ 2` (D32) and a circuit for a labelling of the grid `[M]^2`, a candidate is two
+points. -/
 def twoDimProblem : SearchProblem where
-  Instance := Σ M, CircuitInstance 2 M
-  Solution x := Candidate 2 x.1
-  IsSolution x xs := x.2.toInstance.IsSolution xs
+  Instance := {x : Σ M, CircuitInstance 2 M // 2 ≤ x.1}
+  Solution x := Candidate 2 x.1.1
+  IsSolution x xs := x.1.2.toInstance.IsSolution xs
 
 /-- A two-dimensional input as a number and a code: `M` and the code of the circuit. -/
 def twoDimCode (x : Σ M, CircuitInstance 2 M) : ℕ × CircuitCode := (x.1, x.2.circuit.code)
@@ -217,7 +226,8 @@ in binary. The dimension is fixed and is not written down. -/
 def encodedTwoDim : EncodedProblem where
   toSearchProblem := twoDimProblem
   encInstance :=
-    (⟨twoDimCode, twoDimCode_injective⟩ : (Σ M, CircuitInstance 2 M) ↪ ℕ × CircuitCode).trans
+    ((Function.Embedding.subtype _).trans (⟨twoDimCode, twoDimCode_injective⟩ :
+      (Σ M, CircuitInstance 2 M) ↪ ℕ × CircuitCode)).trans
       (encPair encNat Boolean.encCode)
   encSolution _ :=
     (⟨coords, coords_injective⟩ : _ ↪ List (List ℕ)).trans (encList (encList encNat))
@@ -225,14 +235,14 @@ def encodedTwoDim : EncodedProblem where
 /-- The two-dimensional problem is a special case of the problem with `M` in binary: the
 forward map writes the dimension `2` in front, the back-map is the identity. -/
 def twoDimToBinary : PolyTimeReduction encodedTwoDim encodedBinary where
-  f x := ⟨2, x.1, x.2⟩
+  f x := ⟨⟨2, x.1.1, x.1.2⟩, le_rfl, x.2⟩
   g _ xs := xs
   correct _ _ h := h
   f_polyTime := by
     have h : ComputableInPolyTime (fun q : ℕ × CircuitCode => ((2 : ℕ), q))
         (encPair encNat Boolean.encCode)
         (encPair encUnary (encPair encNat Boolean.encCode)) := by fun_prop
-    exact computableInPolyTime_of_enc_eq twoDimCode h (fun _ => rfl) (fun _ => rfl)
+    exact computableInPolyTime_of_enc_eq (fun x => twoDimCode x.1) h (fun _ => rfl) (fun _ => rfl)
   g_polyTime := ⟨Prod.snd, .snd _ encBits, fun _ _ => rfl⟩
 
 /-- StrongSperner with `N = 2` reduces to StrongSperner with `M` in binary. -/

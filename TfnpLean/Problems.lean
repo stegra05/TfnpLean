@@ -23,7 +23,8 @@ size, and its candidates are the candidates of that size (`docs/DESIGN.md`, D25)
 ## Main definitions
 
 * `EndOfLine.problem`: End-of-Line, inputs on `n` bits for every `n`.
-* `StrongSperner.problem`: StrongSperner, inputs on the grid `[M]^N` for every `N`, `M`.
+* `StrongSperner.problem`: StrongSperner, inputs on the grid `[M]^N` for every `N ≥ 2`,
+  `M ≥ 2`.
 * `PureCircuit.problem S`: Pure-Circuit with gate set `S`, inputs on `n` nodes for every
   `n`.
 
@@ -37,6 +38,10 @@ size, and its candidates are the candidates of that size (`docs/DESIGN.md`, D25)
 p. 11] (`N = 2` with `M` large, `N` large with `M` small) are the same search problem
 here; they differ in how the size of an input is counted, which belongs to the layer that
 defines running time.
+
+A StrongSperner input has `N ≥ 2` and `M ≥ 2` (D32). With `M = 0` the grid is empty and
+there is no candidate, with `N = 1` one point cannot show both signs, and a problem with
+such inputs reduces to no total problem.
 -/
 
 @[expose] public section
@@ -55,12 +60,14 @@ theorem EndOfLine.problem_isTotal : EndOfLine.problem.IsTotal :=
   fun x => x.2.exists_isSolution
 
 /-- StrongSperner as a search problem [DFHM24, Definition 2, p. 10]: an input is a
-dimension `N` and a side length `M` with an instance on the grid `[M]^N`, a candidate is
-`N` points of that grid. -/
+dimension `N ≥ 2` and a side length `M ≥ 2` with an instance on the grid `[M]^N`, a
+candidate is `N` points of that grid. The paper states no range for `N` and `M`; the
+smaller sizes are left out because they are trivial or have inputs without a solution
+(`docs/DESIGN.md`, D32). -/
 def StrongSperner.problem : SearchProblem where
-  Instance := Σ N M, StrongSperner.Instance N M
-  Solution x := StrongSperner.Candidate x.1 x.2.1
-  IsSolution x xs := x.2.2.IsSolution xs
+  Instance := {x : Σ N M, StrongSperner.Instance N M // 2 ≤ x.1 ∧ 2 ≤ x.2.1}
+  Solution x := StrongSperner.Candidate x.1.1 x.1.2.1
+  IsSolution x xs := x.1.2.2.IsSolution xs
 
 /-- Pure-Circuit with gate set `S` as a search problem [DFHM24, Definition 1 and
 Corollary 2.2]: an input is a number of nodes `n` with an instance on `n` nodes, a
