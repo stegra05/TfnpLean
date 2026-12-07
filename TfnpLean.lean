@@ -15,6 +15,7 @@ public import TfnpLean.PolyTime
 public import TfnpLean.TFNP
 public import TfnpLean.PPAD
 public import TfnpLean.PureCircuitEncoded
+public import TfnpLean.StrongSpernerEncoded
 public import TfnpLean.Results.EndOfLineTotal
 public import TfnpLean.Results.ReductionUntimed
 public import TfnpLean.Results.PureCircuitVariants
@@ -26,6 +27,7 @@ public import TfnpLean.Tests.Reduction
 public import TfnpLean.Tests.Problems
 public import TfnpLean.Tests.PureCircuitVariants
 public import TfnpLean.Tests.PureCircuitEncoded
+public import TfnpLean.Tests.StrongSpernerEncoded
 
 /-!
 # TfnpLean
@@ -45,7 +47,9 @@ The library is built in layers. Written so far:
 * Running time: `TfnpLean.PolyTime` (problems with an encoding, polynomial-time
   reductions, D27), `TfnpLean.TFNP` (FNP, TFNP, the class of a problem, hard and
   complete), `TfnpLean.PPAD` (PPAD from the encoded End-of-Line, D14) and
-  `TfnpLean.PureCircuitEncoded` (Pure-Circuit written down as a list of gates, D28).
+  `TfnpLean.PureCircuitEncoded` (Pure-Circuit written down as a list of gates, D28) and
+  `TfnpLean.StrongSpernerEncoded` (StrongSperner given by a circuit, with `M` in binary
+  and in unary, D29).
   Polynomial time and the encoders are cslib-frontier's (D5).
 * Results: `TfnpLean.Results.EndOfLineTotal`, the statements that test the End-of-Line
   definition (its graph reading, totality), and `TfnpLean.Results.ReductionUntimed`
@@ -55,7 +59,7 @@ The library is built in layers. Written so far:
   `TfnpLean.Results.PureCircuitVariantsPolyTime` (the same reduction in polynomial time).
 * Tests: `TfnpLean.Tests`, the examples and must-fail cases from `docs/CHECKING.md`.
 
-Planned (`docs/PLANNED.md`): StrongSperner written down; End-of-Line in FNP; the
+Planned (`docs/PLANNED.md`): End-of-Line in FNP; the
 reductions between the problems; PLS from Localopt. A module is created when its first
 declaration exists.
 -/

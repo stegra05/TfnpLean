@@ -36,6 +36,7 @@ each one stands today.
 | D26 | Corollary 2.2, NOR by OR and NOT: one helper node per node, filler gates | decided 2026-12-07 |
 | D27 | The running-time layer: encodings are part of the problem; PPAD from the encoded End-of-Line | decided 2026-12-07 |
 | D28 | Pure-Circuit is written down as a list of gates; numbers in unary, two bits per value | decided 2026-12-07 |
+| D29 | StrongSperner is written down as a circuit, with `M` in binary and in unary | decided 2026-12-07 |
 
 ## D1. Base: CSLib on top of Mathlib
 
@@ -811,7 +812,7 @@ each one stands today.
     and neither does `PolyTimeReduction`; for total problems the two
     agree.
   - `ComputableInPolyTime` is not yet hand-checked by the author (D5).
-  - No encoding yet for StrongSperner (Pure-Circuit: D28). StrongSperner
+  - Encodings: Pure-Circuit D28, StrongSperner D29. StrongSperner
     needs the labelling as a circuit (D23), and the choice of how `N` and
     `M` are written down decides which regime of [DFHM24, Remark 3] an
     instance belongs to.
@@ -852,6 +853,58 @@ each one stands today.
   canonical order to compute).
 - **Checked by:** `Tests/PureCircuitEncoded.lean`, the three-node instance
   written down by hand. Not yet read by the author.
+
+## D29. StrongSperner is written down as a circuit, in two ways
+
+- **Question:** `StrongSperner.Instance` (frozen, D23) has the labelling
+  as a function. The paper's input is "a Boolean circuit computing a
+  labeling" [DFHM24, Definition 2, p. 10], and a function on `[M]^N` has
+  no short description. What is written down, and how do `N` and `M`
+  count towards the input size?
+- **Date:** 2026-12-07
+- **Decision (author, 2026-12-07, on a proposal written as a draft,
+  accepted on its summary):**
+  1. `CircuitInstance N M`: a circuit with `N * width M` inputs and `N`
+     outputs whose labelling satisfies both boundary conditions. The
+     labelling is the output of the circuit on the bits of a point. The
+     frozen definition is untouched; `toInstance` maps onto it.
+  2. `width M` is the least `b` with `M ≤ 2 ^ b`. Bit `j`, lowest first,
+     of coordinate `i` is input `i * width M + j`.
+  3. The boundary conditions are proof fields of the input, as the
+     condition on `0^n` is for End-of-Line (D18). The paper says
+     "satisfying"; it does not say that the conditions can be checked.
+  4. Two encoded problems on the one search problem (D27):
+     `encodedBinary` with `M` in binary and `encodedUnary` with `M` in
+     unary. In each the coordinates of a candidate are written as `M` is.
+     `N` is in unary in both.
+- **Paper reference:** DFHM24, Definition 2 and Theorem 3.1, p. 10
+  ("even when `M` is only polynomially large (or equivalently, it is
+  given in unary in the input)"), Remark 3 and Section 3.2, p. 11.
+- **Alternatives:** (2) the width as a field of the input instead of a
+  function of `M`; highest bit first. (3) every circuit is an input and
+  the labelling is overwritten on the boundary, so that no promise is
+  needed. (4) one encoding and a side condition `M ≤ p(|x|)` in the
+  statements about small `M`.
+- **Why:** (1) follows the paper and leaves the frozen definition alone.
+  (2) a fixed width keeps the input free of a number that carries no
+  information. (3) is the paper's wording and the End-of-Line precedent.
+  (4) is D27: another way of writing down is another problem, and the
+  two regimes of Remark 3 become two named problems that arrows can
+  start from and end in.
+- **Cost and open points:**
+  - (3) makes the set of valid inputs a promise: no polynomial-time test
+    is known to the library for "this circuit satisfies the boundary
+    conditions". `PolyVerifiable` only speaks about valid inputs, so
+    membership in `FNP` is not affected.
+  - Not stated: `encodedUnary` reduces to `encodedBinary` (rewrite `M`
+    and the coordinates). Not stated: totality. For `N = 1` the problem
+    has no solution, in the paper's wording too: one point cannot carry
+    both signs.
+  - The back-map condition of D27 asks for a function on all bit
+    strings. With coordinates as encoded lists of numbers a back-map has
+    to decode its argument; untested.
+- **Checked by:** `Tests/StrongSpernerEncoded.lean`. Not read by the
+  author.
 
 ## Open
 

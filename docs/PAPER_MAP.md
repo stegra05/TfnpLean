@@ -64,6 +64,10 @@ J. ACM 56(3), 2009.
 | DGP09 §3.1 p. 201, MP91 §1: TFNP | `TfnpLean.TFNP` | `TfnpLean/TFNP.lean` | drafted (D27) |
 | DGP09 §3.1 p. 202: a class as the total search problems reducible to one problem; hard, complete (D14) | `TfnpLean.classOf`, `TfnpLean.Hard`, `TfnpLean.Complete` | `TfnpLean/TFNP.lean` | drafted |
 | Sanity: the defining problem is complete for its class; hardness travels forwards, membership backwards | `TfnpLean.complete_classOf_self`, `TfnpLean.Hard.of_reducesTo`, `TfnpLean.mem_classOf_of_reducesTo` | `TfnpLean/TFNP.lean` | drafted, proved |
+| DFHM24 Def. 2 p. 10: StrongSperner with the labelling given by a Boolean circuit (D29) | `TfnpLean.StrongSperner.CircuitInstance`, `TfnpLean.StrongSperner.labelling`, `TfnpLean.StrongSperner.circuitProblem` | `TfnpLean/StrongSpernerEncoded.lean` | drafted |
+| DFHM24 Thm. 3.1 and Remark 3: `M` in binary and `M` in unary as two problems (D29) | `TfnpLean.StrongSperner.encodedBinary`, `TfnpLean.StrongSperner.encodedUnary` | `TfnpLean/StrongSpernerEncoded.lean` | drafted |
+| Sanity: different points are written differently; circuits to functions | `TfnpLean.StrongSperner.pointBits_injective`, `TfnpLean.StrongSperner.circuitToFunction` | `TfnpLean/StrongSpernerEncoded.lean` | drafted, proved |
+| DFHM24 Thm. 3.1: StrongSperner with `M` in unary reduces to `M` in binary | | `TfnpLean/StrongSpernerEncoded.lean` | planned |
 | DFHM24 Def. 1, Cor. 2.2: Pure-Circuit written down, inputs as lists of gates (D28) | `TfnpLean.PureCircuit.ListInstance`, `TfnpLean.PureCircuit.listProblem`, `TfnpLean.PureCircuit.encoded` | `TfnpLean/PureCircuitEncoded.lean` | drafted |
 | Sanity: Pure-Circuit on lists and on sets reduce to each other | `TfnpLean.PureCircuit.listToSet`, `TfnpLean.PureCircuit.setToList` | `TfnpLean/PureCircuitEncoded.lean` | drafted, proved (no running time) |
 | DFHM24 Cor. 2.2, first case, in polynomial time (D26, D28) | `TfnpLean.PureCircuit.norToPurifyNotOrPolyTime`, `TfnpLean.PureCircuit.reducesTo_purifyNotOr` | `TfnpLean/Results/PureCircuitVariantsPolyTime.lean` | drafted, proved |
