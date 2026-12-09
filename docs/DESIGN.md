@@ -41,6 +41,7 @@ each one stands today.
 | D31 | An unproved arrow is a theorem with `sorry`; the audit allows `sorry` in theorems only | decided 2026-12-07 |
 | D32 | StrongSperner inputs have `N ≥ 2` and `M ≥ 2` | decided 2026-12-07 |
 | D33 | End-of-Line is reduced to lines on a grid (`GridLines`, working name); the circuits of the reduction come from cslib-frontier's compilation theorem | proved in Lean 2026-12-07; the circuits from the compilation theorem: decided by the author 2026-12-07; target, name and clause (E3): proposed by the assistant, to confirm by the author |
+| D34 | Lines on a grid to StrongSperner (`N = 2`): three-lane four-label painting on `[4 · 2^m + 2]²`, mod-4 back-map, circuit from cslib-frontier's compilation theorem | proved in Lean 2026-12-09; painting, side length and back-map: proposed by the assistant, to confirm by the author; compilation theorem follows D33 |
 
 ## D1. Base: CSLib on top of Mathlib
 
@@ -1115,6 +1116,82 @@ each one stands today.
   `docs/CHECKING.md`), `Tests/EndOfLineToGridLines.lean` (two worked
   drawings on the 16 by 16 grid, D1 to D3). Not read by the author.
 
+## D34. Lines on a grid to StrongSperner (`N = 2`): three-lane four-label painting (proposed)
+
+- **Question:** How is an instance of `GridLines` on `{0, …, 2^m - 1}²`
+  (D33) reduced in polynomial time to two-dimensional `StrongSperner`
+  (`N = 2`, `M` in binary, labels in `{-1, +1}²`, D23, D29, D30, D32),
+  replacing Chen and Deng's three-colour triangle painting [CD06, Section 5]?
+- **Date:** 2026-12-09
+- **Status:** proved in Lean (`TfnpLean.GridLines.reducesTo_strongSpernerTwoDim`,
+  no `sorry`, standard axioms only), across
+  `TfnpLean/Results/ThreeLaneLabelling.lean`,
+  `TfnpLean/Results/GridLinesToStrongSperner.lean`, and
+  `TfnpLean/Results/GridLinesToStrongSpernerPolyTime.lean`.
+  The compilation theorem follows D33 (decision 3). The painting, side
+  length, 0-indexed coordinates, and mod-4 back-map are proposed by the
+  assistant; none of the files have been read or checked by the author.
+- **Decision (proposed):**
+  1. **Scale-4 grid embedding (`TfnpLean/Results/ThreeLaneLabelling.lean`):**
+     a `GridLines` graph on `{0, …, K - 1}²` (`K = 2^m`) is painted onto
+     `{0, …, 4K + 1}²` (`M = 4 · 2^m + 2`, so `StrongSperner.width M = m + 3`),
+     with vertex `u = (u₁, u₂)` at `φ(u) = (4u₁ + 3, 4u₂ + 3)`. This is the
+     0-indexed shift of the 1-indexed layout `{1, …, 4K + 2}²` in the
+     working note so it matches frozen `StrongSperner.lean`. Each edge
+     becomes a length-4 road segment, and a fixed feeder
+     `(0,0),(0,1),(0,2),(0,3),(1,3),(2,3)` leads from the bottom-left
+     corner into `φ(0,0) = (3,3)`.
+  2. **Four-label three-lane painting:** road points get `α = (+, +)`,
+     points immediately left of a road (and off the road) get
+     `β = (+, -)`, points immediately right get `δ = (-, +)`, the
+     remaining left wall (`x = 0`) gets `β`, the remaining bottom wall
+     (`y = 0`) gets `δ`, and all other points get `γ = (-, -)`. Because
+     every road point has coordinates at most `4K - 1`, `BoundaryHigh`
+     holds by arithmetic alone; on `x = 0` or `y = 0`, only the feeder
+     lies within distance 1, giving `BoundaryLow`.
+  3. **Back-map without circuit queries
+     (`TfnpLean/Results/GridLinesToStrongSperner.lean`,
+     `TfnpLean/Results/GridLinesToStrongSpernerPolyTime.lean`):**
+     a `StrongSperner` solution `(xs 0, xs 1)` has `ℓ∞`-distance at most
+     `1` and opposite labels in both coordinates. By finite window checks
+     (`decide` on the `6 × 6` corner region and `21` admissible `5 × 5`
+     vertex windows), no `{β, δ}` pair occurs anywhere and an `{α, γ}`
+     pair contains `φ(u)` for a leaf `u ≠ (0, 0)`. Since no two points at
+     `ℓ∞`-distance `1` both satisfy `x % 4 = 3 ∧ y % 4 = 3`,
+     `backStrongSperner` picks whichever of the two points is congruent to
+     `(3, 3) mod 4` and divides both coordinates by `4`, with no circuit
+     evaluation. On raw bit strings, `backStrongSpernerBits` decodes the
+     encoded candidate list via cslib-frontier's total polynomial-time
+     decoder `Turing.MultiTapeTM.Decoder.nat.list.list` (settling D29's
+     open question on decoding list-of-list candidates in polynomial time).
+  4. **Labelling circuit from cslib-frontier's compilation theorem
+     (`TfnpLean/Results/GridLinesToStrongSpernerPolyTime.lean`):**
+     following D33 decision 3, the polynomial-time bit-level evaluator
+     `labelBits` is compiled to a Boolean circuit via
+     `Cslib.Complexity.CircuitValue.exists_uniformCircuitFamily`. As in
+     arrow a, this makes the forward map `f` noncomputable and leaves an
+     explicit gate bound unproved, while avoiding hand-wiring a gate-level
+     simulator of `P` and `S` over the `3 × 3` neighbourhood.
+- **Paper reference:** DFHM24, Definition 2 and Remark 3, pp. 10 to 11
+  (sketched only); CD06, Section 5 (three-colour painting, replaced here
+  by the four-label version). No paper writes out this construction.
+- **Rejected alternative:** Chen and Deng's three-colour painting on a
+  triangulated simplex followed by a separate reduction from 2D-SPERNER
+  to StrongSperner (`N = 2`), which adds an extra intermediate problem
+  and boundary conversion. Also rejected: smaller scale factor (scale 3
+  leaves adjacent roads and side lanes too close to separate `{β, δ}`
+  cleanly across turns), and circuit-querying back-maps (unnecessary once
+  the vertex image is recoverable mod 4).
+- **Why:** the three-lane painting directly targets `StrongSperner` with
+  `N = 2`, depends only on the four local properties `GridLines` provides
+  by definition (`ThreeLane.IsGridGraph`), and gives a pure arithmetic
+  back-map.
+- **Checked by:** `Tests/GridLinesToStrongSperner.lean` (worked examples
+  on `[10]²` and `[18]²`, parallel-road lane separation, and must-fail
+  mutations TL1 and TL2 in `docs/CHECKING.md`). Not read by the author.
+- **Open:** the author's review and confirmation of the three-lane
+  painting, side length, and back-map.
+
 ## Open
 
 - Namespace: `TfnpLean` for now; a CSLib contribution would use `Cslib`.
@@ -1127,3 +1204,5 @@ each one stands today.
 - Lines on a grid (D33): the target problem and its name, the place of
   clause (E3), and how the layout is attributed. Proposed, to confirm by
   the author.
+- Three-lane painting for arrow b (D34): painting, side length, and
+  back-map. Proposed, to confirm by the author.

@@ -44,7 +44,7 @@ LINES = {"hard": "blue", "member": "orange", "class": "green", "gate": "purple"}
 # Segments: (row, from, to, line, roundel letter, label under or beside it).
 SEGMENTS = [
     (("decl", "TfnpLean.EndOfLine.reducesTo_gridLines"), "eol", "grid", "hard", "a", "CD06 §4"),
-    (("item", "DFHM24 Remark 3 (p. 11), CD06: lines on a grid reduce to StrongSperner"), "grid", "ss2", "hard", "b",
+    (("decl", "TfnpLean.GridLines.reducesTo_strongSpernerTwoDim"), "grid", "ss2", "hard", "b",
      "CD06 §5, redone"),
     (("item", "DFHM24 Remark 3 (p. 11), CDT09: 2D Sperner reduces to StrongSperner"), "ss2", "ss", "hard", "c",
      "CDT09 snake"),

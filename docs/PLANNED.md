@@ -225,7 +225,8 @@ Hardness, one statement per step:
 * End-of-Line reduces to lines on a grid [DFHM24, Remark 3; CD06]: proved,
   `TfnpLean/Results/EndOfLineToGridLinesPolyTime.lean` (D33).
 * Lines on a grid reduce to StrongSperner with `N = 2` [DFHM24, Remark 3;
-  CD06].
+  CD06]: proved, `TfnpLean/Results/GridLinesToStrongSpernerPolyTime.lean`
+  (D34).
 * 2D Sperner reduces to StrongSperner, by snake embedding [DFHM24, Remark 3;
   CDT09].
 * StrongSperner reduces to Pure-Circuit [DFHM24, Section 3.2, Lemmas 3.2 to

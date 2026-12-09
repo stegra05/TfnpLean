@@ -26,6 +26,9 @@ public import TfnpLean.Results.GridDrawing
 public import TfnpLean.Results.GridLinesDegree
 public import TfnpLean.Results.EndOfLineToGridLines
 public import TfnpLean.Results.EndOfLineToGridLinesPolyTime
+public import TfnpLean.Results.ThreeLaneLabelling
+public import TfnpLean.Results.GridLinesToStrongSperner
+public import TfnpLean.Results.GridLinesToStrongSpernerPolyTime
 public import TfnpLean.Tests.PureCircuit
 public import TfnpLean.Tests.EndOfLine
 public import TfnpLean.Tests.StrongSperner
@@ -36,6 +39,7 @@ public import TfnpLean.Tests.PureCircuitEncoded
 public import TfnpLean.Tests.StrongSpernerEncoded
 public import TfnpLean.Tests.GridLines
 public import TfnpLean.Tests.EndOfLineToGridLines
+public import TfnpLean.Tests.GridLinesToStrongSperner
 
 /-!
 # TfnpLean
@@ -70,7 +74,12 @@ The library is built in layers. Written so far:
   `TfnpLean.Results.GridDrawing` (the drawing of a graph on the grid),
   `TfnpLean.Results.GridLinesDegree` (a leaf has exactly one of its two edges),
   `TfnpLean.Results.EndOfLineToGridLines` (correctness) and
-  `TfnpLean.Results.EndOfLineToGridLinesPolyTime` (circuits and polynomial time).
+  `TfnpLean.Results.EndOfLineToGridLinesPolyTime` (circuits and polynomial time), and the
+  reduction from lines on a grid to StrongSperner with `N = 2` [DFHM24, Remark 3; CD06]:
+  `TfnpLean.Results.ThreeLaneLabelling` (the three-lane painting and window/corner checks),
+  `TfnpLean.Results.GridLinesToStrongSperner` (correctness) and
+  `TfnpLean.Results.GridLinesToStrongSpernerPolyTime` (circuit compilation and polynomial
+  time).
 * Tests: `TfnpLean.Tests`, the examples and must-fail cases from `docs/CHECKING.md`.
 
 Planned (`docs/PLANNED.md`): End-of-Line in FNP; the remaining

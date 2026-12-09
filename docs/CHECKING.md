@@ -249,6 +249,36 @@ the rule tables (`TfnpLean/Tests/EndOfLineToGridLines.lean`). The vertex
 None of G1 to G4 or D1 to D3 was predicted or worked by the author; the
 expected values are the assistant's (D33).
 
+### TL1 to TL2. Three-lane painting to StrongSperner (`N = 2`)
+
+Worked examples and mutations for `TfnpLean.Results.ThreeLaneLabelling` and
+`TfnpLean.Results.GridLinesToStrongSperner`, checked by `decide` in
+`TfnpLean/Tests/GridLinesToStrongSperner.lean` (D34):
+
+- Example 1 (`m = 1`, `M = 10`): the bent path `(0,0) → (1,0) → (1,1)` on
+  `{0,1}²`. Both boundary conditions hold, lanes are disjoint everywhere,
+  and the unordered solution pairs are precisely the three pairs at
+  `φ(1,1) = (7,7)` (`(6,8)`, `(7,8)`, `(8,8)`). `backStrongSperner` sends
+  every pair in both orders to `(1,1)`.
+- Example 2 (`m = 2`, `M = 18`, Figure 1 of the working note):
+  `(0,0) → (1,0) → (1,1)` together with `(2,1) → (2,0)`. Both boundary
+  conditions hold, and all opposite adjacent pairs sit exclusively at
+  `φ(1,1) = (7,7)`, `φ(2,1) = (11,7)` and `φ(2,0) = (11,3)`, three pairs at
+  each leaf.
+- Example 3 (`m = 2`, `M = 18`, opposing lanes): parallel north segments
+  `(1,0) → (1,1)` and `(2,0) → (2,1)` separate right lane `δ` (`x = 8`) from
+  left lane `β` (`x = 10`) by open land `γ` (`x = 9`), preventing a
+  `{β, δ}` solution.
+- TL1, must fail (drop outer corner of a turn): without the diagonal outer
+  corner point in `isLeftOffset`/`isRightOffset`, a right turn `(east → south)`
+  leaves `(1,1)` labelled `γ` next to `(0,0)` labelled `α`, producing a false
+  solution at a non-leaf vertex.
+- TL2, must fail (drop left-wall rule): without the fallback `p₁ = 0 → β`,
+  `(0,5)` gets `γ = (false, false)`, violating `BoundaryLow`.
+
+None of these examples or mutations was worked by the author; they are the
+assistant's (D34).
+
 ## Later definitions
 
 Each of search problems, TFNP, reductions, Localopt, PPAD and PLS gets its
