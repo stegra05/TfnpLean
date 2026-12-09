@@ -228,9 +228,11 @@ Hardness, one statement per step:
   CD06]: proved, `TfnpLean/Results/GridLinesToStrongSpernerPolyTime.lean`
   (D34).
 * 2D Sperner reduces to StrongSperner, by snake embedding [DFHM24, Remark 3;
-  CDT09].
+  CDT09]: proved, `TfnpLean/Results/SnakeEmbeddingPolyTime.lean` (D35).
 * StrongSperner reduces to Pure-Circuit [DFHM24, Section 3.2, Lemmas 3.2 to
-  3.6].
+  3.6]: proved, `TfnpLean/Results/StrongSpernerToPureCircuitPolyTime.lean`
+  (D36), with PPAD-hardness of StrongSperner and Pure-Circuit composed in
+  `TfnpLean/Results/PureCircuitPPADHard.lean`.
 
 Membership:
 

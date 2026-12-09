@@ -42,6 +42,8 @@ each one stands today.
 | D32 | StrongSperner inputs have `N ≥ 2` and `M ≥ 2` | decided 2026-12-07 |
 | D33 | End-of-Line is reduced to lines on a grid (`GridLines`, working name); the circuits of the reduction come from cslib-frontier's compilation theorem | proved in Lean 2026-12-07; the circuits from the compilation theorem: decided by the author 2026-12-07; target, name and clause (E3): proposed by the assistant, to confirm by the author |
 | D34 | Lines on a grid to StrongSperner (`N = 2`): three-lane four-label painting on `[4 · 2^m + 2]²`, mod-4 back-map, circuit from cslib-frontier's compilation theorem | proved in Lean 2026-12-09; painting, side length and back-map: proposed by the assistant, to confirm by the author; compilation theorem follows D33 |
+| D35 | Snake embedding (`StrongSperner.encodedTwoDim` to `encodedUnary`): 3-stretch fold to side `6`, 1D fold-chain proof without boxes, two-scan 2D back-map, circuit from cslib-frontier's compilation theorem | proved in Lean 2026-12-09; fold layout, side length `6`, 1D chain and back-map: proposed by the assistant, to confirm by the author; compilation theorem follows D33 |
+| D36 | StrongSperner (`M` unary) to Pure-Circuit (`{NOR, PURIFY}`): `B = M - 1` unary bits, 8-block layout with constant gadget, comb purification, half-adder conversion, bubble-sort selection, `thinCandidates` back-map, and `{PURIFY, COPY, NOT, OR, AND}` to `{NOR, PURIFY}` simulation | proved in Lean 2026-12-09 (`StrongSperner.unary_reducesTo_pureCircuit` and `PureCircuit.hard_PPAD`); 8-block layout, `B = M - 1` encoding, rich-to-NOR layer, and back-map: proposed by the assistant, to confirm by the author |
 
 ## D1. Base: CSLib on top of Mathlib
 
@@ -1192,6 +1194,144 @@ each one stands today.
 - **Open:** the author's review and confirmation of the three-lane
   painting, side length, and back-map.
 
+## D35. Snake embedding (`StrongSperner.encodedTwoDim` to `encodedUnary`, proposed)
+
+- **Question:** How is two-dimensional `StrongSperner` with `M` in binary
+  (`StrongSperner.encodedTwoDim`, D30, D32) reduced in polynomial time to
+  high-dimensional `StrongSperner` with `M` in unary
+  (`StrongSperner.encodedUnary`, D29, D32), realizing arrow c of the
+  hardness chain [DFHM24, Remark 3, p. 11]?
+- **Date:** 2026-12-09
+- **Status:** proved in Lean (`TfnpLean.StrongSperner.twoDim_reducesTo_unary`,
+  no `sorry`, standard axioms only), across
+  `TfnpLean/Results/SnakeEmbedding.lean` and
+  `TfnpLean/Results/SnakeEmbeddingPolyTime.lean`.
+  The compilation theorem follows D33 (decision 3). The fold layout,
+  target side length `6`, 1D fold-chain proof structure, and two-scan
+  back-map are proposed by the assistant; none of the files have been
+  read or checked by the author.
+- **Decision (proposed):**
+  1. **Three-stretch fold to side `6` (`TfnpLean/Results/SnakeEmbedding.lean`):**
+     a single fold shrinks a coordinate of side `r` to side `a` (with
+     `a ≥ 5` and `2 ≤ r ≤ 3a - 8`) while adding one new coordinate of
+     side `6`. In 0-indexed coordinates matching frozen `StrongSperner.lean`,
+     `phi0 a r x y` decrees `0` on the left wall `x = 0` and `r - 1` on
+     the right wall `x = a - 1`, and cuts `tau0 a x y` at `r - 1`
+     elsewhere (rows `0, 1` eastwards, `2, 3` westwards with a waiting
+     column at `a - 3`, rows `4, 5` eastwards with a waiting column at
+     `1`). The bank sign `sigma0 a x y` is `true` on row `0`, `false` on
+     row `5`, and switches at `x ≥ a - 2` (rows `1, 2`) and `x ≥ 2`
+     (rows `3, 4`), keeping width-2 caps away from the decreed walls.
+  2. **Schedule and 1D fold chain without a box problem:**
+     starting from `r_0 = max M 6`, `nextSide r = max 6 ((r + 10) / 3)`
+     shrinks to `6` in `k = foldSteps M ≤ ⌈log_3 (M - 5)⌉ ≤ Nat.clog 2 M`
+     steps (computed via `Nat.clog 2 M` iterations of `foldStepsStep`),
+     giving target dimension `N' = 2 + 2k` and fixed side length `M' = 6`.
+     Because StrongSperner's boundary conditions hold coordinate by
+     coordinate and the two source coordinates fold independently, the
+     proof works directly on the 1-dimensional fold list `unfoldList`
+     over `scheduleList M` rather than adding a new unequal-side box
+     problem definition to the library. Padding for `M < 6` is undone by
+     cutting the unfolded coordinates with `min · (M - 1)`.
+  3. **Two-scan 2D back-map (`pickOpposite`, `backSnakeList`):**
+     on raw bit strings, `backSnakeList` decodes the target candidate
+     via cslib-frontier's total polynomial-time decoder
+     `Turing.MultiTapeTM.Decoder.unary.list.list`, unfolds each of the
+     `N'` points into `[M]^2` using `unfoldList`, evaluates the source
+     circuit `C` via `evalCircuitOutputs`, and runs `pickOpposite` (two
+     single-pass `List.find?` scans implementing Lemma 13 in dimension 2)
+     to output two opposite-labelled points in binary (`encList (encList encNat)`).
+  4. **Labelling circuit from cslib-frontier's compilation theorem
+     (`TfnpLean/Results/SnakeEmbeddingPolyTime.lean`):**
+     following D33 decision 3, the polynomial-time bit-level evaluator
+     `snakeLabelBits` is compiled to `snakeCircuit` via
+     `Cslib.Complexity.CircuitValue.exists_uniformCircuitFamily`. As in
+     arrows a and b, `f` is noncomputable and no explicit gate bound is
+     stated.
+- **Paper reference:** DFHM24, Definition 2 and Remark 3, pp. 10 to 11
+  (sketched only); CDT09, Section 7, Lemma 7.3 (single-coordinate snake
+  folding); DFHM22a, Section 4.2 (two-row-thick three-stretch snake for
+  `{-1, +1}^N` labels). No paper writes out this boundary adaptation for
+  StrongSperner.
+- **Rejected alternative:** introducing an explicit unequal-side box
+  StrongSperner problem and thinning by one point at every intermediate
+  fold (adds a new problem definition and dependent dimension casts when
+  both coordinates fold independently and 2D thinning at the end needs
+  only two linear scans); wiring the arithmetic of `phi0`/`sigma0` as
+  explicit ripple-carry Boolean circuits (would give a computable `f` and
+  gate bound at the cost of a circuit-gadget library not present here).
+- **Why:** keeps frozen `StrongSperner.lean` and `StrongSpernerEncoded.lean`
+  untouched, avoids intermediate box types, shares the exact same
+  `unfoldList` combinator between correctness and polynomial-time proofs,
+  and reuses `exists_uniformCircuitFamily` consistently with D33 and D34.
+- **Checked by:** `Tests/SnakeEmbedding.lean` (schedule controls up to
+  `M = 100`, the `a = 5, r = 7` tables and `7 × 2` worked example, full
+  boundary and back-map checks on `M = 2, 5, 7`, and must-fail mutations
+  SE1 to SE3 in `docs/CHECKING.md`). Not read by the author.
+- **Open:** the author's review and confirmation of the fold layout,
+  side length `6`, 1D proof structure, and back-map.
+
+## D36. StrongSperner (`M` unary) to Pure-Circuit (`{NOR, PURIFY}`, proposed)
+
+- **Question:** How is arrow d (`StrongSperner.encodedUnary` to
+  `PureCircuit.encoded norPurify`, [DFHM24, Section 3.2, pp. 11 to 15])
+  structured in Lean?
+- **Date:** 2026-12-09.
+- **Status:** proved in Lean (`TfnpLean.StrongSperner.unary_reducesTo_pureCircuit`,
+  `TfnpLean.PureCircuit.hard_PPAD`, `TfnpLean.StrongSperner.hard_PPAD_unary`,
+  no `sorry`, standard axioms only), across
+  `TfnpLean/Results/PureCircuitRichToNor.lean`,
+  `TfnpLean/Results/StrongSpernerToPureCircuit.lean`,
+  `TfnpLean/Results/StrongSpernerToPureCircuitPolyTime.lean`, and
+  `TfnpLean/Results/PureCircuitPPADHard.lean`. Proposed by the assistant;
+  none of the files have been read or checked by the author.
+- **Decision (proposed):**
+  1. **Rich-gate intermediate layer (`TfnpLean/Results/PureCircuitRichToNor.lean`):**
+     reduce `PureCircuit.encoded richGates` (`{PURIFY, COPY, NOT, OR, AND}`) to
+     `PureCircuit.encoded norPurify` in polynomial time (`7 * n` nodes, slot `0`
+     original and slots `1..6` helpers with filler `PURIFY`/`NOR` gates for
+     `OutputUnique`, back-map `bits.take (2 * n)`).
+  2. **8-block StrongSperner construction (`TfnpLean/Results/StrongSpernerToPureCircuit.lean`):**
+     encode each coordinate `0, ..., M - 1` by the count of `1`s in `B = M - 1 ≥ 1`
+     unary bits (avoiding the `0^M` special case), build an unconditional 8-node
+     constant-`0`/constant-`1` gadget rooted at `orig(0, 0)`, purify
+     `K = (B + 1)(N · B + 1)` copies through a right-leaning `PURIFY` comb, convert
+     unary to `width M` binary bits via 4-gate half-adders, evaluate `K` copies of
+     `C` (emitting `COPY` when an `AND`/`OR` gate repeats a wire, preserving
+     `Gate.Distinct`), bubble-sort the `K` output bits per coordinate via `K` passes
+     of `AND`/`OR` comparators, and close the loop by copying position
+     `(j + 1) * (N * B + 1)` back into `orig(i, j)`.
+  3. **Directly computable polynomial-time forward and back maps
+     (`TfnpLean/Results/StrongSpernerToPureCircuitPolyTime.lean`):**
+     unlike arrows a to c, no circuit compilation theorem is needed. `rawBuild`
+     emits the `RawGate` list directly from `(N, M, C.code)` (capping binary wire
+     indices into unary via `binary_min_unary'`). `backRaw` reads pure/one flags
+     directly from `PureCircuit.bitsOf` (`2 * u` and `2 * u + 1`) on `leafNode`
+     and `coutNode`, needing no circuit evaluation, and runs `rawThin` (mirroring
+     `thinCandidates`, [DFHM22a, Lemma 3.1]) to return `N` points in unary.
+  4. **PPAD-hardness corollary (`TfnpLean/Results/PureCircuitPPADHard.lean`):**
+     composes arrows a, b, c, and d with `hard_classOf_self EndOfLine.encoded` and
+     `Hard.of_reducesTo` to prove `StrongSperner.hard_PPAD_unary`,
+     `StrongSperner.hard_PPAD_binary`, `PureCircuit.hard_PPAD`, and
+     `PureCircuit.hard_PPAD_purifyNotOr`.
+- **Paper reference:** DFHM24 Section 3.2, Lemmas 3.2 to 3.6 (pp. 11 to 15),
+  using the `M - 1` unary representation noted on p. 12; DFHM22a Lemma 3.1 for
+  thinning to `N` points; DFHM24 Theorem 2.1, Corollary 2.2, and Theorem 3.1.
+- **Rejected:** `M`-bit unary representation with a special case for `0^M`
+  (extra case split in unary-to-binary conversion), or direct synthesis into
+  `{NOR, PURIFY}` without the rich-gate intermediate layer (duplicates gate
+  simulation logic across every block).
+- **Why:** follows DFHM24's p. 12 note cleanly, keeps frozen `PureCircuit.lean`
+  and `StrongSperner.lean` untouched, preserves `Gate.Distinct` across repeated
+  wire reads via `COPY`, and gives a 100% computable arrow d reduction.
+- **Checked by:** `Tests/StrongSpernerToPureCircuit.lean` (parameter controls,
+  Stage 0 constant gadget over all inputs, rich-to-NOR check, bubble-sort tests,
+  both branches of `thinCandidates`/`rawThin`, full 222-node `N = 2, M = 2`
+  fixed-point solution verified gate-by-gate, and must-fail mutations SP1 and
+  SP2 in `docs/CHECKING.md`). Not read by the author.
+- **Open:** the author's review and confirmation of the 8-block layout,
+  `B = M - 1` encoding, rich-to-NOR layer, and back-map.
+
 ## Open
 
 - Namespace: `TfnpLean` for now; a CSLib contribution would use `Cslib`.
@@ -1206,3 +1346,7 @@ each one stands today.
   the author.
 - Three-lane painting for arrow b (D34): painting, side length, and
   back-map. Proposed, to confirm by the author.
+- Snake embedding for arrow c (D35): fold layout, side length `6`, 1D
+  fold-chain structure, and back-map. Proposed, to confirm by the author.
+- StrongSperner to Pure-Circuit for arrow d (D36): 8-block layout, `B = M - 1`
+  encoding, and back-map. Proposed, to confirm by the author.

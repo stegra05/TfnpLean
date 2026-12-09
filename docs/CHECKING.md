@@ -279,6 +279,80 @@ Worked examples and mutations for `TfnpLean.Results.ThreeLaneLabelling` and
 None of these examples or mutations was worked by the author; they are the
 assistant's (D34).
 
+### SE1 to SE3. Snake embedding for StrongSperner
+
+Worked examples and mutations for `TfnpLean.Results.SnakeEmbedding`,
+checked by `decide` in `TfnpLean/Tests/SnakeEmbedding.lean` (D35):
+
+- Schedule controls: `foldSteps`, `targetDim` and `scheduleList` on
+  `M = 2, 5, 6, 7, 10, 11, 100` (e.g. `100 → 36 → 15 → 8 → 6`, `k = 4`,
+  `N' = 10`).
+- Example 1 (worked fold `a = 5, r = 7`, 0-indexed): full `6 × 5` tables
+  of `phi0 5 7` and `sigma0 5`, and the `7 × 2` worked instance folded to
+  `5 × 2 × 6`; the 3-point turn solution `(2, 0, 1), (2, 1, 2), (3, 0, 1)`
+  maps via `phi0 5 7` and `pickOpposite` back to `((2, 0), (3, 1))`.
+- Example 2 (padding `M = 2` and `M = 5`, `k = 0`, `N' = 2`): both
+  boundary conditions hold on `[6]^2`, and a concrete `[6]^2` solution
+  maps back via `backSnake` to a solution on `[5]^2`.
+- Example 3 (full fold `M = 7`, `k = 1`, `N' = 4`, grid `[6]^4`): both
+  boundary conditions hold across all `1296` points of `[6]^4`, and a
+  concrete 4-point solution maps back via `backSnake` to a valid 2-point
+  solution on `[7]^2`.
+- SE1, must fail (no waiting column at the first turn): using
+  `2 * a - 4 - x` in rows `2, 3` gives spread `2` on the mixed square
+  `Q_{2, 1}` (`2` at `(2, 1)`, `4` at `(2, 2)`) and sends the 3-point
+  solution of example 1 back to `((2, 0), (4, 1))` at distance `2`.
+- SE2, must fail (width-1 cap at the left turn): switching rows `3, 4` at
+  `x ≥ 1` instead of `x ≥ 2` makes square `Q_{0, 3}` mixed against the
+  left wall `x = 0`, where `phi0 5 7` jumps from `0` to `4`.
+- SE3, must fail (drop right-wall decree): removing `x = a - 1 → r - 1`
+  maps `(4, 0)` to `4` instead of `6`, violating `BoundaryHigh`.
+
+None of these examples or mutations was worked by the author; they are the
+assistant's (D35).
+
+### SP1 to SP2. StrongSperner (unary `M`) to Pure-Circuit
+
+Worked examples and mutations for `TfnpLean.Results.PureCircuitRichToNor`,
+`TfnpLean.Results.StrongSpernerToPureCircuit`,
+`TfnpLean.Results.StrongSpernerToPureCircuitPolyTime`, and
+`TfnpLean.Results.PureCircuitPPADHard`, checked by `decide` in
+`TfnpLean/Tests/StrongSpernerToPureCircuit.lean` (D36):
+
+- Parameter controls: `unaryBits`, `stride`, `numCopies`, `selIdx`, `width`,
+  and `totalNodes` on `(N = 2, M = 2, G = 2)` (`222` nodes) and
+  `(N = 2, M = 6, G = 0)` (`66` copies).
+- Stage 0 constant gadget: checked over all `r, p0, p1 ∈ Value` satisfying
+  `PURIFY(r → p0, p1)` that the subsequent `NOT`/`AND` gates deterministically
+  produce `c0 = 0` and `c1 = 1`.
+- Rich-to-NOR translation: a 4-node `{PURIFY, NOT, AND}` instance translates
+  via `replaceListInstance` to a 28-node, 16-gate `{NOR, PURIFY}` instance
+  whose raw encoding matches `rawRewriteRich`.
+- Stage 3 bubble-sort network: 6 passes of `bubblePass` sort concrete Boolean
+  lists of length 6, and 6 passes of the 3-valued sorter carry
+  `[1, 1, ⊥, 0, 0, 0]` to `[0, 0, 0, ⊥, 1, 1]`.
+- Thinning (`thinCandidates` and `rawThin`): Example A (`N = 2, M = 3`,
+  `none` branch) and Example B (`N = 3, M = 2`, `some 0` branch, replacing
+  `q_0` with `p0`) both satisfy `Close ∧ Cover` and match `rawThin`.
+- End-to-end `N = 2, M = 2` worked instance: `instEx` (two `NOT` gates)
+  compiles to the 222-node `buildInstance`; `rawBuild` equals `rawInstance`;
+  the concrete fixed-point assignment `xEx` with `orig = (⊥, ⊥)` satisfies all
+  gates of `buildGates` and maps via both `backPureCircuit` and `backRaw` to
+  the valid `StrongSperner` solution `[[0, 0], [1, 1]]`.
+- SP1, must fail (insufficient stride): for `N = 2, M = 3`, there are at most
+  `4` bad copies. With the true stride `5`, no 4-element garbage window covers
+  both selected positions `5` and `10`. With mutated stride `3`, selected
+  positions `3` and `6` both fall inside the 4-element window `[3, 6]`,
+  allowing both unary bits of a coordinate to be `⊥` and producing good copies
+  at distance `2` (violating `Close`).
+- SP2, must fail (naive thinning without the `some i0` replacement): always
+  returning `fun j => (qs j).1` on Example B leaves all three points with
+  label `false` in coordinate `0`, violating `Cover`, while true
+  `thinCandidates` replaces `q_0` with `p0` and satisfies `Cover`.
+
+None of these examples or mutations was worked by the author; they are the
+assistant's (D36).
+
 ## Later definitions
 
 Each of search problems, TFNP, reductions, Localopt, PPAD and PLS gets its

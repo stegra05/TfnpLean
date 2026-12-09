@@ -29,6 +29,12 @@ public import TfnpLean.Results.EndOfLineToGridLinesPolyTime
 public import TfnpLean.Results.ThreeLaneLabelling
 public import TfnpLean.Results.GridLinesToStrongSperner
 public import TfnpLean.Results.GridLinesToStrongSpernerPolyTime
+public import TfnpLean.Results.SnakeEmbedding
+public import TfnpLean.Results.SnakeEmbeddingPolyTime
+public import TfnpLean.Results.PureCircuitRichToNor
+public import TfnpLean.Results.StrongSpernerToPureCircuit
+public import TfnpLean.Results.StrongSpernerToPureCircuitPolyTime
+public import TfnpLean.Results.PureCircuitPPADHard
 public import TfnpLean.Tests.PureCircuit
 public import TfnpLean.Tests.EndOfLine
 public import TfnpLean.Tests.StrongSperner
@@ -40,6 +46,8 @@ public import TfnpLean.Tests.StrongSpernerEncoded
 public import TfnpLean.Tests.GridLines
 public import TfnpLean.Tests.EndOfLineToGridLines
 public import TfnpLean.Tests.GridLinesToStrongSperner
+public import TfnpLean.Tests.SnakeEmbedding
+public import TfnpLean.Tests.StrongSpernerToPureCircuit
 
 /-!
 # TfnpLean
@@ -79,7 +87,18 @@ The library is built in layers. Written so far:
   `TfnpLean.Results.ThreeLaneLabelling` (the three-lane painting and window/corner checks),
   `TfnpLean.Results.GridLinesToStrongSperner` (correctness) and
   `TfnpLean.Results.GridLinesToStrongSpernerPolyTime` (circuit compilation and polynomial
-  time).
+  time), and the snake embedding from StrongSperner with `N = 2` and `M` in binary to
+  StrongSperner with `M = 6` in unary [DFHM24, Remark 3; CDT09, §7; DFHM22a, §4.2]:
+  `TfnpLean.Results.SnakeEmbedding` (0-indexed fold map, schedule, square property,
+  1-dimensional fold chain and back-map correctness) and
+  `TfnpLean.Results.SnakeEmbeddingPolyTime` (circuit compilation and polynomial time), and
+  the reduction from StrongSperner with `M` in unary to Pure-Circuit [DFHM24, Section 3.2]:
+  `TfnpLean.Results.PureCircuitRichToNor` (`{PURIFY, COPY, NOT, OR, AND}` to
+  `{NOR, PURIFY}` in polynomial time), `TfnpLean.Results.StrongSpernerToPureCircuit`
+  (8-block construction, Lemmas 3.2 to 3.6 and thinning back-map),
+  `TfnpLean.Results.StrongSpernerToPureCircuitPolyTime` (computable forward and back-map
+  in polynomial time), and `TfnpLean.Results.PureCircuitPPADHard` (composing arrows a to d
+  to prove PPAD-hardness of StrongSperner and Pure-Circuit).
 * Tests: `TfnpLean.Tests`, the examples and must-fail cases from `docs/CHECKING.md`.
 
 Planned (`docs/PLANNED.md`): End-of-Line in FNP; the remaining
