@@ -353,6 +353,62 @@ Worked examples and mutations for `TfnpLean.Results.PureCircuitRichToNor`,
 None of these examples or mutations was worked by the author; they are the
 assistant's (D36).
 
+### BM1 to BM4. Bimatrix-Nash
+
+Worked examples and must-fail cases checked by `norm_num` and `linarith` in
+`TfnpLean/Tests/BimatrixNash.lean` (D37):
+
+- **Example 1 (Matching Pennies):** `2 × 2` zero-sum game `matchingPennies`
+  accepts `(![1 / 2, 1 / 2], ![1 / 2, 1 / 2])` and proves it is the unique
+  equilibrium (`matchingPennies_unique`).
+- **Example 2 (Prisoner's Dilemma):** `prisonersDilemma` accepts pure
+  equilibrium `(![1, 0], ![1, 0])`.
+- **Example 3 (Battle of the Sexes):** `battleOfSexes` accepts both pure
+  equilibria `(![1, 0], ![1, 0])` and `(![0, 1], ![0, 1])` plus the mixed
+  equilibrium `(![2 / 3, 1 / 3], ![1 / 3, 2 / 3])`.
+- **Example 4 (Degenerate all-zeros game):** `zeroGame` accepts arbitrary
+  rational mixed strategies `(![1 / 7, 6 / 7], ![2 / 5, 3 / 5])`.
+- BM1, must fail (non-best-response): `(![1, 0], ![1, 0])` is rejected on
+  `matchingPennies`.
+- BM2, must fail (negative probability): `(![-1 / 2, 3 / 2])` is rejected by
+  `IsMixedStrategy` despite summing to `1`.
+- BM3, must fail (sum ≠ 1): `(![1 / 3, 1 / 3])` is rejected by
+  `IsMixedStrategy`.
+- BM4, must fail (strictly dominated action): `prisonersDilemma_dominated`
+  proves that Cooperate (`1`) must receive weight `0` in any equilibrium.
+
+### PCBM. Pure-Circuit to Bimatrix-Nash
+
+Worked example and mutation checked in
+`TfnpLean/Tests/PureCircuitToBimatrix.lean` (D38):
+
+- **3-node cycle (`cycleInstance`):** `PURIFY(0 -> 1, 2)` and `NOR(1, 2 -> 0)`
+  reduces to the `6 × 6` game `toBimatrixInstance ⟨3, cycleInstance⟩`, admits
+  the concrete rational equilibrium `(xEq, yEq)`, and decodes via
+  `backPureCircuit` to `(⊥, ⊥, 0)` satisfying all gates.
+- PCBM, must fail (weak shift `M = 1`): `weakShiftGame` (replacing shift
+  `M = 10n` by `1`) admits pure equilibrium `(![0, 1, 0, 0, 0, 0],
+  ![0, 0, 0, 0, 1, 0])` whose decoded assignment violates the `NOR` gate.
+
+### LH. Oriented Lemke-Howson walk
+
+Worked examples checked by `decide` and `norm_num` in
+`TfnpLean/Tests/LemkeHowson.lean` (D39):
+
+- **Matching Pennies (`rawMP`):** `rawPredBits` fixes `originBits22`,
+  `rawSuccBits` steps away, and `followLH rawMP 12 originBits22` terminates at a
+  fixed point whose `rawExtractNash` equals `([1/2, 1/2], [1/2, 1/2])` and
+  satisfies `instMP.IsSolution`.
+- **Battle of the Sexes (`rawBoS`):** `followLH rawBoS 12 originBits22`
+  terminates at a non-origin sink extracting to a valid pure equilibrium
+  (`([0, 1], [0, 1])` or `([1, 0], [1, 0])`) of `instBoS`.
+- **Degenerate constant game (`rawDeg`):** `[[1, 1], [1, 1]]` breaks ties
+  lexicographically without stalling and terminates at `([0, 1], [0, 1])`,
+  satisfying `instDeg.IsSolution`.
+
+None of these examples or mutations was worked by the author; they are the
+assistant's (D37–D39).
+
 ## Later definitions
 
 Each of search problems, TFNP, reductions, Localopt, PPAD and PLS gets its

@@ -34,7 +34,10 @@ J. ACM 56(3), 2009.
 | DFHM24 Cor. 2.2, first case: NOR + PURIFY reduces to PURIFY + NOT + OR (D26) | `TfnpLean.PureCircuit.norToPurifyNotOr`, `TfnpLean.PureCircuit.Instance.replaceNor` | `TfnpLean/Results/PureCircuitVariants.lean` | drafted, proved (no running time) |
 | DFHM24 Cor. 2.2 proof: NOR from OR and NOT | `TfnpLean.PureCircuit.Gate.nor_of_or_not` | `TfnpLean/Results/PureCircuitVariants.lean` | drafted, proved |
 | DFHM24 Cor. 2.2: NOR + PURIFY reduces to the other gate sets (NAND; NOT with AND) | | `TfnpLean/Results/PureCircuitVariants.lean` | planned |
-| DFHM24 Thm. 2.1: Pure-Circuit in PPAD | | `TfnpLean/Results/PureCircuitInPPAD.lean` | planned, proof through ε-GCircuit (rows below) |
+| DFHM24 Thm. 2.1: Pure-Circuit in PPAD | `PureCircuit.complete_PPAD` | `TfnpLean/Results/PureCircuitInPPAD.lean` | drafted, proved |
+| DFHM24 §4.1: Pure-Circuit to Bimatrix-Nash | `PureCircuit.reducesTo_bimatrixNash` | `TfnpLean/Results/PureCircuitToBimatrixPolyTime.lean` | drafted, proved |
+| CD06 / LH64: Bimatrix-Nash to End-of-Line (oriented Lemke-Howson) | `BimatrixNash.reducesTo_endOfLine` | `TfnpLean/Results/BimatrixNashToEndOfLinePolyTime.lean` | drafted, proved |
+| Bimatrix-Nash PPAD-completeness | `BimatrixNash.complete_PPAD` | `TfnpLean/Results/PureCircuitInPPAD.lean` | drafted, proved |
 | DFHM24 Thm. 2.1: Pure-Circuit PPAD-hard | `TfnpLean.PureCircuit.endOfLine_reducesTo_pureCircuit`, `TfnpLean.PureCircuit.hard_PPAD`, `TfnpLean.PureCircuit.hard_PPAD_purifyNotOr` | `TfnpLean/Results/PureCircuitPPADHard.lean` | drafted, proved |
 | DFHM24 Thm. 3.1: StrongSperner (`M` unary and binary) PPAD-hard | `TfnpLean.StrongSperner.endOfLine_reducesTo_unary`, `TfnpLean.StrongSperner.hard_PPAD_unary`, `TfnpLean.StrongSperner.hard_PPAD_binary` | `TfnpLean/Results/PureCircuitPPADHard.lean` | drafted, proved |
 | DFHM24 Cor. 2.3: structural restrictions | | | out of scope |
@@ -99,7 +102,7 @@ J. ACM 56(3), 2009.
 | DGP09 §3.1 p. 202: "a sink, or a source other than 0^n" equals the formula | `TfnpLean.EndOfLine.isSink_iff`, `TfnpLean.EndOfLine.isSource_iff`, `TfnpLean.EndOfLine.isSolution_iff_isSink_or_isSource` | `TfnpLean/Results/EndOfLineTotal.lean` | drafted, proved (D17 bridge) |
 | DGP09 §3.1 p. 202: 0^n is a source | `TfnpLean.EndOfLine.Instance.isSource_zeros` | `TfnpLean/Results/EndOfLineTotal.lean` | drafted, proved |
 | DGP09 §3.1 p. 202 (Pap94 §2): PPAD, the total search problems reducible to End-of-Line (D14) | `TfnpLean.PPAD`, `TfnpLean.EndOfLine.encoded` | `TfnpLean/PPAD.lean` | drafted (D27) |
-| DGP09 §3.1 p. 202: End-of-Line is in FNP (short solutions, checkable by evaluating the circuits) | | `TfnpLean/PPAD.lean` | planned |
+| DGP09 §3.1 p. 202: End-of-Line is in FNP (short solutions, checkable by evaluating the circuits) | `EndOfLine.encoded_mem_FNP` | `TfnpLean/Results/EndOfLineFNP.lean` | drafted, proved |
 | End-of-Line is PPAD-complete | `TfnpLean.EndOfLine.complete_PPAD` | `TfnpLean/PPAD.lean` | drafted, proved under the hypothesis of the row above |
 | DGP09 §3.1 p. 202, Pap94 §2: End-of-Line is total | `TfnpLean.EndOfLine.exists_isSink`, `TfnpLean.EndOfLine.Instance.exists_isSolution` | `TfnpLean/Results/EndOfLineTotal.lean` | drafted, proved (D21) |
 | Folklore: circuit evaluation in polynomial time | | `TfnpLean/Results/CircuitEvalPolyTime.lean` | planned, depends on D5 |

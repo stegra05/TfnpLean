@@ -18,6 +18,8 @@ public import TfnpLean.PPAD
 public import TfnpLean.PureCircuitEncoded
 public import TfnpLean.StrongSpernerEncoded
 public import TfnpLean.GridLinesEncoded
+public import TfnpLean.BimatrixNash
+public import TfnpLean.BimatrixNashEncoded
 public import TfnpLean.Results.EndOfLineTotal
 public import TfnpLean.Results.ReductionUntimed
 public import TfnpLean.Results.PureCircuitVariants
@@ -35,6 +37,16 @@ public import TfnpLean.Results.PureCircuitRichToNor
 public import TfnpLean.Results.StrongSpernerToPureCircuit
 public import TfnpLean.Results.StrongSpernerToPureCircuitPolyTime
 public import TfnpLean.Results.PureCircuitPPADHard
+public import TfnpLean.Results.EndOfLineFNP
+public import TfnpLean.Results.PureCircuitFNP
+public import TfnpLean.Results.BimatrixNashFNP
+public import TfnpLean.Results.PureCircuitToBimatrix
+public import TfnpLean.Results.PureCircuitToBimatrixPolyTime
+public import TfnpLean.Results.LemkeHowsonGraph
+public import TfnpLean.Results.ShapleyOrientation
+public import TfnpLean.Results.LemkeHowsonPolytope
+public import TfnpLean.Results.BimatrixNashToEndOfLinePolyTime
+public import TfnpLean.Results.PureCircuitInPPAD
 public import TfnpLean.Tests.PureCircuit
 public import TfnpLean.Tests.EndOfLine
 public import TfnpLean.Tests.StrongSperner
@@ -48,6 +60,9 @@ public import TfnpLean.Tests.EndOfLineToGridLines
 public import TfnpLean.Tests.GridLinesToStrongSperner
 public import TfnpLean.Tests.SnakeEmbedding
 public import TfnpLean.Tests.StrongSpernerToPureCircuit
+public import TfnpLean.Tests.BimatrixNash
+public import TfnpLean.Tests.PureCircuitToBimatrix
+public import TfnpLean.Tests.LemkeHowson
 
 /-!
 # TfnpLean
@@ -97,11 +112,18 @@ The library is built in layers. Written so far:
   `{NOR, PURIFY}` in polynomial time), `TfnpLean.Results.StrongSpernerToPureCircuit`
   (8-block construction, Lemmas 3.2 to 3.6 and thinning back-map),
   `TfnpLean.Results.StrongSpernerToPureCircuitPolyTime` (computable forward and back-map
-  in polynomial time), and `TfnpLean.Results.PureCircuitPPADHard` (composing arrows a to d
-  to prove PPAD-hardness of StrongSperner and Pure-Circuit).
+  in polynomial time), `TfnpLean.Results.PureCircuitPPADHard` (composing arrows a to d
+  to prove PPAD-hardness of StrongSperner and Pure-Circuit), `TfnpLean.BimatrixNash`,
+  `TfnpLean.BimatrixNashEncoded`, `TfnpLean.Results.BimatrixNashFNP` (Bimatrix-Nash in FNP),
+  `TfnpLean.Results.PureCircuitToBimatrix` and `TfnpLean.Results.PureCircuitToBimatrixPolyTime`
+  (Pure-Circuit to Bimatrix-Nash reduction and PPAD-hardness of Bimatrix-Nash),
+  `TfnpLean.Results.LemkeHowsonGraph`, `TfnpLean.Results.ShapleyOrientation`,
+  `TfnpLean.Results.LemkeHowsonPolytope`, and `TfnpLean.Results.BimatrixNashToEndOfLinePolyTime`
+  (oriented Lemke-Howson reduction from Bimatrix-Nash to End-of-Line), and
+  `TfnpLean.Results.PureCircuitInPPAD` (`BimatrixNash.complete_PPAD` and
+  `PureCircuit.complete_PPAD`).
 * Tests: `TfnpLean.Tests`, the examples and must-fail cases from `docs/CHECKING.md`.
 
-Planned (`docs/PLANNED.md`): End-of-Line in FNP; the remaining
-reductions between the problems; PLS from Localopt. A module is created when its first
-declaration exists.
+Planned (`docs/PLANNED.md`): the remaining reductions between the problems; PLS from
+Localopt. A module is created when its first declaration exists.
 -/

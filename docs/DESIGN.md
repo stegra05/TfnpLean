@@ -40,10 +40,14 @@ each one stands today.
 | D30 | StrongSperner with `N = 2` is a problem of its own | decided 2026-12-07 |
 | D31 | An unproved arrow is a theorem with `sorry`; the audit allows `sorry` in theorems only | decided 2026-12-07 |
 | D32 | StrongSperner inputs have `N ≥ 2` and `M ≥ 2` | decided 2026-12-07 |
-| D33 | End-of-Line is reduced to lines on a grid (`GridLines`, working name); the circuits of the reduction come from cslib-frontier's compilation theorem | proved in Lean 2026-12-07; the circuits from the compilation theorem: decided by the author 2026-12-07; target, name and clause (E3): proposed by the assistant, to confirm by the author |
+| D33 | End-of-Line is reduced to lines on a grid (`GridLines`, working name); the circuits of the reduction come from cslib-frontier's compilation theorem | proved in Lean 2026-12-07; the circuits from the compilation theorem: decided by the author 2026-12-07; target approved by supervisor 2026-12-09 (no standard name known); code check, final name and clause (E3): still to confirm by the author |
 | D34 | Lines on a grid to StrongSperner (`N = 2`): three-lane four-label painting on `[4 · 2^m + 2]²`, mod-4 back-map, circuit from cslib-frontier's compilation theorem | proved in Lean 2026-12-09; painting, side length and back-map: proposed by the assistant, to confirm by the author; compilation theorem follows D33 |
 | D35 | Snake embedding (`StrongSperner.encodedTwoDim` to `encodedUnary`): 3-stretch fold to side `6`, 1D fold-chain proof without boxes, two-scan 2D back-map, circuit from cslib-frontier's compilation theorem | proved in Lean 2026-12-09; fold layout, side length `6`, 1D chain and back-map: proposed by the assistant, to confirm by the author; compilation theorem follows D33 |
 | D36 | StrongSperner (`M` unary) to Pure-Circuit (`{NOR, PURIFY}`): `B = M - 1` unary bits, 8-block layout with constant gadget, comb purification, half-adder conversion, bubble-sort selection, `thinCandidates` back-map, and `{PURIFY, COPY, NOT, OR, AND}` to `{NOR, PURIFY}` simulation | proved in Lean 2026-12-09 (`StrongSperner.unary_reducesTo_pureCircuit` and `PureCircuit.hard_PPAD`); 8-block layout, `B = M - 1` encoding, rich-to-NOR layer, and back-map: proposed by the assistant, to confirm by the author |
+| D37 | Bimatrix-Nash (`BimatrixNash`, `BimatrixNashEncoded`, `BimatrixNashFNP`): `ℕ`-matrix non-degenerate bimatrix game, exact best-response equilibrium condition, and polynomial-time `rawVerify` FNP verifier | proved in Lean 2026-12-11 (`BimatrixNash.encoded_mem_FNP`); encoding and verifier choices: proposed by the assistant, to confirm by the author |
+| D38 | Pure-Circuit (`{NOR, PURIFY}`) to Bimatrix-Nash (`PureCircuitToBimatrix`, `PureCircuitToBimatrixPolyTime`): DFHM24 §4.1 reduction giving `PureCircuit.reducesTo_bimatrixNash` and `BimatrixNash.hard_PPAD` | proved in Lean 2026-12-11 (`PureCircuit.reducesTo_bimatrixNash`, `BimatrixNash.hard_PPAD`); gadget layout: proposed by the assistant, to confirm by the author |
+| D39 | Oriented Lemke-Howson (`LemkeHowsonGraph`, `ShapleyOrientation`, `LemkeHowsonPolytope`, `BimatrixNashToEndOfLinePolyTime`): label-`0` complementary-pivot graph with Shapley orientation reducing `BimatrixNash.encoded` to `EndOfLine.encoded` | proved in Lean 2026-12-11 (`BimatrixNash.reducesTo_endOfLine`); orientation/tableau formalization: proposed by the assistant, to confirm by the author |
+| D40 | PPAD-completeness (`PureCircuitInPPAD`): composes `Pure-Circuit → BimatrixNash → EndOfLine` with FNP verifiers for `BimatrixNash.complete_PPAD` and `PureCircuit.complete_PPAD` | proved in Lean 2026-12-11 (`BimatrixNash.complete_PPAD`, `PureCircuit.complete_PPAD`) |
 
 ## D1. Base: CSLib on top of Mathlib
 
@@ -1015,6 +1019,10 @@ each one stands today.
   assistant and are to be confirmed by the author, who has not read the
   definitions or the proof. Decision 3 was taken by the assistant and
   confirmed by the author on 2026-12-07, on the summary of its cost.
+  **Supervisor review 2026-12-09:** Abheek liked `GridLines` as the middle
+  problem and agreed to proceed with it (no standard name known to him;
+  follows existing ideas). Code check, final name and clause (E3) remain
+  to be confirmed by the author.
 - **Decision 1, the target problem** (`TfnpLean/GridLines.lean`, working
   name `GridLines`): End-of-Line on the points of a `2^m` by `2^m` grid.
   Two circuits `S'`, `P'` on `m + m` bits. There is an edge `u → v` if
@@ -1350,3 +1358,6 @@ each one stands today.
   fold-chain structure, and back-map. Proposed, to confirm by the author.
 - StrongSperner to Pure-Circuit for arrow d (D36): 8-block layout, `B = M - 1`
   encoding, and back-map. Proposed, to confirm by the author.
+- Bimatrix-Nash, Pure-Circuit to Bimatrix-Nash, and oriented Lemke-Howson (D37–D39):
+  encoding, gadget construction, and tableau/orientation layout. Proposed, to confirm by
+  the author.

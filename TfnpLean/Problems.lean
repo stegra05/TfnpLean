@@ -10,6 +10,7 @@ public import TfnpLean.EndOfLine
 public import TfnpLean.StrongSperner
 public import TfnpLean.PureCircuit
 public import TfnpLean.GridLines
+public import TfnpLean.BimatrixNash
 public import TfnpLean.Results.EndOfLineTotal
 
 /-!
@@ -87,5 +88,14 @@ def GridLines.problem : SearchProblem where
   Instance := Σ m, GridLines.Instance m
   Solution x := GridLines.Point x.1
   IsSolution x u := x.2.IsSolution u
+
+/-- Bimatrix Nash as a search problem [Pap94, Theorem 8, p. 516]: an input is nonempty
+dimensions `m, n > 0` with rational payoff matrices `(A, B)`, a candidate is a pair of
+rational strategies `(x, y)` of lengths `m` and `n`, and it is a solution iff it is an exact
+mixed Nash equilibrium. -/
+def BimatrixNash.problem : SearchProblem where
+  Instance := Σ m n, BimatrixNash.Instance m n
+  Solution x := BimatrixNash.Candidate x.1 x.2.1
+  IsSolution x s := x.2.2.IsSolution s
 
 end TfnpLean
